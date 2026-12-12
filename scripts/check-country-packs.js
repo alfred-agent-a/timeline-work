@@ -4277,7 +4277,7 @@ const PACKS = [
       ['north-west-company', 1807, -124.25, 54.44, 'Fort St. James'],
     ],
     on: {
-      1500: ['wendat-confederacy'],
+      1500: ['wendat-confederacy', 'haudenosaunee'],
       1620: ['wendat-confederacy', 'new-france'],
       1700: ['new-france', 'hudsons-bay-company'],
       1720: ['new-france', 'british-north-america'],
@@ -4301,7 +4301,8 @@ const PACKS = [
     ],
     present: [
       ['thirteen-colonies', 1750, 'atlantic'],
-            ['new-france', 1700, 'canada'],
+            ['haudenosaunee', 1700, 'haud'],
+      ['new-france', 1700, 'canada'],
       ['british-north-america', 1800, 'upper-canada'],
     ],
     notOver: [
@@ -4329,7 +4330,7 @@ const PACKS = [
     polities: usPolities,
     fixes: usShapeFixes,
     redrawn: {},
-    trimmed: ['cherokee', 'muscogee', 'comanche', 'powhatan'],
+    trimmed: ['haudenosaunee', 'cherokee', 'muscogee', 'comanche', 'powhatan'],
     dropped: [['british-empire', 'east-north-america'], ['colonial-americas', 'british-atlantic']],
     capitals: [
       ['new-netherland', 1626, -73.97, 40.78, 'New Amsterdam'],
@@ -4378,7 +4379,8 @@ const PACKS = [
       ['british-empire', 1750, -71.06, 42.36, 'Boston (Thirteen Colonies pack)'],
       ['british-empire', 1800, -77.04, 38.91, 'Washington (US pack)'],
       ['colonial-americas', 1750, -73.97, 40.78, 'New York (Thirteen Colonies pack)'],
-            ['powhatan', 1620, -76.74, 37.21, 'Jamestown (Powhatan Tidewater notched)'],
+            ['haudenosaunee', 1620, -73.97, 40.78, 'New Amsterdam (notched)'],
+      ['powhatan', 1620, -76.74, 37.21, 'Jamestown (Powhatan Tidewater notched)'],
       ['cherokee', 1750, -79.93, 32.78, 'Charleston (Cherokee coast notched)'],
       ['muscogee', 1750, -81.09, 32.08, 'Savannah (Muscogee coast notched)'],
       ['comanche', 1750, -98.49, 29.42, 'San Antonio (Comanche Texas notched)'],
