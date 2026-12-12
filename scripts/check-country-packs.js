@@ -72,6 +72,7 @@ import { iranPolities, iranShapeFixes } from '../src/globe-pack-iran.js';
 import { turkiyePolities, turkiyeShapeFixes } from '../src/globe-pack-turkiye.js';
 import { egyptPolities, egyptShapeFixes } from '../src/globe-pack-egypt.js';
 import { canadaPolities, canadaShapeFixes } from '../src/globe-pack-canada.js';
+import { usPolities, usShapeFixes } from '../src/globe-pack-us.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4276,7 +4277,7 @@ const PACKS = [
       ['north-west-company', 1807, -124.25, 54.44, 'Fort St. James'],
     ],
     on: {
-      1500: ['wendat-confederacy', 'haudenosaunee'],
+      1500: ['wendat-confederacy'],
       1620: ['wendat-confederacy', 'new-france'],
       1700: ['new-france', 'hudsons-bay-company'],
       1720: ['new-france', 'british-north-america'],
@@ -4299,9 +4300,8 @@ const PACKS = [
       ['colonial-americas', 1750, 'new-france'],
     ],
     present: [
-      ['british-empire', 1750, 'east-north-america'],
-      ['haudenosaunee', 1700, 'haud'],
-      ['new-france', 1700, 'canada'],
+      ['thirteen-colonies', 1750, 'atlantic'],
+            ['new-france', 1700, 'canada'],
       ['british-north-america', 1800, 'upper-canada'],
     ],
     notOver: [
@@ -4317,7 +4317,78 @@ const PACKS = [
       to: 1813,
       box: [-84, 41.6, -52.5, 52.5],
       planar: true,
-      with: ['british-empire', 'french-colonial', 'colonial-americas', 'haudenosaunee'],
+      with: ['british-empire', 'french-colonial', 'colonial-americas'],
+      remnants: [],
+    },
+  },
+  {
+    // Day 108 — United States: New Netherland, Thirteen Colonies, United States (to 1813), Louisiana,
+    // Florida and Spanish Borderlands on 53 Natural Earth pieces. Rough east-north-america / british-atlantic
+    // rings dropped; Haudenosaunee and Powhatan notched for pack contact zones.
+    country: 'us',
+    polities: usPolities,
+    fixes: usShapeFixes,
+    redrawn: {},
+    trimmed: ['cherokee', 'muscogee', 'comanche', 'powhatan'],
+    dropped: [['british-empire', 'east-north-america'], ['colonial-americas', 'british-atlantic']],
+    capitals: [
+      ['new-netherland', 1626, -73.97, 40.78, 'New Amsterdam'],
+      ['thirteen-colonies', 1607, -76.74, 37.21, 'Jamestown'],
+      ['thirteen-colonies', 1636, -71.06, 42.36, 'Boston'],
+      ['thirteen-colonies', 1681, -75.15, 39.95, 'Philadelphia'],
+      ['united-states', 1776, -75.15, 39.95, 'Philadelphia'],
+      ['united-states', 1803, -77.04, 38.91, 'Washington'],
+      ['louisiana-colony', 1718, -90.07, 29.95, 'New Orleans'],
+      ['spanish-florida', 1565, -81.31, 29.89, 'St Augustine'],
+      ['spanish-borderlands', 1598, -105.94, 35.69, 'Santa Fe'],
+      ['spanish-borderlands', 1776, -122.42, 37.77, 'San Francisco'],
+    ],
+    on: {
+      1620: ['new-netherland', 'thirteen-colonies'],
+      1700: ['thirteen-colonies', 'louisiana-colony', 'spanish-florida', 'spanish-borderlands'],
+      1750: ['thirteen-colonies', 'louisiana-colony', 'spanish-florida', 'spanish-borderlands'],
+      1770: ['thirteen-colonies', 'louisiana-colony', 'spanish-florida', 'spanish-borderlands'],
+      1790: ['united-states', 'louisiana-colony', 'spanish-florida', 'spanish-borderlands'],
+      1810: ['united-states', 'spanish-florida', 'spanish-borderlands'],
+    },
+    gone: {
+      1612: ['new-netherland'],
+      1666: ['new-netherland'],
+      1605: ['thirteen-colonies'],
+      1778: ['thirteen-colonies'],
+      1774: ['united-states'],
+      1680: ['louisiana-colony'],
+      1804: ['louisiana-colony'],
+      1563: ['spanish-florida'],
+      1596: ['spanish-borderlands'],
+      1815: usPolities.map((e) => e.id),
+    },
+    absent: [
+      ['british-empire', 1750, 'east-north-america'],
+      ['colonial-americas', 1750, 'british-atlantic'],
+      ['louisiana-colony', 1810, 'lower'],
+    ],
+    present: [
+      ['thirteen-colonies', 1750, 'atlantic'],
+      ['united-states', 1800, 'states'],
+      ['spanish-florida', 1700, 'florida'],
+      ['spanish-borderlands', 1800, 'california'],
+    ],
+    notOver: [
+      ['british-empire', 1750, -71.06, 42.36, 'Boston (Thirteen Colonies pack)'],
+      ['british-empire', 1800, -77.04, 38.91, 'Washington (US pack)'],
+      ['colonial-americas', 1750, -73.97, 40.78, 'New York (Thirteen Colonies pack)'],
+            ['powhatan', 1620, -76.74, 37.21, 'Jamestown (Powhatan Tidewater notched)'],
+      ['cherokee', 1750, -79.93, 32.78, 'Charleston (Cherokee coast notched)'],
+      ['muscogee', 1750, -81.09, 32.08, 'Savannah (Muscogee coast notched)'],
+      ['comanche', 1750, -98.49, 29.42, 'San Antonio (Comanche Texas notched)'],
+    ],
+    noOverlap: {
+      from: 1565,
+      to: 1813,
+      box: [-125, 24.5, -66.5, 49.5],
+      planar: true,
+      with: ['british-empire', 'colonial-americas'],
       remnants: [],
     },
   },

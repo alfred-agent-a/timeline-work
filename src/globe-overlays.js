@@ -74,6 +74,7 @@ import { iranPolities, applyIranShapeFixes } from './globe-pack-iran.js';
 import { turkiyePolities, applyTurkiyeShapeFixes } from './globe-pack-turkiye.js';
 import { egyptPolities, applyEgyptShapeFixes } from './globe-pack-egypt.js';
 import { canadaPolities, applyCanadaShapeFixes } from './globe-pack-canada.js';
+import { usPolities, applyUsShapeFixes } from './globe-pack-us.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6689,6 +6690,14 @@ for (const ent of canadaPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 108 — United States globe refinement (globe-pack-us.js): New Netherland, the Thirteen Colonies,
+// the United States to 1813, colonial Louisiana, Florida and the Spanish Borderlands.
+for (const ent of usPolities) {
+  const i = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (i >= 0) spatialEntities[i] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7376,3 +7385,5 @@ applyEgyptShapeFixes(spatialEntities, resolveRegionRing);
 // Day 107 — the older rough Canada rings (British, French, colonial) dropped; the Thirteen Colonies, British
 // Atlantic and Haudenosaunee rings notched out of the Canada pack; see globe-pack-canada.js.
 applyCanadaShapeFixes(spatialEntities, resolveRegionRing);
+// Day 108 — older Thirteen Colonies / British Atlantic rings dropped; Haudenosaunee and Powhatan notched; see globe-pack-us.js.
+applyUsShapeFixes(spatialEntities, resolveRegionRing);
