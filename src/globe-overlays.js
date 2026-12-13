@@ -75,6 +75,7 @@ import { turkiyePolities, applyTurkiyeShapeFixes } from './globe-pack-turkiye.js
 import { egyptPolities, applyEgyptShapeFixes } from './globe-pack-egypt.js';
 import { canadaPolities, applyCanadaShapeFixes } from './globe-pack-canada.js';
 import { usPolities, applyUsShapeFixes } from './globe-pack-us.js';
+import { australiaPolities, applyAustraliaShapeFixes } from './globe-pack-australia.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6698,6 +6699,13 @@ for (const ent of usPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 109 — Australia globe refinement (globe-pack-australia.js): New South Wales and Van Diemen's Land (1788–1813).
+for (const ent of australiaPolities) {
+  const i = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (i >= 0) spatialEntities[i] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7387,3 +7395,5 @@ applyEgyptShapeFixes(spatialEntities, resolveRegionRing);
 applyCanadaShapeFixes(spatialEntities, resolveRegionRing);
 // Day 108 — older Thirteen Colonies / British Atlantic rings dropped; Haudenosaunee and Powhatan notched; see globe-pack-us.js.
 applyUsShapeFixes(spatialEntities, resolveRegionRing);
+// Day 109 — British australia-east foothold dropped for 1780–1814; see globe-pack-australia.js.
+applyAustraliaShapeFixes(spatialEntities, resolveRegionRing);

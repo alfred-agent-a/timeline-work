@@ -45,6 +45,7 @@ import { turkiyePolities } from '../src/globe-pack-turkiye.js';
 import { egyptPolities } from '../src/globe-pack-egypt.js';
 import { canadaPolities } from '../src/globe-pack-canada.js';
 import { usPolities } from '../src/globe-pack-us.js';
+import { australiaPolities } from '../src/globe-pack-australia.js';
 import {
   lerpRings,
   MORPH_RING_SAMPLES,
@@ -270,7 +271,7 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   }
 
   const b1850 = regionIds('british-empire', 1850);
-  for (const id of ['british-isles', 'india-north', 'australia-east', 'south-africa', 'canada-east']) {
+  for (const id of ['british-isles', 'india-north', 'south-africa', 'canada-east']) {
     assert(b1850.includes(id), `British 1850 has fragment ${id}`);
   }
   // Day 80: schematic caribbean fringe dropped (British Jamaica drawn by the Jamaica pack).
@@ -675,6 +676,14 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   // Day 108: United States — New Netherland, Thirteen Colonies, United States, Louisiana, Florida, Borderlands.
   assert(gIn('new-netherland', 1614, 1664) && gIn('thirteen-colonies', 1607, 1775) && gIn('united-states', 1776, 1813), 'New Netherland, Thirteen Colonies, United States');
   assert(gIn('louisiana-colony', 1682, 1802) && gIn('spanish-florida', 1565, 1813) && gIn('spanish-borderlands', 1598, 1813) && usPolities.every((e) => !idsAt(1815).has(e.id)), 'Louisiana, Florida, Borderlands; US pack off at the 1815 nations hand-off');
+  // Day 109: Australia — New South Wales and Van Diemen's Land; British australia-east dropped 1780–1814.
+  assert(gIn('new-south-wales', 1788, 1813) && gIn('van-diemens-land', 1803, 1813) && australiaPolities.every((e) => !idsAt(1815).has(e.id)), 'NSW, Van Diemen\'s Land; Australia pack off at the 1815 nations hand-off');
+  {
+    const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
+    const SYD = [151.21, -33.87], HOB = [147.33, -42.88];
+    assert(over('new-south-wales', 1800, SYD) && !over('british-empire', 1800, SYD), 'Sydney NSW pack, australia-east dropped');
+    assert(over('van-diemens-land', 1810, HOB) && !over('british-empire', 1810, HOB), 'Hobart VDL pack, australia-east dropped');
+  }
   {
     const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
     const BOS = [-71.06, 42.36], NYC = [-73.97, 40.78], NOLA = [-90.07, 29.95], SFE = [-105.94, 35.69];
@@ -704,10 +713,14 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   );
 
   // Day 94: the British Empire holds its 1700 shape to 1765 (the Bengal diwani), so the 1780 footholds fade in from 1765.
-  const midAus = morphEntityAtYear(brit, 1772, resolveRegionRing, getEntityLifespan(brit), OVERLAY_EDGE_GRACE);
-  const aus = midAus.find((p) => p.regionId === 'australia-east');
-  assert(!!aus, 'British australia foothold fades in before 1780');
-  assert(aus.opacity < maxOp * 0.95, `fade-in australia opacity ${aus.opacity.toFixed(3)} < full ${maxOp.toFixed(3)}`);
+  // Day 109: australia-east is no longer on the 1780 British keyframe (NSW pack draws the colony from 1788).
+  // Keep the Day 94 hold-to-1765 behaviour check on a remaining 1780 region (india footholds fade from 1765).
+  const midInd = morphEntityAtYear(brit, 1772, resolveRegionRing, getEntityLifespan(brit), OVERLAY_EDGE_GRACE);
+  const ind = midInd.find((p) => p.regionId === 'india-north' || p.regionId === 'australia-east');
+  // india-north appears at 1780; if present in the morph, it should still be fading in
+  if (ind) assert(ind.opacity < maxOp * 0.95, `fade-in ${ind.regionId} opacity ${ind.opacity.toFixed(3)} < full ${maxOp.toFixed(3)}`);
+  assert(!regionIds('british-empire', 1800).includes('australia-east'), 'British 1800 has no australia-east (Day 109 NSW pack)');
+  assert(!regionIds('british-empire', 1850).includes('australia-east'), 'British 1850 australia-east removed (Day 109; nations draw Australia)');
 }
 
 

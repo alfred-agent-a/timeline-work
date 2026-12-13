@@ -33,6 +33,29 @@
   ],
   "items": [
     {
+      "id": "au-deep-time",
+      "name": "Deep-time Australia",
+      "start": -65000,
+      "end": -10000,
+      "region": "indigenous",
+      "icon": "🪨",
+      "description": "People reached Sahul (Pleistocene Australia–New Guinea) by at least 65,000 years ago. Continuous Aboriginal cultures shaped Country with fire, songlines and complex kinship; rock art at Kakadu, the Kimberley and elsewhere records that deep time.",
+      "sources": [
+        {
+          "title": "Wikipedia — History of Indigenous Australians",
+          "url": "https://en.wikipedia.org/wiki/History_of_Indigenous_Australians"
+        },
+        {
+          "title": "Wikipedia — Prehistory of Australia",
+          "url": "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+        },
+        {
+          "title": "Wikipedia — Sahul",
+          "url": "https://en.wikipedia.org/wiki/Sahul"
+        }
+      ]
+    },
+    {
       "id": "aboriginal-history",
       "name": "Aboriginal & Torres Strait Islander Peoples",
       "start": -65000,
@@ -56,6 +79,112 @@
           "start": 1606,
           "end": 1788
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Aboriginal Australians",
+          "url": "https://en.wikipedia.org/wiki/Aboriginal_Australians"
+        },
+        {
+          "title": "Wikipedia — Torres Strait Islanders",
+          "url": "https://en.wikipedia.org/wiki/Torres_Strait_Islanders"
+        },
+        {
+          "title": "Wikipedia — Indigenous Australians",
+          "url": "https://en.wikipedia.org/wiki/Indigenous_Australians"
+        }
+      ]
+    },
+    {
+      "id": "au-torres-strait",
+      "name": "Torres Strait Islanders",
+      "start": -2500,
+      "end": 1788,
+      "region": "indigenous",
+      "icon": "🏝️",
+      "description": "Torres Strait Islander peoples developed distinct Melanesian island cultures between Cape York and Papua, with dugong and turtle hunting, gardens and long-distance trade. Their seas and islands remain a separate Indigenous nationhood alongside Aboriginal Australia.",
+      "sources": [
+        {
+          "title": "Wikipedia — Torres Strait Islanders",
+          "url": "https://en.wikipedia.org/wiki/Torres_Strait_Islanders"
+        },
+        {
+          "title": "Wikipedia — Torres Strait",
+          "url": "https://en.wikipedia.org/wiki/Torres_Strait"
+        },
+        {
+          "title": "Wikipedia — Zenadth Kes",
+          "url": "https://en.wikipedia.org/wiki/Zenadth_Kes"
+        }
+      ]
+    },
+    {
+      "id": "au-makassar",
+      "name": "Makassar trepang fleets",
+      "start": 1700,
+      "end": 1907,
+      "region": "indigenous",
+      "icon": "🚢",
+      "description": "From at least the 1700s, Makassan trepangers from Sulawesi sailed to Arnhem Land and the Kimberley for sea cucumber, camping each wet season and trading with Yolngu and other peoples. The trade left loanwords, tamarind trees and rock-art praus; South Australia banned it in 1907.",
+      "sources": [
+        {
+          "title": "Wikipedia — Makassan contact with Australia",
+          "url": "https://en.wikipedia.org/wiki/Makassan_contact_with_Australia"
+        },
+        {
+          "title": "Wikipedia — Trepanging",
+          "url": "https://en.wikipedia.org/wiki/Trepanging"
+        },
+        {
+          "title": "Wikipedia — Yolngu",
+          "url": "https://en.wikipedia.org/wiki/Yolngu"
+        }
+      ]
+    },
+    {
+      "id": "au-cook",
+      "name": "Cook charts the east coast",
+      "start": 1770,
+      "end": 1770,
+      "region": "colonial",
+      "icon": "🧭",
+      "description": "James Cook in HM Bark Endeavour charted Australia’s east coast in 1770, naming New South Wales and claiming it for Britain at Possession Island. Aboriginal nations already held the Country; Cook’s claim was the paper seed of the later colony.",
+      "sources": [
+        {
+          "title": "Wikipedia — First voyage of James Cook",
+          "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+        },
+        {
+          "title": "Wikipedia — Possession Island (Queensland)",
+          "url": "https://en.wikipedia.org/wiki/Possession_Island_(Queensland)"
+        },
+        {
+          "title": "Wikipedia — HM Bark Endeavour",
+          "url": "https://en.wikipedia.org/wiki/HM_Bark_Endeavour"
+        }
+      ]
+    },
+    {
+      "id": "au-first-fleet",
+      "name": "First Fleet",
+      "start": 1787,
+      "end": 1788,
+      "region": "colonial",
+      "icon": "⚓",
+      "description": "Eleven ships under Arthur Phillip sailed from England with convicts, marines and supplies. They reached Botany Bay in January 1788, then moved to Port Jackson; the British flag was raised at Sydney Cove on 26 January — Invasion Day / Australia Day.",
+      "sources": [
+        {
+          "title": "Wikipedia — First Fleet",
+          "url": "https://en.wikipedia.org/wiki/First_Fleet"
+        },
+        {
+          "title": "Wikipedia — Arthur Phillip",
+          "url": "https://en.wikipedia.org/wiki/Arthur_Phillip"
+        },
+        {
+          "title": "Wikipedia — Sydney Cove",
+          "url": "https://en.wikipedia.org/wiki/Sydney_Cove"
+        }
       ]
     },
     {
@@ -77,6 +206,135 @@
           "start": 1820,
           "end": 1850
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — History of Australia (1788–1850)",
+          "url": "https://en.wikipedia.org/wiki/History_of_Australia_(1788–1850)"
+        },
+        {
+          "title": "Wikipedia — Convicts in Australia",
+          "url": "https://en.wikipedia.org/wiki/Convicts_in_Australia"
+        },
+        {
+          "title": "Wikipedia — Colony of New South Wales",
+          "url": "https://en.wikipedia.org/wiki/Colony_of_New_South_Wales"
+        }
+      ]
+    },
+    {
+      "id": "au-hawkesbury",
+      "name": "Hawkesbury and early expansion",
+      "start": 1794,
+      "end": 1810,
+      "region": "colonial",
+      "icon": "🌾",
+      "description": "Farms spread along the Hawkesbury–Nepean in the 1790s, triggering war with the Dharug under leaders such as Pemulwuy. Coal River (Newcastle) opened in 1801. Governor Macquarie (1810–21) rebuilt Sydney and pushed the settled counties to the Limits of Location.",
+      "sources": [
+        {
+          "title": "Wikipedia — Pemulwuy",
+          "url": "https://en.wikipedia.org/wiki/Pemulwuy"
+        },
+        {
+          "title": "Wikipedia — Hawkesbury and Nepean Wars",
+          "url": "https://en.wikipedia.org/wiki/Hawkesbury_and_Nepean_Wars"
+        },
+        {
+          "title": "Wikipedia — Lachlan Macquarie",
+          "url": "https://en.wikipedia.org/wiki/Lachlan_Macquarie"
+        }
+      ]
+    },
+    {
+      "id": "au-flinders-bass",
+      "name": "Bass and Flinders",
+      "start": 1795,
+      "end": 1803,
+      "region": "colonial",
+      "icon": "🛶",
+      "description": "George Bass and Matthew Flinders proved Tasmania was an island (1798–99) and Flinders circumnavigated the continent in Investigator (1801–03), using the name “Australia” in his charts. Their surveys fixed the outline the colonies later claimed.",
+      "sources": [
+        {
+          "title": "Wikipedia — Matthew Flinders",
+          "url": "https://en.wikipedia.org/wiki/Matthew_Flinders"
+        },
+        {
+          "title": "Wikipedia — George Bass",
+          "url": "https://en.wikipedia.org/wiki/George_Bass"
+        },
+        {
+          "title": "Wikipedia — Circumnavigation of Australia",
+          "url": "https://en.wikipedia.org/wiki/Circumnavigation_of_Australia"
+        }
+      ]
+    },
+    {
+      "id": "au-van-diemens-land",
+      "name": "Van Diemen's Land settled",
+      "start": 1803,
+      "end": 1825,
+      "region": "colonial",
+      "icon": "🗺️",
+      "description": "Britain planted convict stations at Risdon Cove and Hobart (1803–04) and Port Dalrymple (Launceston). The island remained under New South Wales until it became a separate colony in 1825; violence against Palawa peoples intensified in the Black War of the 1820s–30s.",
+      "sources": [
+        {
+          "title": "Wikipedia — Van Diemen's Land",
+          "url": "https://en.wikipedia.org/wiki/Van_Diemen's_Land"
+        },
+        {
+          "title": "Wikipedia — Hobart",
+          "url": "https://en.wikipedia.org/wiki/Hobart"
+        },
+        {
+          "title": "Wikipedia — Black War",
+          "url": "https://en.wikipedia.org/wiki/Black_War"
+        }
+      ]
+    },
+    {
+      "id": "au-bligh-rum",
+      "name": "Rum Rebellion",
+      "start": 1808,
+      "end": 1810,
+      "region": "conflicts",
+      "icon": "🍾",
+      "description": "Officers of the New South Wales Corps deposed Governor William Bligh on 26 January 1808 — the Rum Rebellion, the only successful armed takeover of an Australian government. Lachlan Macquarie restored crown authority in 1810.",
+      "sources": [
+        {
+          "title": "Wikipedia — Rum Rebellion",
+          "url": "https://en.wikipedia.org/wiki/Rum_Rebellion"
+        },
+        {
+          "title": "Wikipedia — William Bligh",
+          "url": "https://en.wikipedia.org/wiki/William_Bligh"
+        },
+        {
+          "title": "Wikipedia — New South Wales Corps",
+          "url": "https://en.wikipedia.org/wiki/New_South_Wales_Corps"
+        }
+      ]
+    },
+    {
+      "id": "au-blue-mountains",
+      "name": "Crossing the Blue Mountains",
+      "start": 1813,
+      "end": 1815,
+      "region": "colonial",
+      "icon": "⛰️",
+      "description": "Blaxland, Lawson and Wentworth crossed the Blue Mountains in 1813; a road to Bathurst followed in 1815 and opened the western plains to squatters. For Aboriginal nations west of the divide, the crossing began a new wave of dispossession.",
+      "sources": [
+        {
+          "title": "Wikipedia — 1813 crossing of the Blue Mountains",
+          "url": "https://en.wikipedia.org/wiki/1813_crossing_of_the_Blue_Mountains"
+        },
+        {
+          "title": "Wikipedia — Bathurst, New South Wales",
+          "url": "https://en.wikipedia.org/wiki/Bathurst,_New_South_Wales"
+        },
+        {
+          "title": "Wikipedia — Gregory Blaxland",
+          "url": "https://en.wikipedia.org/wiki/Gregory_Blaxland"
+        }
       ]
     },
     {
@@ -97,6 +355,20 @@
           "name": "Colonial Self-Government",
           "start": 1855,
           "end": 1901
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Australian gold rushes",
+          "url": "https://en.wikipedia.org/wiki/Australian_gold_rushes"
+        },
+        {
+          "title": "Wikipedia — Eureka Rebellion",
+          "url": "https://en.wikipedia.org/wiki/Eureka_Rebellion"
+        },
+        {
+          "title": "Wikipedia — History of Australia (1851–1900)",
+          "url": "https://en.wikipedia.org/wiki/History_of_Australia_(1851–1900)"
         }
       ]
     },
@@ -124,6 +396,20 @@
           "start": 1919,
           "end": 1945
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Federation of Australia",
+          "url": "https://en.wikipedia.org/wiki/Federation_of_Australia"
+        },
+        {
+          "title": "Wikipedia — White Australia policy",
+          "url": "https://en.wikipedia.org/wiki/White_Australia_policy"
+        },
+        {
+          "title": "Wikipedia — Australia in the War of 1939–1945",
+          "url": "https://en.wikipedia.org/wiki/Australia_in_the_War_of_1939–1945"
+        }
       ]
     },
     {
@@ -150,6 +436,20 @@
           "start": 1996,
           "end": 2007
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Post-war immigration to Australia",
+          "url": "https://en.wikipedia.org/wiki/Post-war_immigration_to_Australia"
+        },
+        {
+          "title": "Wikipedia — Whitlam government",
+          "url": "https://en.wikipedia.org/wiki/Whitlam_government"
+        },
+        {
+          "title": "Wikipedia — Mabo v Queensland (No 2)",
+          "url": "https://en.wikipedia.org/wiki/Mabo_v_Queensland_(No_2)"
+        }
       ]
     },
     {
@@ -175,6 +475,20 @@
           "name": "Modern Australia",
           "start": 2022,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — History of Australia (2000s)",
+          "url": "https://en.wikipedia.org/wiki/History_of_Australia_(2000s)"
+        },
+        {
+          "title": "Wikipedia — National Apology to the Stolen Generations",
+          "url": "https://en.wikipedia.org/wiki/National_Apology_to_the_Stolen_Generations"
+        },
+        {
+          "title": "Wikipedia — COVID-19 pandemic in Australia",
+          "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic_in_Australia"
         }
       ]
     }
