@@ -46,6 +46,7 @@ import { egyptPolities } from '../src/globe-pack-egypt.js';
 import { canadaPolities } from '../src/globe-pack-canada.js';
 import { usPolities } from '../src/globe-pack-us.js';
 import { australiaPolities } from '../src/globe-pack-australia.js';
+import { ethiopiaPolities } from '../src/globe-pack-ethiopia.js';
 import {
   lerpRings,
   MORPH_RING_SAMPLES,
@@ -678,6 +679,8 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   assert(gIn('louisiana-colony', 1682, 1802) && gIn('spanish-florida', 1565, 1813) && gIn('spanish-borderlands', 1598, 1813) && usPolities.every((e) => !idsAt(1815).has(e.id)), 'Louisiana, Florida, Borderlands; US pack off at the 1815 nations hand-off');
   // Day 109: Australia — New South Wales and Van Diemen's Land; British australia-east dropped 1780–1814.
   assert(gIn('new-south-wales', 1788, 1813) && gIn('van-diemens-land', 1803, 1813) && australiaPolities.every((e) => !idsAt(1815).has(e.id)), 'NSW, Van Diemen\'s Land; Australia pack off at the 1815 nations hand-off');
+  // Day 110: Ethiopia — Aksum, Zagwe, Adal, Ethiopian Empire; pack off at 1815 nations hand-off.
+  assert(gIn('axum', 100, 900) && gIn('zagwe-dynasty', 1137, 1260) && gIn('adal-sultanate', 1415, 1577) && gIn('ethiopian-empire', 1270, 1813) && ethiopiaPolities.every((e) => !idsAt(1815).has(e.id)), 'Aksum, Zagwe, Adal, Ethiopian Empire; Ethiopia pack off at the 1815 nations hand-off');
   {
     const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
     const SYD = [151.21, -33.87], HOB = [147.33, -42.88];

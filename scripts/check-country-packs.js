@@ -74,6 +74,7 @@ import { egyptPolities, egyptShapeFixes } from '../src/globe-pack-egypt.js';
 import { canadaPolities, canadaShapeFixes } from '../src/globe-pack-canada.js';
 import { usPolities, usShapeFixes } from '../src/globe-pack-us.js';
 import { australiaPolities, australiaShapeFixes } from '../src/globe-pack-australia.js';
+import { ethiopiaPolities, ethiopiaShapeFixes } from '../src/globe-pack-ethiopia.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4438,6 +4439,71 @@ const PACKS = [
       box: [112, -44, 154, -10],
       planar: true,
       with: ['british-empire'],
+      remnants: [],
+    },
+  },
+  {
+    // Day 110 — Ethiopia: Aksum, Zagwe, Adal and Ethiopian Empire on 14 Natural Earth pieces
+    // (ETH kilils + ERI + Himyar). Day 58 rings replaced by id; pack stops by 1813.
+    country: 'ethiopia',
+    polities: ethiopiaPolities,
+    fixes: ethiopiaShapeFixes,
+    redrawn: {},
+    trimmed: [],
+    dropped: [],
+    capitals: [
+      ['axum', 350, 38.72, 14.13, 'Aksum'],
+      ['axum', 530, 39.66, 15.26, 'Adulis'],
+      ['axum', 530, 44.40, 14.21, 'Zafar'],
+      ['zagwe-dynasty', 1200, 39.05, 12.03, 'Lalibela'],
+      ['adal-sultanate', 1415, 42.04, 9.63, 'Harar'],
+      ['adal-sultanate', 1535, 42.04, 9.63, 'Harar'],
+      ['ethiopian-empire', 1270, 39.53, 9.68, 'Shewa'],
+      ['ethiopian-empire', 1700, 37.47, 12.61, 'Gondar'],
+      ['ethiopian-empire', 1813, 37.47, 12.61, 'Gondar'],
+    ],
+    on: {
+      350: ['axum'],
+      530: ['axum'],
+      1200: ['zagwe-dynasty'],
+      1340: ['ethiopian-empire'],
+      1450: ['ethiopian-empire', 'adal-sultanate'],
+      1535: ['ethiopian-empire', 'adal-sultanate'],
+      1700: ['ethiopian-empire'],
+      1810: ['ethiopian-empire'],
+    },
+    gone: {
+      50: ['axum'],
+      1000: ['zagwe-dynasty'],
+      1100: ['ethiopian-empire'],
+      1400: ['adal-sultanate'],
+      1815: ethiopiaPolities.map((e) => e.id),
+    },
+    absent: [
+      ['axum', 350, 'himyar'],
+      ['axum', 900, 'himyar'],
+      ['adal-sultanate', 1415, 'ethiopia'],
+      ['ethiopian-empire', 1340, 'adal'],
+    ],
+    present: [
+      ['axum', 530, 'himyar'],
+      ['axum', 350, 'aksum'],
+      ['zagwe-dynasty', 1200, 'zagwe'],
+      ['adal-sultanate', 1535, 'adal'],
+      ['ethiopian-empire', 1700, 'ethiopia'],
+    ],
+    notOver: [
+      ['adal-sultanate', 1535, 37.47, 12.61, 'Gondar (Ethiopian remnant)'],
+      ['ethiopian-empire', 1535, 42.04, 9.63, 'Harar (Adal)'],
+      ['axum', 530, 37.47, 12.61, 'Gondar (not yet Aksumite core)'],
+      ['zagwe-dynasty', 1200, 42.04, 9.63, 'Harar (east of Zagwe)'],
+    ],
+    noOverlap: {
+      from: 100,
+      to: 1813,
+      box: [32, 3, 48, 18],
+      planar: true,
+      with: ['kush'],
       remnants: [],
     },
   },
