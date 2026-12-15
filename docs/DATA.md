@@ -214,6 +214,8 @@ Day 109 (Australia globe refinement) cuts Natural Earth 1:10m admin-1 states int
 
 Day 110 (Ethiopia globe refinement) cuts Natural Earth 1:10m admin-1 kilils and Eritrean regions into **14 pieces** (Tigray; Amhara Gondar/Lasta/Shewa; Oromia with Addis; Afar; Harari with Dire Dawa; Somali; SNNPR; Benishangul; Gambela; Eritrea north/south; Himyar from Yemen NE pieces). **Timeline:** 8 → 20 sourced items (60 sources). **Polities (4, 38 keyframes):** Aksum, Zagwe, Adal Sultanate (new), and Ethiopian Empire — Day 58 rings replaced by id. Pack stops by 1813 (nations layer draws Ethiopia from 1815).
 
+Day 111 (Nigeria globe refinement) cuts Natural Earth 1:10m admin-1 states into **30 pieces** (Niger split at 9.9°N for Nupe, Osun at 7.6°N for Ife, Kogi at 6.75°E for Igala; FCT folded into Nasarawa), each cut clear of the Day 85/86 Chad and Cameroon pieces so Kanem–Bornu, Mandara, Bamum, Nso and Duala never overlap. **Timeline:** 9 → 24 sourced items (72 sources). **Polities (11, 85 keyframes):** Hausa city-states (one region per state), Sokoto Caliphate, Kingdom of Benin and Oyo Empire (Day 58 rings replaced by id), plus Kebbi, Ife, Nri, Nupe, Igala, Kwararafa and the Aro Confederacy. Kanem–Bornu stays the Chad pack's. No trims needed (Songhai's rings already clear the pieces). Pack stops by 1813.
+
 `scripts/check-country-packs.js` (in `npm run validate`, one `PACKS` row per country) checks:
 
 - rings are closed and don't cross themselves;

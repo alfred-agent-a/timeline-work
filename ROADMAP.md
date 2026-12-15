@@ -1015,7 +1015,7 @@ Proposed order:
 4. **Central Africa:** DR Congo, Angola, Cameroon, Chad (Kongo, Luba, Lunda, Kanem-Bornu). **DR Congo ✅ (Day 83, merged #98: new timeline + globe). Angola ✅ (Day 84, merged #99: new timeline + globe). Cameroon ✅ (Day 85, merged #100: new timeline + globe). Chad ✅ (Day 86, merged #101: new timeline + globe). Pack 4 complete; next item 5, Southeast Europe (Serbia first).**
 5. **Southeast Europe:** Serbia, Bulgaria, Romania, Croatia, Albania, Greece refinement (Byzantine/Ottoman/medieval kingdoms). **Serbia ✅ (Day 87, merged #102: new timeline + globe). Bulgaria ✅ (Day 88, merged #104: new timeline + globe). Romania ✅ (Day 89, merged #105: new timeline + globe). Croatia ✅ (Day 90, merged #106: new timeline + globe). Albania ✅ (Day 91, merged #107: new timeline + globe). Greece refinement ✅ (Day 92, merged #108: timeline deepened + globe). Pack 5 complete. Next South Asia pack 6 (Pakistan first).**
 6. **South Asia:** Pakistan, Bangladesh, Sri Lanka, Nepal, India refinement (Mauryan → Mughal regional kingdoms). **Pakistan ✅ (Day 93, merged #110: timeline deepened + globe). Bangladesh ✅ (Day 94, merged #111: new timeline + globe). Sri Lanka ✅ (Day 95, merged #112: new timeline + globe). Nepal ✅ (Day 96, merged #113: new timeline + globe). India refinement ✅ (Day 97, merged #114: timeline 9 → 29 items + globe). Pack 6 complete; next item 7, globe refinement of the existing 38 countries.**
-7. **Globe refinement of the existing 38 countries**, one or a few per day, biggest gaps first. These packs are mostly globe work, as their timelines already exist. **China ✅ (Day 98, merged #115: timeline 12 → 26 items + globe). South Korea ✅ (Day 99, merged #116: timeline 7 → 24 items + globe). Japan ✅ (Day 100, merged #117: timeline 8 → 33 items + globe). Viet Nam ✅ (Day 101, merged #118: timeline 7 → 31 items + globe). Thailand ✅ (Day 102, merged #119: timeline 8 → 30 items + globe). Indonesia ✅ (Day 103, merged #121: timeline 9 → 39 items + globe). Iran ✅ (Day 104, done-in-PR: timeline 8 → 43 items + globe). Türkiye ✅ (Day 105, done-in-PR: timeline 6 → 24 items + globe). Egypt ✅ (Day 106, done-in-PR: timeline 7 → 27 items + globe). Canada ✅ (Day 107, done-in-PR: timeline 7 → 25 items + globe). United States of America ✅ (Day 108, done-in-PR: timeline 10 → 26 items + globe). Australia ✅ (Day 109, done-in-PR: timeline 6 → 16 items + globe). Ethiopia ✅ (Day 110, done-in-PR: timeline 8 → 20 items + globe). Next Nigeria (one of the 15 still Globe `partial`).**
+7. **Globe refinement of the existing 38 countries**, one or a few per day, biggest gaps first. These packs are mostly globe work, as their timelines already exist. **China ✅ (Day 98, merged #115: timeline 12 → 26 items + globe). South Korea ✅ (Day 99, merged #116: timeline 7 → 24 items + globe). Japan ✅ (Day 100, merged #117: timeline 8 → 33 items + globe). Viet Nam ✅ (Day 101, merged #118: timeline 7 → 31 items + globe). Thailand ✅ (Day 102, merged #119: timeline 8 → 30 items + globe). Indonesia ✅ (Day 103, merged #121: timeline 9 → 39 items + globe). Iran ✅ (Day 104, done-in-PR: timeline 8 → 43 items + globe). Türkiye ✅ (Day 105, done-in-PR: timeline 6 → 24 items + globe). Egypt ✅ (Day 106, done-in-PR: timeline 7 → 27 items + globe). Canada ✅ (Day 107, done-in-PR: timeline 7 → 25 items + globe). United States of America ✅ (Day 108, done-in-PR: timeline 10 → 26 items + globe). Australia ✅ (Day 109, done-in-PR: timeline 6 → 16 items + globe). Ethiopia ✅ (Day 110, done-in-PR: timeline 8 → 20 items + globe). Nigeria ✅ (Day 111, done-in-PR: timeline 9 → 24 items + globe). Next Poland (one of the 14 still Globe `partial`).**
 
 #### Day 65 — Pack 1 globe backfill: Peru — done (merged, PR #79)
 
@@ -1751,6 +1751,17 @@ Australia had a 6-item timeline with no sources. On the globe before 1815 it was
 - **Checks:** PACK=ethiopia country-packs, lifespan, schema, cities, lidar-shapes.
 - **Next:** Phase 5 item 7 — Nigeria (one of the 15 countries still Globe `partial`).
 
+#### Day 111 — Phase 5 item 7: Nigeria globe refinement (Timeline + Globe) — done-in-PR
+
+Nigeria had a 9-item timeline with no sources. On the globe before 1815 it had only the Day 58 schematic Hausa, Sokoto, Benin and Oyo rings, plus the Chad pack's Kanem–Bornu in the north-east. This pack redraws those four on Natural Earth pieces and adds seven more states; it stops by 1813.
+
+- **Timeline:** 9 → 24 sourced items (72 sources).
+- **Polities (11, 85 keyframes):** Hausa city-states (1100–1808), Kebbi (1516–1806), Sokoto Caliphate (1804–1813), Benin (1200–1813), Oyo (1400–1813), Ife (1000–1813), Nri (950–1813), Nupe (1531–1813), Igala (1500–1813), Kwararafa (1500–1813), Aro Confederacy (1690–1813).
+- **Pieces:** 30 state pieces cut clear of the Chad and Cameroon pieces; no neighbour trims needed.
+- **Cities / pins:** +9 cities, +16 event pins.
+- **Validate:** `PACK=nigeria` / `PACK=chad` / `PACK=cameroon` / `PACK=china`, `check-overlay-lifespan.js`, `check-inland-africa.js`, local schema validation, cities.
+- **Next:** Phase 5 item 7 — Poland (one of the 14 countries still Globe `partial`).
+
 
 
 ### 13. Fill the globe, region by region (after the packs above)
@@ -1905,7 +1916,7 @@ A sensible near-term sequence:
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (15 still Globe `partial` in docs/COVERAGE.md after Ethiopia, Day 110, done-in-PR), biggest gaps first: next Nigeria. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (14 still Globe `partial` in docs/COVERAGE.md after Nigeria, Day 111, done-in-PR), biggest gaps first: next Poland. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 

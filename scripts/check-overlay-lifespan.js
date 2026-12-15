@@ -47,6 +47,7 @@ import { canadaPolities } from '../src/globe-pack-canada.js';
 import { usPolities } from '../src/globe-pack-us.js';
 import { australiaPolities } from '../src/globe-pack-australia.js';
 import { ethiopiaPolities } from '../src/globe-pack-ethiopia.js';
+import { nigeriaPolities } from '../src/globe-pack-nigeria.js';
 import {
   lerpRings,
   MORPH_RING_SAMPLES,
@@ -681,6 +682,15 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   assert(gIn('new-south-wales', 1788, 1813) && gIn('van-diemens-land', 1803, 1813) && australiaPolities.every((e) => !idsAt(1815).has(e.id)), 'NSW, Van Diemen\'s Land; Australia pack off at the 1815 nations hand-off');
   // Day 110: Ethiopia — Aksum, Zagwe, Adal, Ethiopian Empire; pack off at 1815 nations hand-off.
   assert(gIn('axum', 100, 900) && gIn('zagwe-dynasty', 1137, 1260) && gIn('adal-sultanate', 1415, 1577) && gIn('ethiopian-empire', 1270, 1813) && ethiopiaPolities.every((e) => !idsAt(1815).has(e.id)), 'Aksum, Zagwe, Adal, Ethiopian Empire; Ethiopia pack off at the 1815 nations hand-off');
+  // Day 111: Nigeria — Hausa states, Kebbi, Sokoto, Benin, Oyo, Ife, Nri, Nupe, Igala, Kwararafa, Aro; off at 1815.
+  assert(gIn('hausa-states', 1100, 1808) && gIn('kebbi-kingdom', 1516, 1806) && gIn('sokoto-caliphate', 1804, 1813) && gIn('nupe-kingdom', 1531, 1813), 'Hausa states to 1808, Kebbi 1516–1806, Sokoto from 1804, Nupe');
+  assert(gIn('benin-kingdom', 1200, 1813) && gIn('oyo-empire', 1400, 1813) && gIn('aro-confederacy', 1690, 1813) && nigeriaPolities.every((e) => !idsAt(1815).has(e.id)), 'Benin, Oyo, Aro; Nigeria pack off at the 1815 nations hand-off');
+  {
+    const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
+    const KAN = [8.52, 12.0], OYO = [4.15, 8.95];
+    assert(over('hausa-states', 1700, KAN) && !over('hausa-states', 1810, KAN) && over('sokoto-caliphate', 1810, KAN), 'Kano Hausa, then Sokoto’s from 1807');
+    assert(over('oyo-empire', 1750, OYO) && !over('nupe-kingdom', 1750, OYO), 'Oyo-Ile Oyo’s, not Nupe’s');
+  }
   {
     const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
     const SYD = [151.21, -33.87], HOB = [147.33, -42.88];

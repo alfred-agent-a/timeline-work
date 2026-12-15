@@ -104,7 +104,7 @@ const hausa = build({
 
 // ---- Kebbi (new) --------------------------------------------------------------------------------
 const kebbi = build({
-  id: 'kebbi-kingdom', name: 'Kingdom of Kebbi', color: '#0E7490', type: 'state',
+  id: 'kebbi-kingdom', name: 'Kingdom of Kebbi', color: '#1E6091', type: 'state',
   description: 'Kanta Kotal, a general of Songhai, broke away around 1516 and made Kebbi on the Rima and Niger a strong kingdom with its capital at Surame, holding off both Songhai and Bornu. It declined in the 18th century and fell to the Sokoto jihad in 1805–08.',
   timelineItemIds: ['ng-kebbi'],
   confidence: APR('Kanta’s revolt and Surame’s walls are recorded; the frontier with Songhai and Gobir is approximate.'),
@@ -125,7 +125,7 @@ const sokoto = build({
   sources: [W('Sokoto Caliphate'), W('Usman dan Fodio'), W('Fulani War'), W('Adamawa Emirate'), GHA, NE],
 }, [
   [1804, 'Jihad begins in Gobir', { sokoto: R('Degel and the Rima valley', ['SOKOTO']) }, APR('Usman dan Fodio’s followers held the Rima valley after Tabkin Kwotto (1804).')],
-  [1807, 'Kebbi, Kano and Katsina taken', { sokoto: R('Sokoto Caliphate', ['SOKOTO', 'KEBBI', 'KATSINA', 'KANO', 'JIGAWA']) }, APR('Flag-bearers installed emirs in Kano and Katsina (1807).')],
+  [1807, 'Kebbi, Kano and Katsina taken', { sokoto: R('Sokoto Caliphate', ['SOKOTO', 'KEBBI']), east: R('Kano and Katsina emirates', ['KATSINA', 'KANO', 'JIGAWA']) }, APR('Flag-bearers installed emirs in Kano and Katsina (1807).')],
   [1809, 'Sokoto founded; emirates spread', { sokoto: R('Sokoto Caliphate', ['SOKOTO', 'KEBBI', 'KATSINA', 'KANO', 'JIGAWA', 'ZAMFARA', 'KADUNA', 'BAUCHI', 'GOMBE', 'ADAMAWA']) }, APR('Muhammad Bello founded Sokoto (1809); Bauchi, Gombe and Adamawa (Fombina) emirates formed.')],
   [1810, 'Hausa kingdoms conquered', { sokoto: R('Sokoto Caliphate', ['SOKOTO', 'KEBBI', 'KATSINA', 'KANO', 'JIGAWA', 'ZAMFARA', 'KADUNA', 'BAUCHI', 'GOMBE', 'ADAMAWA']) }, APR('The caliphate of emirates; Nupe and Ilorin were taken only after 1813.')],
   [1813, 'Caliphate of emirates (pack ends)', { sokoto: R('Sokoto Caliphate', ['SOKOTO', 'KEBBI', 'KATSINA', 'KANO', 'JIGAWA', 'ZAMFARA', 'KADUNA', 'BAUCHI', 'GOMBE', 'ADAMAWA']) }, APR('The nations layer draws Sokoto from 1815.')],
