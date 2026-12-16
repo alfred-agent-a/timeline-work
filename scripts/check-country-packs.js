@@ -76,6 +76,7 @@ import { usPolities, usShapeFixes } from '../src/globe-pack-us.js';
 import { australiaPolities, australiaShapeFixes } from '../src/globe-pack-australia.js';
 import { ethiopiaPolities, ethiopiaShapeFixes } from '../src/globe-pack-ethiopia.js';
 import { nigeriaPolities, nigeriaShapeFixes } from '../src/globe-pack-nigeria.js';
+import { polandPolities, polandShapeFixes } from '../src/globe-pack-poland.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4571,6 +4572,96 @@ const PACKS = [
       planar: true,
       with: ['kanem-bornu', 'songhai-empire', 'mandara', 'bamum-kingdom', 'nso-kingdom', 'duala'],
       remnants: [],
+    },
+  },
+  {
+    // Day 112 — Poland: 16 new polities on 34 Natural Earth voivodeship pieces (several cut on straight
+    // lines along historical boundaries). The Holy Roman Empire and Viking-age rings are notched off the
+    // pieces; the Empire's fade is one year so its shrinking ring doesn't swing into Silesia. Pack stops by 1813.
+    country: 'poland',
+    polities: polandPolities,
+    fixes: polandShapeFixes,
+    redrawn: {},
+    trimmed: ['holy-roman-empire', 'viking-age'],
+    dropped: [],
+    capitals: [
+      ['kingdom-of-poland', 990, 17.60, 52.53, 'Gniezno'],
+      ['kingdom-of-poland', 1320, 19.94, 50.06, 'Kraków'],
+      ['kingdom-of-poland', 1466, 18.65, 54.35, 'Gdańsk (Royal Prussia)'],
+      ['kingdom-of-poland', 1569, 21.01, 52.23, 'Warsaw'],
+      ['old-prussians', 960, 19.40, 54.16, 'Truso (Elbląg)'],
+      ['duchy-of-pomerania', 1121, 14.55, 53.43, 'Szczecin'],
+      ['duchy-of-pomerelia', 1227, 18.65, 54.35, 'Gdańsk'],
+      ['silesian-duchies', 1138, 17.04, 51.11, 'Wrocław'],
+      ['silesian-duchies', 1742, 18.63, 49.75, 'Cieszyn'],
+      ['duchy-of-masovia', 1351, 19.71, 52.55, 'Płock'],
+      ['duchy-of-masovia', 1525, 21.01, 52.23, 'Warsaw'],
+      ['red-ruthenia', 1253, 22.77, 49.78, 'Przemyśl'],
+      ['red-ruthenia', 1253, 23.47, 51.13, 'Chełm'],
+      ['grand-duchy-of-lithuania', 1422, 22.66, 52.40, 'Drohiczyn'],
+      ['grand-duchy-of-lithuania', 1569, 22.93, 54.10, 'Suwałki'],
+      ['teutonic-order', 1230, 18.43, 53.35, 'Chełmno'],
+      ['teutonic-order', 1308, 19.03, 54.04, 'Malbork'],
+      ['margraviate-of-brandenburg', 1270, 15.23, 52.73, 'Gorzów (Landsberg)'],
+      ['swedish-pomerania', 1653, 14.55, 53.43, 'Szczecin'],
+      ['duchy-of-prussia', 1525, 22.36, 53.83, 'Ełk (Lyck)'],
+      ['kingdom-of-prussia', 1742, 17.04, 51.11, 'Wrocław (Breslau)'],
+      ['kingdom-of-prussia', 1772, 18.0, 53.12, 'Bydgoszcz (Bromberg)'],
+      ['kingdom-of-prussia', 1795, 21.01, 52.23, 'Warsaw'],
+      ['habsburg-galicia', 1772, 22.0, 50.04, 'Rzeszów'],
+      ['habsburg-galicia', 1795, 19.94, 50.06, 'Kraków'],
+      ['duchy-of-warsaw', 1807, 21.01, 52.23, 'Warsaw'],
+      ['duchy-of-warsaw', 1809, 22.57, 51.25, 'Lublin'],
+      ['bialystok-oblast', 1807, 23.16, 53.13, 'Białystok'],
+    ],
+    on: {
+      1000: ['kingdom-of-poland', 'old-prussians', 'red-ruthenia'],
+      1250: ['kingdom-of-poland', 'old-prussians', 'duchy-of-pomerania', 'duchy-of-pomerelia', 'silesian-duchies', 'duchy-of-masovia', 'red-ruthenia', 'teutonic-order', 'margraviate-of-brandenburg'],
+      1500: ['kingdom-of-poland', 'duchy-of-pomerania', 'silesian-duchies', 'duchy-of-masovia', 'grand-duchy-of-lithuania', 'teutonic-order', 'margraviate-of-brandenburg'],
+      1650: ['kingdom-of-poland', 'grand-duchy-of-lithuania', 'silesian-duchies', 'swedish-pomerania', 'duchy-of-prussia', 'margraviate-of-brandenburg'],
+      1800: ['kingdom-of-prussia', 'habsburg-galicia', 'silesian-duchies'],
+      1810: ['kingdom-of-prussia', 'habsburg-galicia', 'duchy-of-warsaw', 'bialystok-oblast', 'silesian-duchies'],
+    },
+    gone: {
+      950: ['kingdom-of-poland', 'old-prussians', 'red-ruthenia'],
+      1290: ['old-prussians'],
+      1300: ['duchy-of-pomerelia'],
+      1345: ['red-ruthenia'],
+      1530: ['teutonic-order', 'duchy-of-masovia'],
+      1640: ['duchy-of-pomerania'],
+      1705: ['duchy-of-prussia', 'margraviate-of-brandenburg'],
+      1725: ['swedish-pomerania'],
+      1797: ['kingdom-of-poland', 'grand-duchy-of-lithuania'],
+      1805: ['duchy-of-warsaw', 'bialystok-oblast'],
+      1815: polandPolities.map((e) => e.id),
+    },
+    absent: [
+      ['kingdom-of-poland', 1230, 'pomerelia'],
+      ['silesian-duchies', 1760, 'silesia'],
+      ['teutonic-order', 1470, 'neumark'],
+      ['habsburg-galicia', 1811, 'west'],
+    ],
+    present: [
+      ['kingdom-of-poland', 1500, 'prussia'],
+      ['habsburg-galicia', 1800, 'west'],
+      ['silesian-duchies', 1800, 'teschen'],
+      ['kingdom-of-prussia', 1800, 'neweast'],
+    ],
+    notOver: [
+      ['teutonic-order', 1500, 18.65, 54.35, 'Gdańsk (Royal Prussia from 1466)'],
+      ['kingdom-of-prussia', 1810, 21.01, 52.23, 'Warsaw (Duchy of Warsaw from 1807)'],
+      ['holy-roman-empire', 1100, 17.04, 51.11, 'Wrocław (Piast Silesia)'],
+      ['holy-roman-empire', 1250, 15.23, 52.73, 'Gorzów (Brandenburg pack shape)'],
+      ['viking-age', 900, 15.84, 54.17, 'Kołobrzeg coast (Pomerania)'],
+    ],
+    noOverlap: {
+      from: 960,
+      to: 1813,
+      box: [14.1, 49.0, 24.2, 54.9],
+      planar: true,
+      with: ['holy-roman-empire', 'viking-age'],
+      // Fade-out remnants (12% size) in hand-over years: Chełmno land to the Teutonic Order (1230), Podlasie to Lithuania and Greater Poland into the reunited Crown (1320), the Neumark sold back to Brandenburg (1455).
+      remnants: [[1230, 'duchy-of-masovia', 'chelmno'], [1320, 'red-ruthenia', 'podlasie'], [1320, 'kingdom-of-poland', 'greater'], [1455, 'teutonic-order', 'neumark']],
     },
   },
 ];
