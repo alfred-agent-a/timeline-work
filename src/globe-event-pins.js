@@ -3163,6 +3163,23 @@ export const EVENT_PINS = [
   P('country:us:colonial-period', 1692, 42.52, -70.89, 'Salem', 'Salem witch trials'),
   P('country:us:early-republic', 1791, 38.89, -77.04, 'Washington', 'Bill of Rights ratified'),
   P('country:us:early-republic', 1800, 38.89, -77.04, 'Washington', 'Capital moves to Washington'),
+
+  // Day 109 — Australia globe refinement pins
+  P('country:australia:au-deep-time', -20000, -12.58, 132.98, 'Kakadu', 'Kakadu rock art Country'),
+  P('country:australia:au-makassar', 1750, -12.2, 136.7, 'Arnhem Land', 'Makassar trepang camps'),
+  P('country:australia:au-cook', 1770, -34.0, 151.23, 'Botany Bay', 'Cook at Botany Bay'),
+  P('country:australia:au-cook', 1770, -10.72, 142.4, 'Possession Island', 'Cook claims New South Wales'),
+  P('country:australia:au-first-fleet', 1788, -33.86, 151.21, 'Sydney Cove', 'First Fleet at Sydney Cove'),
+  P('country:australia:au-hawkesbury', 1790, -33.9, 150.95, 'Toongabbie', "Pemulwuy's war begins"),
+  P('country:australia:au-hawkesbury', 1801, -32.93, 151.78, 'Newcastle', 'Coal River settlement'),
+  P('country:australia:au-flinders-bass', 1798, -40.75, 145.3, 'Bass Strait', 'Bass and Flinders prove the strait'),
+  P('country:australia:au-flinders-bass', 1802, -35.08, 138.5, 'Kangaroo Island', 'Flinders circumnavigation'),
+  P('country:australia:au-van-diemens-land', 1803, -42.82, 147.34, 'Risdon Cove', 'Risdon Cove founded'),
+  P('country:australia:au-van-diemens-land', 1804, -42.88, 147.33, 'Hobart', 'Hobart founded'),
+  P('country:australia:au-bligh-rum', 1808, -33.86, 151.21, 'Sydney', 'Rum Rebellion'),
+  P('country:australia:au-blue-mountains', 1813, -33.73, 150.31, 'Blue Mountains', 'Blaxland party crosses'),
+  P('country:australia:convict-colonial', 1788, -29.04, 167.95, 'Norfolk Island', 'Norfolk Island convict station', { island: true }),
+  P('country:australia:aboriginal-history', -5000, -25.34, 131.03, 'Uluru', 'Anangu Country'),
 ];
 
 

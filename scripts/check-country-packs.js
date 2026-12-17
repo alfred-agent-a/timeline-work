@@ -73,6 +73,7 @@ import { turkiyePolities, turkiyeShapeFixes } from '../src/globe-pack-turkiye.js
 import { egyptPolities, egyptShapeFixes } from '../src/globe-pack-egypt.js';
 import { canadaPolities, canadaShapeFixes } from '../src/globe-pack-canada.js';
 import { usPolities, usShapeFixes } from '../src/globe-pack-us.js';
+import { australiaPolities, australiaShapeFixes } from '../src/globe-pack-australia.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4391,6 +4392,52 @@ const PACKS = [
       box: [-125, 24.5, -66.5, 49.5],
       planar: true,
       with: ['british-empire', 'colonial-americas'],
+      remnants: [],
+    },
+  },
+  {
+    // Day 109 — Australia: New South Wales and Van Diemen's Land on 10 Natural Earth pieces.
+    // British australia-east foothold (1780–1814) dropped; nations layer from 1815.
+    country: 'australia',
+    polities: australiaPolities,
+    fixes: australiaShapeFixes,
+    redrawn: {},
+    trimmed: [],
+    dropped: [['british-empire', 'australia-east']],
+    capitals: [
+      ['new-south-wales', 1788, 151.21, -33.87, 'Sydney'],
+      ['new-south-wales', 1813, 151.21, -33.87, 'Sydney'],
+      ['van-diemens-land', 1803, 147.33, -42.88, 'Hobart'],
+      ['van-diemens-land', 1813, 147.13, -41.43, 'Launceston'],
+    ],
+    on: {
+      1790: ['new-south-wales'],
+      1805: ['new-south-wales', 'van-diemens-land'],
+      1810: ['new-south-wales', 'van-diemens-land'],
+    },
+    gone: {
+      1786: ['new-south-wales'],
+      1801: ['van-diemens-land'],
+      1815: australiaPolities.map((e) => e.id),
+    },
+    absent: [
+      ['british-empire', 1800, 'australia-east'],
+      ['british-empire', 1810, 'australia-east'],
+    ],
+    present: [
+      ['new-south-wales', 1800, 'sydney'],
+      ['van-diemens-land', 1810, 'tasmania'],
+          ],
+    notOver: [
+      ['british-empire', 1800, 151.21, -33.87, 'Sydney (NSW pack)'],
+      ['british-empire', 1810, 147.33, -42.88, 'Hobart (VDL pack)'],
+    ],
+    noOverlap: {
+      from: 1788,
+      to: 1813,
+      box: [112, -44, 154, -10],
+      planar: true,
+      with: ['british-empire'],
       remnants: [],
     },
   },
