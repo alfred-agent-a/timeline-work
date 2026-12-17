@@ -75,6 +75,7 @@ import { canadaPolities, canadaShapeFixes } from '../src/globe-pack-canada.js';
 import { usPolities, usShapeFixes } from '../src/globe-pack-us.js';
 import { australiaPolities, australiaShapeFixes } from '../src/globe-pack-australia.js';
 import { ethiopiaPolities, ethiopiaShapeFixes } from '../src/globe-pack-ethiopia.js';
+import { nigeriaPolities, nigeriaShapeFixes } from '../src/globe-pack-nigeria.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4504,6 +4505,71 @@ const PACKS = [
       box: [32, 3, 48, 18],
       planar: true,
       with: ['kush'],
+      remnants: [],
+    },
+  },
+  {
+    // Day 111 — Nigeria: 11 polities on 30 Natural Earth state pieces cut clear of the Chad and
+    // Cameroon pieces. Hausa states, Sokoto, Benin and Oyo replace the Day 58 rings by id;
+    // Kanem–Bornu stays the Chad pack's. Pack stops by 1813.
+    country: 'nigeria',
+    polities: nigeriaPolities,
+    fixes: nigeriaShapeFixes,
+    redrawn: {},
+    trimmed: [],
+    dropped: [],
+    capitals: [
+      ['hausa-states', 1450, 8.52, 12.0, 'Kano'],
+      ['hausa-states', 1450, 7.60, 12.99, 'Katsina'],
+      ['hausa-states', 1600, 7.71, 11.07, 'Zazzau'],
+      ['kebbi-kingdom', 1600, 4.20, 12.45, 'Birnin Kebbi'],
+      ['sokoto-caliphate', 1810, 5.24, 13.06, 'Sokoto'],
+      ['sokoto-caliphate', 1810, 8.52, 12.0, 'Kano'],
+      ['benin-kingdom', 1500, 5.62, 6.34, 'Benin City'],
+      ['benin-kingdom', 1600, 3.39, 6.45, 'Lagos (Eko)'],
+      ['oyo-empire', 1750, 4.15, 8.95, 'Oyo-Ile'],
+      ['oyo-empire', 1535, 3.76, 8.83, 'Igboho'],
+      ['ife-kingdom', 1300, 4.56, 7.48, 'Ife'],
+      ['nri-kingdom', 950, 6.99, 6.15, 'Nri'],
+      ['nupe-kingdom', 1600, 6.01, 9.08, 'Bida'],
+      ['igala-kingdom', 1516, 6.73, 7.11, 'Idah'],
+      ['kwararafa', 1750, 9.78, 7.87, 'Wukari'],
+      ['aro-confederacy', 1690, 7.91, 5.39, 'Arochukwu'],
+    ],
+    on: {
+      1000: ['nri-kingdom', 'ife-kingdom'],
+      1300: ['hausa-states', 'benin-kingdom', 'ife-kingdom', 'nri-kingdom'],
+      1600: ['hausa-states', 'kebbi-kingdom', 'benin-kingdom', 'oyo-empire', 'nupe-kingdom', 'igala-kingdom', 'kwararafa'],
+      1750: ['hausa-states', 'kebbi-kingdom', 'benin-kingdom', 'oyo-empire', 'aro-confederacy'],
+      1810: ['sokoto-caliphate', 'benin-kingdom', 'oyo-empire', 'nupe-kingdom', 'aro-confederacy'],
+    },
+    gone: {
+      900: ['nri-kingdom', 'ife-kingdom'],
+      1050: ['hausa-states'],
+      1500: ['kebbi-kingdom', 'nupe-kingdom'],
+      1680: ['aro-confederacy'],
+      1810: ['hausa-states', 'kebbi-kingdom'],
+      1815: nigeriaPolities.map((e) => e.id),
+    },
+    absent: [
+      ['hausa-states', 1808, 'kano'],
+      ['benin-kingdom', 1805, 'eko'],
+    ],
+    present: [
+      ['hausa-states', 1700, 'gobir'],
+      ['benin-kingdom', 1700, 'eko'],
+    ],
+    notOver: [
+      ['hausa-states', 1810, 8.52, 12.0, 'Kano (Sokoto from 1807)'],
+      ['sokoto-caliphate', 1810, 6.01, 9.08, 'Bida (Nupe until after 1813)'],
+      ['sokoto-caliphate', 1810, 11.03, 13.0, 'Ngazargamu (Bornu, Chad pack)'],
+    ],
+    noOverlap: {
+      from: 950,
+      to: 1813,
+      box: [2.6, 4.2, 14.8, 14],
+      planar: true,
+      with: ['kanem-bornu', 'songhai-empire', 'mandara', 'bamum-kingdom', 'nso-kingdom', 'duala'],
       remnants: [],
     },
   },

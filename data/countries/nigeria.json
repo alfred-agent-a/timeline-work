@@ -51,31 +51,19 @@
           "start": -500,
           "end": 300
         }
-      ]
-    },
-    {
-      "id": "benin-kingdom",
-      "name": "Kingdom of Benin & Yoruba States",
-      "start": 900,
-      "end": 1897,
-      "region": "medieval",
-      "icon": "🦁",
-      "description": "The Kingdom of Benin (centred in present-day Edo State) was one of Africa's most sophisticated pre-colonial states. The Oba (king) presided over an elaborate court culture; Benin's bronze-casters produced the famous Benin Bronzes — over a thousand plaques and sculptures depicting court life with extraordinary realism and artistry. These were looted by a British punitive expedition in 1897 and are now at the centre of an international repatriation debate. Benin's oral tradition preserves over 300 years of dynastic history. The Yoruba city-states (Ife, Oyo, Ibadan) developed parallel urban civilisations with sophisticated art, governance, and trade networks.",
-      "periods": [
+      ],
+      "sources": [
         {
-          "name": "Early Benin & Yoruba",
-          "start": 900,
-          "end": 1300
+          "title": "Wikipedia — Nok culture",
+          "url": "https://en.wikipedia.org/wiki/Nok_culture"
         },
         {
-          "name": "Benin Empire Height",
-          "start": 1300,
-          "end": 1700
+          "title": "Wikipedia — Nok terracottas",
+          "url": "https://en.wikipedia.org/wiki/Nok_terracottas"
         },
         {
-          "name": "Late Benin",
-          "start": 1700,
-          "end": 1897
+          "title": "Wikipedia — Taruga",
+          "url": "https://en.wikipedia.org/wiki/Taruga"
         }
       ]
     },
@@ -103,6 +91,221 @@
           "start": 1804,
           "end": 1903
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Kanem–Bornu Empire",
+          "url": "https://en.wikipedia.org/wiki/Kanem–Bornu_Empire"
+        },
+        {
+          "title": "Wikipedia — Bornu Empire",
+          "url": "https://en.wikipedia.org/wiki/Bornu_Empire"
+        },
+        {
+          "title": "Wikipedia — Idris Alooma",
+          "url": "https://en.wikipedia.org/wiki/Idris_Alooma"
+        }
+      ]
+    },
+    {
+      "id": "ng-igbo-ukwu",
+      "name": "Igbo-Ukwu bronzes",
+      "start": 850,
+      "end": 1000,
+      "region": "ancient",
+      "icon": "🏺",
+      "description": "Excavations at Igbo-Ukwu found intricate leaded-bronze vessels, regalia and tens of thousands of glass beads from the 9th–10th centuries — the oldest known bronze casting in West Africa, linked to the early Nri priest-kings.",
+      "sources": [
+        {
+          "title": "Wikipedia — Igbo-Ukwu",
+          "url": "https://en.wikipedia.org/wiki/Igbo-Ukwu"
+        },
+        {
+          "title": "Wikipedia — Thurstan Shaw",
+          "url": "https://en.wikipedia.org/wiki/Thurstan_Shaw"
+        },
+        {
+          "title": "Wikipedia — Kingdom of Nri",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Nri"
+        }
+      ]
+    },
+    {
+      "id": "benin-kingdom",
+      "name": "Kingdom of Benin & Yoruba States",
+      "start": 900,
+      "end": 1897,
+      "region": "medieval",
+      "icon": "🦁",
+      "description": "The Kingdom of Benin (centred in present-day Edo State) was one of Africa's most sophisticated pre-colonial states. The Oba (king) presided over an elaborate court culture; Benin's bronze-casters produced the famous Benin Bronzes — over a thousand plaques and sculptures depicting court life with extraordinary realism and artistry. These were looted by a British punitive expedition in 1897 and are now at the centre of an international repatriation debate. Benin's oral tradition preserves over 300 years of dynastic history. The Yoruba city-states (Ife, Oyo, Ibadan) developed parallel urban civilisations with sophisticated art, governance, and trade networks.",
+      "periods": [
+        {
+          "name": "Early Benin & Yoruba",
+          "start": 900,
+          "end": 1300
+        },
+        {
+          "name": "Benin Empire Height",
+          "start": 1300,
+          "end": 1700
+        },
+        {
+          "name": "Late Benin",
+          "start": 1700,
+          "end": 1897
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Kingdom of Benin",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Benin"
+        },
+        {
+          "title": "Wikipedia — Benin Bronzes",
+          "url": "https://en.wikipedia.org/wiki/Benin_Bronzes"
+        },
+        {
+          "title": "Wikipedia — Benin Expedition of 1897",
+          "url": "https://en.wikipedia.org/wiki/Benin_Expedition_of_1897"
+        }
+      ]
+    },
+    {
+      "id": "ng-nri",
+      "name": "Kingdom of Nri",
+      "start": 948,
+      "end": 1911,
+      "region": "medieval",
+      "icon": "🕊️",
+      "description": "The Eze Nri held ritual authority across much of Igboland: Nri agents cleansed abominations, settled disputes and conferred titles, without an army. The office lasted until the British ended it in 1911.",
+      "sources": [
+        {
+          "title": "Wikipedia — Kingdom of Nri",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Nri"
+        },
+        {
+          "title": "Wikipedia — Eze Nri",
+          "url": "https://en.wikipedia.org/wiki/Eze_Nri"
+        },
+        {
+          "title": "Wikipedia — Igbo people",
+          "url": "https://en.wikipedia.org/wiki/Igbo_people"
+        }
+      ]
+    },
+    {
+      "id": "ng-hausa-bakwai",
+      "name": "Hausa Bakwai",
+      "start": 999,
+      "end": 1808,
+      "region": "medieval",
+      "icon": "🏰",
+      "description": "The seven Hausa states — Kano, Katsina, Zazzau, Gobir, Daura, Rano and Biram — grew from walled towns into trading kingdoms of cloth, leather and Saharan trade, rivals that were never one empire.",
+      "sources": [
+        {
+          "title": "Wikipedia — Hausa Kingdoms",
+          "url": "https://en.wikipedia.org/wiki/Hausa_Kingdoms"
+        },
+        {
+          "title": "Wikipedia — Bayajidda",
+          "url": "https://en.wikipedia.org/wiki/Bayajidda"
+        },
+        {
+          "title": "Wikipedia — Kano Chronicle",
+          "url": "https://en.wikipedia.org/wiki/Kano_Chronicle"
+        }
+      ]
+    },
+    {
+      "id": "ng-ife",
+      "name": "Ile-Ife",
+      "start": 1000,
+      "end": 1420,
+      "region": "medieval",
+      "icon": "🗿",
+      "description": "Ile-Ife, sacred city of the Yoruba and seat of the Ooni, produced naturalistic bronze and terracotta heads between about 1000 and 1400. Yoruba royal lines, Oyo and Benin among them, traced their origins to Ife.",
+      "sources": [
+        {
+          "title": "Wikipedia — Ile-Ife",
+          "url": "https://en.wikipedia.org/wiki/Ile-Ife"
+        },
+        {
+          "title": "Wikipedia — Ife bronze head",
+          "url": "https://en.wikipedia.org/wiki/Ife_bronze_head"
+        },
+        {
+          "title": "Wikipedia — Ife Empire",
+          "url": "https://en.wikipedia.org/wiki/Ife_Empire"
+        }
+      ]
+    },
+    {
+      "id": "ng-oyo",
+      "name": "Rise of Oyo",
+      "start": 1400,
+      "end": 1836,
+      "region": "medieval",
+      "icon": "🐎",
+      "description": "The Alaafin of Oyo-Ile built a cavalry empire in the Yoruba savanna. Driven into exile by Nupe in the 1530s, Oyo returned around 1610 and reached the coast through the Egbado corridor; Dahomey paid tribute from the 1720s.",
+      "sources": [
+        {
+          "title": "Wikipedia — Oyo Empire",
+          "url": "https://en.wikipedia.org/wiki/Oyo_Empire"
+        },
+        {
+          "title": "Wikipedia — Alaafin",
+          "url": "https://en.wikipedia.org/wiki/Alaafin"
+        },
+        {
+          "title": "Wikipedia — Oyo-Ile",
+          "url": "https://en.wikipedia.org/wiki/Oyo-Ile"
+        }
+      ]
+    },
+    {
+      "id": "ng-ewuare",
+      "name": "Oba Ewuare the Great",
+      "start": 1440,
+      "end": 1473,
+      "region": "medieval",
+      "icon": "👑",
+      "description": "Oba Ewuare rebuilt Benin City with walls and wide avenues, reorganised the court and chiefly titles, and began the expansion that made Benin a regional power.",
+      "sources": [
+        {
+          "title": "Wikipedia — Ewuare",
+          "url": "https://en.wikipedia.org/wiki/Ewuare"
+        },
+        {
+          "title": "Wikipedia — Walls of Benin",
+          "url": "https://en.wikipedia.org/wiki/Walls_of_Benin"
+        },
+        {
+          "title": "Wikipedia — Kingdom of Benin",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Benin"
+        }
+      ]
+    },
+    {
+      "id": "ng-kano-rumfa",
+      "name": "Muhammad Rumfa of Kano",
+      "start": 1463,
+      "end": 1499,
+      "region": "medieval",
+      "icon": "🕌",
+      "description": "Sarkin Kano Muhammad Rumfa extended the city walls, built the Gidan Rumfa palace and the Kurmi market, and invited the scholar al-Maghili, whose advice on Islamic government he followed.",
+      "sources": [
+        {
+          "title": "Wikipedia — Muhammad Rumfa",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Rumfa"
+        },
+        {
+          "title": "Wikipedia — Gidan Rumfa",
+          "url": "https://en.wikipedia.org/wiki/Gidan_Rumfa"
+        },
+        {
+          "title": "Wikipedia — Muhammad al-Maghili",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_al-Maghili"
+        }
       ]
     },
     {
@@ -128,6 +331,204 @@
           "name": "Suppression & Palm Oil Era",
           "start": 1807,
           "end": 1851
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Atlantic slave trade",
+          "url": "https://en.wikipedia.org/wiki/Atlantic_slave_trade"
+        },
+        {
+          "title": "Wikipedia — Bight of Biafra",
+          "url": "https://en.wikipedia.org/wiki/Bight_of_Biafra"
+        },
+        {
+          "title": "Wikipedia — Bonny",
+          "url": "https://en.wikipedia.org/wiki/Bonny"
+        }
+      ]
+    },
+    {
+      "id": "ng-kwararafa",
+      "name": "Kwararafa (Jukun)",
+      "start": 1500,
+      "end": 1800,
+      "region": "medieval",
+      "icon": "⚔️",
+      "description": "A Jukun-led confederation of the Benue valley that raided the Hausa states — it sacked Kano around 1671 — and challenged Bornu, before breaking up; Wukari remained its centre.",
+      "sources": [
+        {
+          "title": "Wikipedia — Kwararafa",
+          "url": "https://en.wikipedia.org/wiki/Kwararafa"
+        },
+        {
+          "title": "Wikipedia — Jukun people",
+          "url": "https://en.wikipedia.org/wiki/Jukun_people"
+        },
+        {
+          "title": "Wikipedia — Wukari",
+          "url": "https://en.wikipedia.org/wiki/Wukari"
+        }
+      ]
+    },
+    {
+      "id": "ng-igala",
+      "name": "Igala Kingdom",
+      "start": 1500,
+      "end": 1900,
+      "region": "medieval",
+      "icon": "🌊",
+      "description": "The Attah of Idah ruled the Igala at the Niger–Benue confluence, controlling river trade. Benin defeated Igala in the war of 1515–16.",
+      "sources": [
+        {
+          "title": "Wikipedia — Igala Kingdom",
+          "url": "https://en.wikipedia.org/wiki/Igala_Kingdom"
+        },
+        {
+          "title": "Wikipedia — Idah",
+          "url": "https://en.wikipedia.org/wiki/Idah"
+        },
+        {
+          "title": "Wikipedia — Esigie",
+          "url": "https://en.wikipedia.org/wiki/Esigie"
+        }
+      ]
+    },
+    {
+      "id": "ng-kebbi",
+      "name": "Kebbi under Kanta",
+      "start": 1516,
+      "end": 1808,
+      "region": "medieval",
+      "icon": "🛡️",
+      "description": "Kanta Kotal broke from Songhai around 1516 and made Kebbi, with its capital at Surame, strong enough to defeat Songhai and Bornu armies. Kebbi fell to the Sokoto jihad in 1805–08.",
+      "sources": [
+        {
+          "title": "Wikipedia — Kebbi Kingdom",
+          "url": "https://en.wikipedia.org/wiki/Kebbi_Kingdom"
+        },
+        {
+          "title": "Wikipedia — Muhammadu Kanta Kotal",
+          "url": "https://en.wikipedia.org/wiki/Muhammadu_Kanta_Kotal"
+        },
+        {
+          "title": "Wikipedia — Surame",
+          "url": "https://en.wikipedia.org/wiki/Surame"
+        }
+      ]
+    },
+    {
+      "id": "ng-nupe",
+      "name": "Nupe Kingdom",
+      "start": 1531,
+      "end": 1897,
+      "region": "medieval",
+      "icon": "🛶",
+      "description": "Tsoede (Edegi) founded the Nupe kingdom on the middle Niger, by tradition around 1531. Nupe sacked Oyo-Ile in the 1530s; after a civil war, Fulani emirs ruled it from Bida in the 19th century.",
+      "sources": [
+        {
+          "title": "Wikipedia — Nupe Kingdom",
+          "url": "https://en.wikipedia.org/wiki/Nupe_Kingdom"
+        },
+        {
+          "title": "Wikipedia — Tsoede",
+          "url": "https://en.wikipedia.org/wiki/Tsoede"
+        },
+        {
+          "title": "Wikipedia — Bida Emirate",
+          "url": "https://en.wikipedia.org/wiki/Bida_Emirate"
+        }
+      ]
+    },
+    {
+      "id": "ng-idris-alooma",
+      "name": "Idris Alooma of Bornu",
+      "start": 1564,
+      "end": 1596,
+      "region": "medieval",
+      "icon": "🔫",
+      "description": "Mai Idris Alooma of Bornu used Ottoman-trained musketeers and camel cavalry to expand Kanem–Bornu from Ngazargamu, and recorded his wars through his imam Ahmad Furtu.",
+      "sources": [
+        {
+          "title": "Wikipedia — Idris Alooma",
+          "url": "https://en.wikipedia.org/wiki/Idris_Alooma"
+        },
+        {
+          "title": "Wikipedia — Ngazargamu",
+          "url": "https://en.wikipedia.org/wiki/Ngazargamu"
+        },
+        {
+          "title": "Wikipedia — Ahmad Furtu",
+          "url": "https://en.wikipedia.org/wiki/Ahmad_Furtu"
+        }
+      ]
+    },
+    {
+      "id": "ng-queen-amina",
+      "name": "Queen Amina of Zazzau",
+      "start": 1576,
+      "end": 1610,
+      "region": "medieval",
+      "icon": "🗡️",
+      "description": "Amina, a warrior queen of Zazzau, is remembered for campaigns that extended Zazzau’s reach and for building earthen town walls (ganuwar Amina). Her dates are uncertain.",
+      "sources": [
+        {
+          "title": "Wikipedia — Amina",
+          "url": "https://en.wikipedia.org/wiki/Amina"
+        },
+        {
+          "title": "Wikipedia — Zazzau",
+          "url": "https://en.wikipedia.org/wiki/Zazzau"
+        },
+        {
+          "title": "Wikipedia — Zaria",
+          "url": "https://en.wikipedia.org/wiki/Zaria"
+        }
+      ]
+    },
+    {
+      "id": "ng-aro",
+      "name": "Aro Confederacy",
+      "start": 1690,
+      "end": 1902,
+      "region": "colonial",
+      "icon": "🔮",
+      "description": "The Aro of Arochukwu built a trading league around the Ibini Ukpabi oracle, with settlements and mercenary allies across the south-east; they supplied many captives to the Atlantic trade through Bonny and Calabar.",
+      "sources": [
+        {
+          "title": "Wikipedia — Aro Confederacy",
+          "url": "https://en.wikipedia.org/wiki/Aro_Confederacy"
+        },
+        {
+          "title": "Wikipedia — Arochukwu",
+          "url": "https://en.wikipedia.org/wiki/Arochukwu"
+        },
+        {
+          "title": "Wikipedia — Ibini Ukpabi",
+          "url": "https://en.wikipedia.org/wiki/Ibini_Ukpabi"
+        }
+      ]
+    },
+    {
+      "id": "ng-sokoto-jihad",
+      "name": "Sokoto jihad",
+      "start": 1804,
+      "end": 1812,
+      "region": "medieval",
+      "icon": "📜",
+      "description": "Usman dan Fodio’s hijra from Degel in 1804 began a Fulani jihad that overthrew Gobir, Kano, Katsina, Zazzau and Kebbi by 1808; Muhammad Bello founded Sokoto in 1809 as capital of a caliphate of emirates.",
+      "sources": [
+        {
+          "title": "Wikipedia — Usman dan Fodio",
+          "url": "https://en.wikipedia.org/wiki/Usman_dan_Fodio"
+        },
+        {
+          "title": "Wikipedia — Fulani War",
+          "url": "https://en.wikipedia.org/wiki/Fulani_War"
+        },
+        {
+          "title": "Wikipedia — Muhammad Bello",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Bello"
         }
       ]
     },
@@ -155,6 +556,20 @@
           "start": 1945,
           "end": 1960
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Colonial Nigeria",
+          "url": "https://en.wikipedia.org/wiki/Colonial_Nigeria"
+        },
+        {
+          "title": "Wikipedia — Royal Niger Company",
+          "url": "https://en.wikipedia.org/wiki/Royal_Niger_Company"
+        },
+        {
+          "title": "Wikipedia — Amalgamation of Northern and Southern Nigeria",
+          "url": "https://en.wikipedia.org/wiki/Amalgamation_of_Northern_and_Southern_Nigeria"
+        }
       ]
     },
     {
@@ -176,6 +591,20 @@
           "start": 1964,
           "end": 1967
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Nigerian independence",
+          "url": "https://en.wikipedia.org/wiki/Nigerian_independence"
+        },
+        {
+          "title": "Wikipedia — First Nigerian Republic",
+          "url": "https://en.wikipedia.org/wiki/First_Nigerian_Republic"
+        },
+        {
+          "title": "Wikipedia — Nnamdi Azikiwe",
+          "url": "https://en.wikipedia.org/wiki/Nnamdi_Azikiwe"
+        }
       ]
     },
     {
@@ -196,6 +625,20 @@
           "name": "War & Famine",
           "start": 1968,
           "end": 1970
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Nigerian Civil War",
+          "url": "https://en.wikipedia.org/wiki/Nigerian_Civil_War"
+        },
+        {
+          "title": "Wikipedia — Biafra",
+          "url": "https://en.wikipedia.org/wiki/Biafra"
+        },
+        {
+          "title": "Wikipedia — Chukwuemeka Odumegwu Ojukwu",
+          "url": "https://en.wikipedia.org/wiki/Chukwuemeka_Odumegwu_Ojukwu"
         }
       ]
     },
@@ -223,6 +666,20 @@
           "start": 1998,
           "end": 1999
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Petroleum industry in Nigeria",
+          "url": "https://en.wikipedia.org/wiki/Petroleum_industry_in_Nigeria"
+        },
+        {
+          "title": "Wikipedia — Military dictatorship in Nigeria",
+          "url": "https://en.wikipedia.org/wiki/Military_dictatorship_in_Nigeria"
+        },
+        {
+          "title": "Wikipedia — Sani Abacha",
+          "url": "https://en.wikipedia.org/wiki/Sani_Abacha"
+        }
       ]
     },
     {
@@ -248,6 +705,20 @@
           "name": "Buhari & Tinubu Era",
           "start": 2015,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Fourth Nigerian Republic",
+          "url": "https://en.wikipedia.org/wiki/Fourth_Nigerian_Republic"
+        },
+        {
+          "title": "Wikipedia — Economy of Nigeria",
+          "url": "https://en.wikipedia.org/wiki/Economy_of_Nigeria"
+        },
+        {
+          "title": "Wikipedia — Boko Haram insurgency",
+          "url": "https://en.wikipedia.org/wiki/Boko_Haram_insurgency"
         }
       ]
     }

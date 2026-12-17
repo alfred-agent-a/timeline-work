@@ -77,6 +77,7 @@ import { canadaPolities, applyCanadaShapeFixes } from './globe-pack-canada.js';
 import { usPolities, applyUsShapeFixes } from './globe-pack-us.js';
 import { australiaPolities, applyAustraliaShapeFixes } from './globe-pack-australia.js';
 import { ethiopiaPolities, applyEthiopiaShapeFixes } from './globe-pack-ethiopia.js';
+import { nigeriaPolities, applyNigeriaShapeFixes } from './globe-pack-nigeria.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6715,6 +6716,15 @@ for (const ent of ethiopiaPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 111 — Nigeria globe refinement (globe-pack-nigeria.js): the Hausa states, Sokoto, Benin and Oyo
+// redrawn from state pieces (replacing the Day 58 rings by id), plus Kebbi, Ife, Nri, Nupe, Igala,
+// Kwararafa and the Aro Confederacy (c. 950–1813).
+for (const ent of nigeriaPolities) {
+  const i = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (i >= 0) spatialEntities[i] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7409,3 +7419,6 @@ applyAustraliaShapeFixes(spatialEntities, resolveRegionRing);
 
 // Day 110 — Ethiopia pack shape fixes (neighbour notches / holds); Day 58 rings replaced by id above.
 applyEthiopiaShapeFixes(spatialEntities, resolveRegionRing);
+
+// Day 111 — Nigeria pack shape fixes: Songhai notched off Kebbi and the Rima valley.
+applyNigeriaShapeFixes(spatialEntities, resolveRegionRing);

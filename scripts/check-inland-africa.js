@@ -14,6 +14,7 @@ import { drCongoPolities } from '../src/globe-pack-dr-congo.js';
 import { angolaPolities } from '../src/globe-pack-angola.js';
 import { chadPolities } from '../src/globe-pack-chad.js';
 import { ethiopiaPolities } from '../src/globe-pack-ethiopia.js';
+import { nigeriaPolities } from '../src/globe-pack-nigeria.js';
 import { getActiveOverlaysAtYear, entityNameAt, spatialEntities } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
 
@@ -69,8 +70,9 @@ for (const e of inlandAfricaPolities) {
 const byId = new Map(spatialEntities.map((e) => [e.id, e]));
 // Day 66: a country pack may redraw one of these under the same id (the Ghana pack's Asante;
 // Day 83: the DR Congo pack's Luba and Lunda; Day 84: the Angola pack's Kongo;
-// Day 86: the Chad pack's Kanem–Bornu; Day 110: the Ethiopia pack's Aksum, Zagwe and Ethiopian Empire).
-const PACK_REDRAWS = new Map([...ghanaPolities, ...drCongoPolities, ...angolaPolities, ...chadPolities, ...ethiopiaPolities].map((e) => [e.id, e]));
+// Day 86: the Chad pack's Kanem–Bornu; Day 110: the Ethiopia pack's Aksum, Zagwe and Ethiopian Empire; Day 111: the Nigeria pack's Hausa states,
+// Sokoto, Benin and Oyo).
+const PACK_REDRAWS = new Map([...ghanaPolities, ...drCongoPolities, ...angolaPolities, ...chadPolities, ...ethiopiaPolities, ...nigeriaPolities].map((e) => [e.id, e]));
 for (const id of REQUIRED) {
   const want = PACK_REDRAWS.get(id) || inlandAfricaPolities.find((e) => e.id === id);
   if (byId.get(id) !== want) fail(`${id} not wired into spatialEntities`);
