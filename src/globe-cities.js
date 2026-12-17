@@ -1493,6 +1493,25 @@ export const CITIES = [
   C('fort-william', 48.38, -89.25, 4, 1803, null, 'Fort William', 1970, 'Thunder Bay'),
   C('fort-st-james', 54.44, -124.25, 4, 1806, null, 'Fort St. James'),
   C('yuquot', 49.59, -126.62, 4, 1000, null, 'Yuquot'),
+  // Day 108 — United States globe refinement (globe-pack-us.js): colonial, early-republic and borderlands sites
+  C('plymouth', 41.96, -70.67, 4, 1620, null, 'Plymouth'),
+  C('fort-orange', 42.65, -73.75, 4, 1624, null, 'Fort Orange'),
+  C('st-marys-city', 38.19, -76.43, 4, 1634, null, 'St Mary\'s City'),
+  C('new-haven', 41.31, -72.92, 4, 1638, null, 'New Haven'),
+  C('williamsburg', 37.27, -76.71, 4, 1699, null, 'Williamsburg'),
+  C('mobile', 30.69, -88.04, 4, 1702, null, 'Mobile'),
+  C('savannah', 32.08, -81.09, 4, 1733, null, 'Savannah'),
+  C('fort-duquesne', 40.44, -80.01, 4, 1754, 1758, 'Fort Duquesne'),
+  C('monterey-ca', 36.6, -121.89, 4, 1770, null, 'Monterey'),
+  C('san-diego', 32.72, -117.16, 3, 1769, null, 'San Diego'),
+  C('boonesborough', 37.89, -84.27, 4, 1775, null, 'Boonesborough'),
+  C('marietta-oh', 39.42, -81.45, 4, 1788, null, 'Marietta'),
+  C('cincinnati', 39.1, -84.51, 3, 1788, null, 'Cincinnati'),
+  C('knoxville', 35.96, -83.92, 4, 1791, null, 'Knoxville'),
+  C('nashville', 36.16, -86.78, 3, 1780, null, 'Nashville'),
+  C('natchez', 31.56, -91.4, 4, 1716, null, 'Natchez'),
+  C('cahokia-city', 38.66, -90.06, 4, 1000, 1400, 'Cahokia'),
+  C('kaskaskia', 37.92, -89.84, 4, 1703, null, 'Kaskaskia'),
 ];
 
 

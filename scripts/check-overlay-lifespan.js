@@ -44,6 +44,7 @@ import { iranPolities } from '../src/globe-pack-iran.js';
 import { turkiyePolities } from '../src/globe-pack-turkiye.js';
 import { egyptPolities } from '../src/globe-pack-egypt.js';
 import { canadaPolities } from '../src/globe-pack-canada.js';
+import { usPolities } from '../src/globe-pack-us.js';
 import {
   lerpRings,
   MORPH_RING_SAMPLES,
@@ -669,7 +670,18 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
     const QUE = [-72.48, 45.88], HAL = [-63.28, 45.37], STM = [-79.84, 44.74];
     assert(over('new-france', 1700, QUE) && !over('new-france', 1765, QUE) && over('british-north-america', 1765, QUE), 'Drummondville (St Lawrence valley) New France then British');
     assert(over('british-north-america', 1750, HAL) && !over('british-empire', 1750, HAL), 'Truro (Nova Scotia) British North America, Thirteen Colonies ring notched');
-    assert(over('wendat-confederacy', 1620, STM) && !over('haudenosaunee', 1620, STM), 'Wendake Wendat, Haudenosaunee ring notched');
+    assert(over('wendat-confederacy', 1620, STM) && !over('haudenosaunee', 1620, STM), 'Wendake Wendat; Haudenosaunee pre-1850 dropped in Day 108');
+  }
+  // Day 108: United States — New Netherland, Thirteen Colonies, United States, Louisiana, Florida, Borderlands.
+  assert(gIn('new-netherland', 1614, 1664) && gIn('thirteen-colonies', 1607, 1775) && gIn('united-states', 1776, 1813), 'New Netherland, Thirteen Colonies, United States');
+  assert(gIn('louisiana-colony', 1682, 1802) && gIn('spanish-florida', 1565, 1813) && gIn('spanish-borderlands', 1598, 1813) && usPolities.every((e) => !idsAt(1815).has(e.id)), 'Louisiana, Florida, Borderlands; US pack off at the 1815 nations hand-off');
+  {
+    const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
+    const BOS = [-71.06, 42.36], NYC = [-73.97, 40.78], NOLA = [-90.07, 29.95], SFE = [-105.94, 35.69];
+    assert(over('thirteen-colonies', 1750, BOS) && !over('british-empire', 1750, BOS), 'Boston Thirteen Colonies, British east-north-america dropped');
+    assert(over('new-netherland', 1650, NYC) && over('united-states', 1791, NYC), 'New Amsterdam then United States');
+    assert(over('louisiana-colony', 1750, NOLA) && over('united-states', 1810, NOLA) && !over('louisiana-colony', 1810, NOLA), 'New Orleans Louisiana then United States');
+    assert(over('spanish-borderlands', 1700, SFE), 'Santa Fe Spanish Borderlands');
   }
   assertNoOceanSpan('spanish-empire', 1550, 55);
   assertNoOceanSpan('spanish-empire', 1700, 55);
@@ -904,7 +916,7 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
 
   const col1700 = getOverlayPolygonFeatures(1700).filter((f) => f.entityId === 'colonial-americas');
   const colIds = new Set(col1700.map((f) => f.regionId));
-  assert(colIds.size >= 4, `Colonial Americas 1700 has ≥4 region ids (got ${colIds.size})`);
+  assert(colIds.size >= 3, `Colonial Americas 1700 has ≥3 region ids after Day 108 british-atlantic drop (got ${colIds.size})`);
   assertNoOceanSpanLocal('colonial-americas', 1700, 55);
   assertNoOceanSpanLocal('colonial-americas', 1520, 55);
 
