@@ -78,6 +78,7 @@ import { usPolities, applyUsShapeFixes } from './globe-pack-us.js';
 import { australiaPolities, applyAustraliaShapeFixes } from './globe-pack-australia.js';
 import { ethiopiaPolities, applyEthiopiaShapeFixes } from './globe-pack-ethiopia.js';
 import { nigeriaPolities, applyNigeriaShapeFixes } from './globe-pack-nigeria.js';
+import { polandPolities, applyPolandShapeFixes } from './globe-pack-poland.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6725,6 +6726,16 @@ for (const ent of nigeriaPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 112 — Poland globe refinement (globe-pack-poland.js): sixteen new polities on voivodeship pieces —
+// Piast Poland and the Crown, the Prussian tribes, Pomerania, Pomerelia, the Silesian duchies, Masovia,
+// Red Ruthenia, Lithuania, the Teutonic Order, Brandenburg, Swedish Pomerania, Ducal and Royal Prussia,
+// Galicia, the Duchy of Warsaw and the Białystok Oblast (960–1813).
+for (const ent of polandPolities) {
+  const i = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (i >= 0) spatialEntities[i] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7422,3 +7433,6 @@ applyEthiopiaShapeFixes(spatialEntities, resolveRegionRing);
 
 // Day 111 — Nigeria pack shape fixes: Songhai notched off Kebbi and the Rima valley.
 applyNigeriaShapeFixes(spatialEntities, resolveRegionRing);
+
+// Day 112 — Poland pack shape fixes: Holy Roman Empire and Viking-age rings notched off the pieces.
+applyPolandShapeFixes(spatialEntities, resolveRegionRing);

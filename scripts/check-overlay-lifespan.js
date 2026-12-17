@@ -48,6 +48,7 @@ import { usPolities } from '../src/globe-pack-us.js';
 import { australiaPolities } from '../src/globe-pack-australia.js';
 import { ethiopiaPolities } from '../src/globe-pack-ethiopia.js';
 import { nigeriaPolities } from '../src/globe-pack-nigeria.js';
+import { polandPolities } from '../src/globe-pack-poland.js';
 import {
   lerpRings,
   MORPH_RING_SAMPLES,
@@ -685,6 +686,9 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   // Day 111: Nigeria — Hausa states, Kebbi, Sokoto, Benin, Oyo, Ife, Nri, Nupe, Igala, Kwararafa, Aro; off at 1815.
   assert(gIn('hausa-states', 1100, 1808) && gIn('kebbi-kingdom', 1516, 1806) && gIn('sokoto-caliphate', 1804, 1813) && gIn('nupe-kingdom', 1531, 1813), 'Hausa states to 1808, Kebbi 1516–1806, Sokoto from 1804, Nupe');
   assert(gIn('benin-kingdom', 1200, 1813) && gIn('oyo-empire', 1400, 1813) && gIn('aro-confederacy', 1690, 1813) && nigeriaPolities.every((e) => !idsAt(1815).has(e.id)), 'Benin, Oyo, Aro; Nigeria pack off at the 1815 nations hand-off');
+  // Day 112: Poland — Piast Poland and the Crown, Teutonic Order, Pomerania, Silesia, Masovia, Lithuania, Prussia, Galicia, Duchy of Warsaw; off at 1815.
+  assert(gIn('kingdom-of-poland', 960, 1794) && gIn('teutonic-order', 1230, 1524) && gIn('duchy-of-pomerania', 1005, 1636) && gIn('duchy-of-masovia', 1138, 1525) && gIn('silesian-duchies', 1138, 1813), 'Poland 960–1794, Teutonic Order 1230–1524, Pomerania, Masovia, Silesia');
+  assert(gIn('grand-duchy-of-lithuania', 1320, 1794) && gIn('duchy-of-prussia', 1525, 1700) && gIn('kingdom-of-prussia', 1701, 1813) && gIn('habsburg-galicia', 1772, 1813) && gIn('duchy-of-warsaw', 1807, 1813) && polandPolities.every((e) => !idsAt(1815).has(e.id)), 'Lithuania, Ducal and Royal Prussia, Galicia, Duchy of Warsaw; Poland pack off at the 1815 nations hand-off');
   {
     const over = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f, pt));
     const KAN = [8.52, 12.0], OYO = [4.15, 8.95];
