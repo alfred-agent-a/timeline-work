@@ -155,7 +155,7 @@ const rus = build({
   id: 'rus-principalities', name: 'Rus’ principalities', color: '#0F766E', type: 'state',
   description: 'The East Slavic and Varangian lands of Rus’ before and beside the Novgorod and Vladimir states: Ladoga and the north-west under Rurik and Oleg; Polotsk and the Krivichi towns of Pskov and Smolensk; and the Chernihiv and Ryazan lands of the upper Oka and Don. Drawn only within modern Russia; the Dnieper core of Kievan Rus’ is the older schematic shape to the south-west.',
   nameAt: [[862, 'Early Rus’ (Ladoga and Novgorod)'], [1054, 'Rus’ principalities (Polotsk, Chernihiv, Ryazan)']],
-  timelineItemIds: ['kievan-rus', 'ru-rurik', 'ru-christianization'],
+  timelineItemIds: ['ru-rurik', 'ru-christianization'],
   confidence: CONJ('The Primary Chronicle’s dates for Rurik and Oleg are traditional; the extent of early Rus’ rule is reconstructed from strongholds.'),
   sources: [W('Rus\' people'), W('Rurik'), W('Principality of Polotsk'), W('Principality of Chernigov'), W('Principality of Ryazan'), RIASANOVSKY, NE],
 }, [
@@ -410,7 +410,7 @@ const muscovy = build({
   id: 'grand-duchy-of-moscow', name: 'Grand Principality of Moscow', color: '#DC2626', type: 'state',
   description: 'Moscow, first mentioned in 1147, rose under the Daniilovichi from an appanage of Vladimir to the leading Rus’ principality, gathering the others: Novgorod (1478), Tver (1485), Vyatka, Pskov (1510), Smolensk (1514) and Ryazan (1521). Ivan IV was crowned the first Tsar in 1547 and conquered Kazan (1552), Astrakhan (1556) and, through Yermak, Sibir. After the Time of Troubles the Romanovs pushed across Siberia to the Pacific (1639). Peter I took Ingria, Vyborg and Estonia in the Great Northern War and proclaimed the Russian Empire in 1721. Catherine II annexed the Kuban (1783) and gained Belarus and Lithuania in the partitions. Drawn only within modern Russia.',
   nameAt: [[1283, 'Principality of Moscow'], [1325, 'Grand Principality of Moscow'], [1547, 'Tsardom of Russia'], [1721, 'Russian Empire']],
-  timelineItemIds: ['tsardom-of-russia', 'russian-empire', 'mongol-yoke', 'ru-moscow-rise', 'ru-kulikovo', 'ru-ugra', 'ru-ivan-iv', 'ru-kazan', 'ru-sibir-yermak', 'ru-time-of-troubles', 'ru-romanovs', 'ru-siberia', 'ru-peter', 'ru-catherine'],
+  timelineItemIds: ['ru-moscow-rise', 'ru-kulikovo', 'ru-ugra', 'ru-ivan-iv', 'ru-kazan', 'ru-sibir-yermak', 'ru-time-of-troubles', 'ru-romanovs', 'ru-siberia', 'ru-peter', 'ru-catherine'],
   confidence: APR('The growth of Moscow, the conquests and the Siberian forts are well documented; Siberian frontiers were lines of forts and tribute.'),
   sources: [W('Grand Duchy of Moscow'), W('Tsardom of Russia'), W('Russian Empire'), W('Territorial evolution of Russia'), W('Russian conquest of Siberia'), W('Treaty of Nystad'), RIASANOVSKY, EURATLAS, NE],
 }, [
