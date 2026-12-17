@@ -291,7 +291,7 @@ const bulgar = build({
 
 // ---- Cumans -------------------------------------------------------------------------------------------
 const cumans = build({
-  id: 'cuman-kipchak-steppe', name: 'Cumans (Kipchaks) of the Pontic steppe', color: '#92400E', type: 'state',
+  id: 'cuman-kipchak-steppe', name: 'Cumans (Kipchaks) of the Pontic steppe', color: '#4C1D95', type: 'state',
   description: 'The Turkic Cumans (Polovtsy) dominated the Pontic–Caspian steppe from the mid-11th century, raiding and allying with the Rus’ princes. They were crushed by the Mongols at the Kalka river (1223) and absorbed into the Golden Horde.',
   timelineItemIds: ['ru-cumans'],
   confidence: CONJ('Nomad confederations with no fixed borders; the shaded area is the steppe within modern Russia.'),
@@ -407,7 +407,7 @@ const R1721 = [...new Set([...R1689B, 'LEN_KAR', 'KAM', ])];
 const R1783 = [...new Set([...R1721, 'KDA', 'STA', 'KL_W', 'KL_E'])];
 const R1795 = [...new Set([...R1783, 'CHU', 'MAG'])];
 const muscovy = build({
-  id: 'grand-duchy-of-moscow', name: 'Grand Principality of Moscow', color: '#DC2626', type: 'state',
+  id: 'grand-duchy-of-moscow', name: 'Grand Principality of Moscow', color: '#831843', type: 'state',
   description: 'Moscow, first mentioned in 1147, rose under the Daniilovichi from an appanage of Vladimir to the leading Rus’ principality, gathering the others: Novgorod (1478), Tver (1485), Vyatka, Pskov (1510), Smolensk (1514) and Ryazan (1521). Ivan IV was crowned the first Tsar in 1547 and conquered Kazan (1552), Astrakhan (1556) and, through Yermak, Sibir. After the Time of Troubles the Romanovs pushed across Siberia to the Pacific (1639). Peter I took Ingria, Vyborg and Estonia in the Great Northern War and proclaimed the Russian Empire in 1721. Catherine II annexed the Kuban (1783) and gained Belarus and Lithuania in the partitions. Drawn only within modern Russia.',
   nameAt: [[1283, 'Principality of Moscow'], [1325, 'Grand Principality of Moscow'], [1547, 'Tsardom of Russia'], [1721, 'Russian Empire']],
   timelineItemIds: ['ru-moscow-rise', 'ru-kulikovo', 'ru-ugra', 'ru-ivan-iv', 'ru-kazan', 'ru-sibir-yermak', 'ru-time-of-troubles', 'ru-romanovs', 'ru-siberia', 'ru-peter', 'ru-catherine'],
