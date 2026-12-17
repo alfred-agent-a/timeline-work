@@ -76,6 +76,7 @@ import { egyptPolities, applyEgyptShapeFixes } from './globe-pack-egypt.js';
 import { canadaPolities, applyCanadaShapeFixes } from './globe-pack-canada.js';
 import { usPolities, applyUsShapeFixes } from './globe-pack-us.js';
 import { australiaPolities, applyAustraliaShapeFixes } from './globe-pack-australia.js';
+import { ethiopiaPolities, applyEthiopiaShapeFixes } from './globe-pack-ethiopia.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6706,6 +6707,14 @@ for (const ent of australiaPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 110 — Ethiopia globe refinement (globe-pack-ethiopia.js): Aksum, Zagwe, Adal and the
+// Ethiopian Empire redrawn from kilil pieces (they replace the Day 58 rings of the same ids; Adal is new).
+for (const ent of ethiopiaPolities) {
+  const i = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (i >= 0) spatialEntities[i] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7397,3 +7406,6 @@ applyCanadaShapeFixes(spatialEntities, resolveRegionRing);
 applyUsShapeFixes(spatialEntities, resolveRegionRing);
 // Day 109 — British australia-east foothold dropped for 1780–1814; see globe-pack-australia.js.
 applyAustraliaShapeFixes(spatialEntities, resolveRegionRing);
+
+// Day 110 — Ethiopia pack shape fixes (neighbour notches / holds); Day 58 rings replaced by id above.
+applyEthiopiaShapeFixes(spatialEntities, resolveRegionRing);

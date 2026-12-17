@@ -212,6 +212,8 @@ Day 108 (United States globe refinement) cuts contiguous US states from Natural 
 
 Day 109 (Australia globe refinement) cuts Natural Earth 1:10m admin-1 states into **10 pieces** (NSW coast/inland, Victoria east/west, Queensland north/south, Tasmania, South Australia, Western Australia, Northern Territory; ACT folded into NSW). **Timeline:** 6 → 16 sourced items (48 sources). **New polities (2, 14 keyframes):** New South Wales (1788–1813) and Van Diemen's Land (1803–1813). **Dropped:** British Empire `australia-east` (1780–1920; the nations layer draws Australia from 1815). Aboriginal Australians stay on the peoples / presence layers. Pack stops by 1813.
 
+Day 110 (Ethiopia globe refinement) cuts Natural Earth 1:10m admin-1 kilils and Eritrean regions into **14 pieces** (Tigray; Amhara Gondar/Lasta/Shewa; Oromia with Addis; Afar; Harari with Dire Dawa; Somali; SNNPR; Benishangul; Gambela; Eritrea north/south; Himyar from Yemen NE pieces). **Timeline:** 8 → 20 sourced items (60 sources). **Polities (4, 38 keyframes):** Aksum, Zagwe, Adal Sultanate (new), and Ethiopian Empire — Day 58 rings replaced by id. Pack stops by 1813 (nations layer draws Ethiopia from 1815).
+
 `scripts/check-country-packs.js` (in `npm run validate`, one `PACKS` row per country) checks:
 
 - rings are closed and don't cross themselves;
