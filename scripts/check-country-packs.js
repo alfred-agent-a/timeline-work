@@ -79,6 +79,7 @@ import { nigeriaPolities, nigeriaShapeFixes } from '../src/globe-pack-nigeria.js
 import { polandPolities, polandShapeFixes } from '../src/globe-pack-poland.js';
 import { russiaPolities, russiaShapeFixes } from '../src/globe-pack-russia.js';
 import { swedenPolities, swedenShapeFixes } from '../src/globe-pack-sweden.js';
+import { ukPolities, ukShapeFixes } from '../src/globe-pack-uk.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4825,6 +4826,100 @@ const PACKS = [
       with: ['viking-age', 'swedish-pomerania'],
       // Fade-out remnants (12% size) in the 1645 Treaty of Brömsebro hand-over year.
       remnants: [[1645, 'denmark-union-skaneland', 'gotland'], [1645, 'norway-jamtland-bohuslan', 'jamtland']],
+    },
+  },
+  {
+    // Day 115 — United Kingdom: 12 pre-1815 polities on 20 Natural Earth UK pieces (10 English
+    // regions incl. Cornwall, North/South Wales, 7 Scottish regions incl. Argyll/Hebrides/Orkney,
+    // and Northern Ireland). Replaces anglo-saxon-kingdoms by id; drops viking-age::danelaw and
+    // british-empire::british-isles (<=1814); notches roman-empire, viking-age::dublin-fringe,
+    // frankish-empire and french-colonial off UK pieces; stops by 1813.
+    country: 'uk',
+    polities: ukPolities,
+    fixes: ukShapeFixes,
+    redrawn: {},
+    trimmed: ['roman-empire', 'viking-age', 'frankish-empire', 'french-colonial'],
+    dropped: [['viking-age', 'danelaw']],
+    fineLand: true,
+    capitals: [
+      ['roman-britain', 43, -0.13, 51.51, 'Londinium'],
+      ['roman-britain', 122, -1.08, 53.96, 'Eboracum (York)'],
+      ['roman-britain', 142, -3.19, 55.95, 'Edinburgh (Antonine advance)'],
+      ['pictland', 685, -2.09, 57.15, 'Aberdeen (Fortriu)'],
+      ['dal-riata', 563, -5.47, 56.42, 'Oban / Argyll (Dál Riata)'],
+      ['strathclyde', 650, -4.25, 55.86, 'Glasgow / Alt Clut'],
+      ['dumnonia', 600, -3.53, 50.72, 'Exeter (Dumnonia)'],
+      ['dumnonia', 838, -5.05, 50.26, 'Truro (Cornwall)'],
+      ['welsh-kingdoms', 850, -3.18, 51.48, 'Cardiff (South Wales)'],
+      ['welsh-kingdoms', 1216, -4.28, 53.14, 'Caernarfon (Gwynedd)'],
+      ['anglo-saxon-kingdoms', 710, -1.31, 51.06, 'Winchester (Wessex)'],
+      ['anglo-saxon-kingdoms', 927, -1.08, 53.96, 'York (Æthelstan)'],
+      ['danelaw-jorvik', 878, -1.08, 53.96, 'Jórvík (York)'],
+      ['danelaw-jorvik', 878, 1.30, 52.63, 'Norwich (East Anglia)'],
+      ['norse-isles', 1098, -2.96, 58.98, 'Kirkwall (Orkney)'],
+      ['gaelic-ulster', 800, -6.65, 54.35, 'Armagh (Gaelic Ulster)'],
+      ['kingdom-of-scotland', 843, -3.43, 56.40, 'Perth / Scone (Alba)'],
+      ['kingdom-of-scotland', 1314, -3.94, 56.12, 'Stirling (Bannockburn)'],
+      ['kingdom-of-scotland', 1603, -3.19, 55.95, 'Edinburgh'],
+      ['kingdom-of-england', 1066, -0.13, 51.51, 'London'],
+      ['kingdom-of-england', 1283, -4.28, 53.14, 'Caernarfon (Edward I)'],
+      ['kingdom-of-england', 1609, -5.93, 54.60, 'Belfast (Plantation of Ulster)'],
+      ['kingdom-of-england', 1707, -3.19, 55.95, 'Edinburgh (Great Britain)'],
+      ['kingdom-of-england', 1813, -0.13, 51.51, 'London (UK 1813)'],
+    ],
+    on: {
+      122: ['roman-britain'],
+      600: ['pictland', 'dal-riata', 'strathclyde', 'dumnonia', 'welsh-kingdoms', 'anglo-saxon-kingdoms', 'gaelic-ulster'],
+      880: ['kingdom-of-scotland', 'strathclyde', 'dumnonia', 'welsh-kingdoms', 'anglo-saxon-kingdoms', 'danelaw-jorvik', 'norse-isles', 'gaelic-ulster'],
+      1066: ['kingdom-of-england', 'kingdom-of-scotland', 'welsh-kingdoms', 'norse-isles', 'gaelic-ulster'],
+      1314: ['kingdom-of-england', 'kingdom-of-scotland', 'norse-isles', 'gaelic-ulster'],
+      1500: ['kingdom-of-england', 'kingdom-of-scotland', 'gaelic-ulster'],
+      1650: ['kingdom-of-england', 'kingdom-of-scotland'],
+      1750: ['kingdom-of-england'],
+      1810: ['kingdom-of-england'],
+    },
+    gone: {
+      1: ukPolities.map((e) => e.id),
+      411: ['roman-britain'],
+      844: ['pictland', 'dal-riata'],
+      928: ['danelaw-jorvik'],
+      929: ['anglo-saxon-kingdoms'],
+      937: ['dumnonia'],
+      1019: ['strathclyde'],
+      1284: ['welsh-kingdoms'],
+      1470: ['norse-isles'],
+      1609: ['gaelic-ulster'],
+      1708: ['kingdom-of-scotland'],
+      1815: ukPolities.map((e) => e.id),
+    },
+    absent: [
+      ['norse-isles', 1300, 'hebrides'],
+      ['british-empire', 1750, 'british-isles'],
+      ['british-empire', 1800, 'british-isles'],
+    ],
+    present: [
+      ['kingdom-of-scotland', 1300, 'hebrides'],
+      ['kingdom-of-scotland', 1500, 'orkney'],
+      ['kingdom-of-england', 1650, 'ulster'],
+      ['kingdom-of-england', 1750, 'britain'],
+      ['kingdom-of-england', 1810, 'ulster'],
+    ],
+    notOver: [
+      ['roman-empire', 117, -0.13, 51.51, 'London (Roman Britain pack)'],
+      ['roman-empire', 200, -1.08, 53.96, 'York (Roman Britain pack)'],
+      ['viking-age', 900, -1.08, 53.96, 'York (Danelaw pack)'],
+      ['viking-age', 900, -6.65, 54.35, 'Armagh (Gaelic Ulster pack)'],
+      ['british-empire', 1800, -0.13, 51.51, 'London (UK pack)'],
+      ['french-colonial', 1750, 1.08, 51.28, 'Canterbury (Great Britain pack)'],
+      ['frankish-empire', 800, 1.08, 51.28, 'Canterbury (Heptarchy)'],
+    ],
+    noOverlap: {
+      from: 45,
+      to: 1813,
+      box: [-8.3, 49.8, 1.9, 60.9],
+      planar: true,
+      with: ['roman-empire', 'viking-age', 'british-empire', 'frankish-empire', 'french-colonial'],
+      remnants: [[1000, 'viking-age', 'dublin-fringe']],
     },
   },
 ];

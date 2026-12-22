@@ -1947,13 +1947,25 @@ Sweden had a 7-item timeline with no sources and no pre-1815 polity of its own o
 - **Validate:** `PACK=sweden` / `PACK=poland` / `PACK=russia` / `PACK=china` country packs, `check-overlay-lifespan.js`, `validate-data.js`, `check-cities.js`, and 5-year overlap scan 600–1813.
 - **Next:** Phase 5 item 7 — United Kingdom (one of the 11 countries still Globe `partial`).
 
+#### Day 115 — Phase 5 item 7: United Kingdom globe refinement (Timeline + Globe) — done-in-PR
+
+The United Kingdom had an 11-item timeline with no sources and only early schematic rings (`anglo-saxon-kingdoms`, `viking-age::danelaw`, `roman-empire`, `british-empire::british-isles`) on the globe before 1815. This pack adds twelve pre-1815 polities on 20 Natural Earth UK pieces and stops by 1813.
+
+- **Timeline:** 11 → 30 sourced items (0 → 90 sources).
+- **Polities (12, 169 keyframes):** Roman Britain (43–409, 15 kf), Pictland / Fortriu (300–842, 7 kf), Dál Riata (500–842, 7 kf), Strathclyde (450–1017, 7 kf), Dumnonia & Cornwall (410–935, 10 kf), Welsh Kingdoms (450–1282, 16 kf), Anglo-Saxon kingdoms (550–927, 18 kf; replaces schematic ring by id), Danelaw & Jórvík (866–926, 8 kf), Earldom of Orkney & Kingdom of the Isles (875–1468, 12 kf), Gaelic Ulster (450–1607, 11 kf), Kingdom of Scotland / Alba (843–1706, 18 kf), Kingdom of England / Great Britain / United Kingdom (928–1813, 40 kf).
+- **Pieces:** 20 UK pieces dissolved from 232 Natural Earth 1:10m admin-1 GBR features (10 English regions incl. Cornwall, North/South Wales, 7 Scottish regions incl. Argyll/Hebrides/Orkney, Northern Ireland).
+- **Fixes:** `viking-age::danelaw` and `british-empire::british-isles` (1700–1814, overseas regions 1780–1920 untouched) dropped; `roman-empire::mediterranean` (90–272 + holds 116/199/270/394), `viking-age::dublin-fringe`, `frankish-empire::west` and `french-colonial::frankish-west` notched with checksums.
+- **Cities / pins:** +24 cities, +26 event pins.
+- **Validate:** `PACK=uk` / `PACK=sweden` / `PACK=china` / `PACK=romania` / `PACK=egypt` / `PACK=canada` / `PACK=us` country packs, `check-early-medieval.js`, `check-overlay-lifespan.js`, `validate-data.js`, `check-cities.js`, `check-support.js`, and 5-year overlap scan 45–1813 (0 overlaps).
+- **Next:** Phase 5 item 7 — France (one of the 10 countries still Globe `partial`).
+
 58. Pack 1 globe backfill — Philippines (Day 71) ✅ (merged #85). Pack 1 globe backfill complete.
 59. Phase 5 pack 2 — Central Asia: Uzbekistan (Day 72) ✅ (merged #86), Kazakhstan (Day 73) ✅ (merged #87), Turkmenistan (Day 74) ✅ (merged #88), Kyrgyzstan (Day 75) ✅ (merged #89), Tajikistan (Day 76) ✅ (merged #90), Afghanistan (Day 77) ✅ (merged #91), Timeline + Globe. Pack 2 complete.
 60. Phase 5 item 3 — Caribbean and Central America: Cuba (Day 78) ✅ (merged #92), Haiti/Dominican Republic (Day 79) ✅ (merged #93), Jamaica (Day 80) ✅ (merged #94), Guatemala (Day 81) ✅ (done-in-PR #95), Mexico refinement (Day 82) ✅ (done-in-PR #97), Timeline + Globe. Pack 3 complete. Phase 5 item 4 — Central Africa: DR Congo (Day 83) ✅ (merged #98), Angola (Day 84) ✅ (merged #99), Cameroon (Day 85) ✅ (merged #100), Chad (Day 86) ✅ (merged #101). Pack 4 complete.
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (11 still Globe `partial` in docs/COVERAGE.md after Sweden, Day 114, done-in-PR), biggest gaps first: next United Kingdom. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (10 still Globe `partial` in docs/COVERAGE.md after United Kingdom, Day 115, done-in-PR), biggest gaps first: next France. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
