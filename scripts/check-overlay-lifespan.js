@@ -732,10 +732,18 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   assertNoOceanSpan('french-colonial', 1700, 55);
   assertNoOceanSpan('french-colonial', 1914, 55);
   const fr1700 = regionIds('french-colonial', 1700);
-  assert(
-    !fr1700.includes('canada-east') && fr1700.includes('frankish-west'),
-    'French 1700 keeps metro; New France is the Canada pack polity (Day 107)',
-  );
+  assert(!fr1700.includes('canada-east'), 'French 1700 has no canada-east; New France is the Canada pack polity (Day 107)');
+  // Day 116: metropolitan France is drawn by the France pack (kingdom-of-france) through 1813, so
+  // french-colonial drops frankish-west for 1700–1814 and keeps its overseas colonies.
+  for (const y of [1700, 1814]) {
+    const ids = regionIds('french-colonial', y);
+    assert(!ids.includes('frankish-west'), `French ${y} has no frankish-west (Day 116 France pack draws metropolitan France)`);
+    assert(ids.includes('caribbean') && ids.includes('west-africa-coast'), `French ${y} keeps overseas caribbean + west-africa-coast (Day 116)`);
+  }
+  for (const y of [1700, 1800, 1813]) {
+    assert(regionIds('kingdom-of-france', y).includes('france'), `Kingdom of France draws metropolitan France in ${y} (Day 116)`);
+  }
+  assert(regionIds('french-colonial', 1830).includes('frankish-west'), 'French 1830 keeps frankish-west after the France pack ends (Day 116)');
 
   // Day 94: the British Empire holds its 1700 shape to 1765 (the Bengal diwani), so the 1780 footholds fade in from 1765.
   // Day 109: australia-east is no longer on the 1780 British keyframe (NSW pack draws the colony from 1788).
