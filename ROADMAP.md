@@ -1959,13 +1959,24 @@ The United Kingdom had an 11-item timeline with no sources and only early schema
 - **Validate:** `PACK=uk` / `PACK=sweden` / `PACK=china` / `PACK=romania` / `PACK=egypt` / `PACK=canada` / `PACK=us` country packs, `check-early-medieval.js`, `check-overlay-lifespan.js`, `validate-data.js`, `check-cities.js`, `check-support.js`, and 5-year overlap scan 45–1813 (0 overlaps).
 - **Next:** Phase 5 item 7 — France (one of the 10 countries still Globe `partial`).
 
+#### Day 116 — Phase 5 item 7: France globe refinement (Timeline + Globe) — done-in-PR
+
+France had a 12-item timeline with no sources and only early schematic rings (`frankish-empire`, `viking-age::normandy`, `holy-roman-empire`, `french-colonial::frankish-west`) on the globe before 1815. This pack adds fifteen pre-1815 polities on 19 Natural Earth metropolitan France pieces and stops by 1813.
+
+- **Timeline:** 12 → 30 sourced items (0 → 90 sources; fixed `gaul-roman` start year from -51 to -58).
+- **Polities (15, 196 keyframes):** Duchy of Brittany (844–1531, 11 kf), Duchy of Normandy (911–1203, 7 kf), Duchy of Aquitaine / Angevin France / English Guyenne & Normandy (844–1452, 18 kf), County of Toulouse (844–1270, 7 kf), County of Roussillon (844–1658, 7 kf), Kingdom of Navarre & Béarn (844–1619, 9 kf), Duchy of Burgundy & Valois Burgundian State (880–1476, 10 kf), Franche-Comté (986–1677, 9 kf), Spanish Artois & Flanders (1477–1677, 5 kf), Duchy of Lorraine (844–1765, 9 kf), Imperial Alsace (844–1647, 7 kf), Kingdom of Arles & County of Provence (844–1480, 13 kf), Duchy of Savoy (844–1791, 9 kf), Genoese Corsica (844–1767, 7 kf), West Francia / Kingdom of France / First Republic / First Empire (844–1813, 68 kf).
+- **Pieces:** 19 metropolitan France pieces dissolved from 96 Natural Earth 1:10m admin-1 FRA départements (18 shared-arc mainland pieces + Corsica; overseas départements excluded).
+- **Fixes:** dropped `viking-age::normandy` (900–1059) and `french-colonial::frankish-west` (1700–1814); notched `holy-roman-empire`, `spanish-empire`, and `dutch-republic` off French pieces with checksums; set `frankish-empire` `edgeGrace: 1` for a clean 843→844 hand-off.
+- **Cities & pins:** +26 historical French cities with Gaulish/Roman/medieval renames, +26 event pins.
+- **Validation:** 0 overlaps across 845–1813 (5-year scan), `PACK=france`, `PACK=uk`, `PACK=poland`, `PACK=china`, `validate-data`, `check-cities`, `check-early-medieval`, `check-overlay-lifespan`, `check-support`, and `vite build` all green.
+
 58. Pack 1 globe backfill — Philippines (Day 71) ✅ (merged #85). Pack 1 globe backfill complete.
 59. Phase 5 pack 2 — Central Asia: Uzbekistan (Day 72) ✅ (merged #86), Kazakhstan (Day 73) ✅ (merged #87), Turkmenistan (Day 74) ✅ (merged #88), Kyrgyzstan (Day 75) ✅ (merged #89), Tajikistan (Day 76) ✅ (merged #90), Afghanistan (Day 77) ✅ (merged #91), Timeline + Globe. Pack 2 complete.
 60. Phase 5 item 3 — Caribbean and Central America: Cuba (Day 78) ✅ (merged #92), Haiti/Dominican Republic (Day 79) ✅ (merged #93), Jamaica (Day 80) ✅ (merged #94), Guatemala (Day 81) ✅ (done-in-PR #95), Mexico refinement (Day 82) ✅ (done-in-PR #97), Timeline + Globe. Pack 3 complete. Phase 5 item 4 — Central Africa: DR Congo (Day 83) ✅ (merged #98), Angola (Day 84) ✅ (merged #99), Cameroon (Day 85) ✅ (merged #100), Chad (Day 86) ✅ (merged #101). Pack 4 complete.
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (10 still Globe `partial` in docs/COVERAGE.md after United Kingdom, Day 115, done-in-PR), biggest gaps first: next France. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116, done-in-PR), biggest gaps first: next Germany. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
