@@ -6,6 +6,8 @@ An interactive, canvas-based history explorer that maps major events from the Bi
 
 The project is built as a Vite-powered static web app. It combines a compressed cosmic-scale timeline with multiple swim-lane views for civilizations, countries, technology, science, religion, philosophy, art and culture, economics, wars, and cosmic history.
 
+> **AI agents:** read [AGENTS.md](AGENTS.md) before changing anything.
+
 ## What it does
 
 - Shows a broad “everything” timeline from roughly 13.8 billion years ago to the present.
