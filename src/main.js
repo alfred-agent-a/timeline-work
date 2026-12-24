@@ -3576,7 +3576,7 @@ function setGlobeModeActive(active) {
   // Day 49: branded loading state + start the globe code / earth texture right away.
   if (active && !wasActive) {
     showGlobeLoading();
-    loadGlobeApp().then((m) => m.prefetchGlobe()).catch(() => {});
+    loadGlobeApp().then((m) => m.prefetchGlobe(globeYear)).catch(() => {});
   }
   if (!active) hideGlobeLoading({ immediate: true });
   if (globeViewEl) {
@@ -4205,6 +4205,13 @@ function selectGlobeEntity(entityId, { syncUrl = true, openDetail = true, fromDe
   updateGlobeOverlayPanel();
 
   if (openDetail) {
+    if (!G.globeDetailsReady()) {
+      // Descriptions and sources are a separate file: show what we have, then fill them in.
+      G.loadGlobeDetails().then(() => {
+        const open = !document.getElementById('event-detail').classList.contains('hidden');
+        if (open && detailContext?.view === 'globe' && detailContext.id === entity.id) selectGlobeEntity(entity.id, { syncUrl: false });
+      }).catch(() => {});
+    }
     const dateLabel = formatGlobeEntityDateLabel(entity);
     const relatedItems = resolveRelatedTimelineItems(entity);
     const typeLabel =
@@ -4280,6 +4287,10 @@ function updateGlobeOverlayPanelSelectionOnly() {
     el.setAttribute('aria-pressed', selectedGlobeEntityId && id === selectedGlobeEntityId ? 'true' : 'false');
   });
 }
+
+window.addEventListener('et-globe-shapes', () => {
+  if (isGlobeView()) updateGlobeOverlayPanel();
+});
 
 var globeOverlayPanelDirty = false;
 function updateGlobeOverlayPanel() {
@@ -4896,7 +4907,7 @@ window.addEventListener('et-globe-load', () => syncGlobeLoading());
 
 for (const btn of document.querySelectorAll('.mode-switch-btn[data-mode="globe"]')) {
   const warm = () => {
-    if (!isGlobeView()) loadGlobeApp().then((m) => m.prefetchGlobe()).catch(() => {});
+    if (!isGlobeView()) loadGlobeApp().then((m) => m.prefetchGlobe(globeYear)).catch(() => {});
   };
   btn.addEventListener('pointerenter', warm, { passive: true });
   btn.addEventListener('focus', warm);

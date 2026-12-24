@@ -1980,6 +1980,11 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 118 — Globe data in pieces — merged
+
+- The globe chunk went from 1,253 KB to 167 KB gzipped. Shapes are baked at build time and load by period (27–193 KB gzipped each); see the README's development notes.
+- **Adding a pack:** import it and apply its fixes in `src/globe-overlays-source.js` (not `globe-overlays.js`). Nothing else changes. A new pack no longer slows the first load of the globe; it only adds to the periods it draws in.
+
 #### Day 117 — Pin fixes, five deeper timelines, sources everywhere — merged
 
 - **Pins:** 26 Türkiye and Egypt pins had latitude and longitude swapped (Constantinople fell in Arabia); 4 more were misplaced. `check-cities.js` now measures each pin against its named place and looks for swapped or sign-flipped positions. A place that shares a name with another city goes in `OTHER_PLACE`.

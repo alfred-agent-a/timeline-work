@@ -211,6 +211,11 @@ export function createGlobeTourController({
     const targetYear = stop.year;
 
     if (following) flyToStop(stop, animate ? FLIGHT_MS : 900);
+    // Fetch this stop's shapes during the flight, and the next one's while this one is read.
+    getGlobeApp().then((G) => {
+      G.prewarmTourData(targetYear);
+      if (stops[currentIndex + 1]) G.prewarmTourData(stops[currentIndex + 1].year);
+    }).catch(() => {});
 
     if (!animate || startYear === targetYear) {
       setYearSafe(targetYear, { syncUrl: false, overlays: true });

@@ -15,10 +15,6 @@ import {
   getEntityLifespan,
   getOverlayPolygonFeatures,
   spatialEntities,
-  peopleEntities,
-  PEOPLE_PACK_IDS,
-  presenceEntities,
-  PRESENCE_PACK_IDS,
   setOverlayLayerFilter,
   entitiesForLayer,
   OVERLAY_EDGE_GRACE,
@@ -26,6 +22,8 @@ import {
   resolveRegionHoles,
   SEA_HOLE_RINGS,
 } from '../src/globe-overlays.js';
+import { peopleEntities, PEOPLE_PACK_IDS } from '../src/globe-people.js';
+import { presenceEntities, PRESENCE_PACK_IDS } from '../src/globe-presence.js';
 import { geoArea, geoContains } from 'd3-geo';
 import { civilisations } from '../src/civilisations.js';
 import { lidarPresenceEntities } from '../src/globe-lidar-shapes.js';
