@@ -198,7 +198,9 @@ These ideas may become useful, but they are less essential than search, validati
 - This is a future exploration track, not a reprioritisation or interruption of daily country packs and country coverage.
 - General inspiration: [Visual Capitalist’s empire timeline](https://www.visualcapitalist.com/the-worlds-biggest-empires-of-history-on-one-epic-visual-timeline/), shared via [Instagram](https://www.instagram.com/p/Dfem1ymF4Cg/); develop our own visual treatment rather than copying its layout or artwork.
 
-### Story mode
+### Story mode — first six stories shipped (Day 119)
+
+Stories button on the globe, the toolbar and the welcome card: the Big Bang to us, Rome, the Mongols, the age of exploration, writing to AI, and breaking free. Reader-paced, linkable (`?story=…&step=…`). To add one, add an entry to `src/stories.js`. Ideas not built yet: the Scientific Revolution, empires of the ancient world, the road to 1914.
 
 Curated guided paths through the data.
 
@@ -1979,6 +1981,11 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116), biggest gaps first: next Germany. Germany, Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
+
+#### Day 119 — Stories, and a blank-timeline fix — merged
+
+- **Stories:** see “Story mode” above.
+- **Fix:** since the globe became the landing view (PR #134), pressing Timeline showed an empty canvas, because it had been measured while hidden. `switchView` now measures it again.
 
 #### Day 118 — Globe data in pieces — merged
 
