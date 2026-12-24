@@ -29,6 +29,7 @@ export {
   prefetchGlobe,
   getGlobeLoadSteps,
   snapshotGlobeCanvas,
+  prewarmTourData,
 } from './globe-view.js';
 export { getOverlayLayerFilter, setOverlayLayerFilter, formatOverlayYear, getSpatialEntityById, getEntityLifespan, getActiveOverlaysAtYear, entityNameAt } from './globe-overlays.js';
 export {

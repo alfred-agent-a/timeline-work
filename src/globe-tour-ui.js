@@ -167,11 +167,11 @@ export function createGlobeTourController({
     progressFillEl.style.width = `${((currentIndex + 1) / stops.length) * 100}%`;
   }
 
-  function setYearSafe(y, syncUrl = false) {
+  function setYearSafe(y, { syncUrl = false, overlays = true } = {}) {
     internalYearUpdate = true;
     try {
-      setGlobeYear(y, { syncUrl });
-      if (ensureYearInScrubWindow) ensureYearInScrubWindow(y);
+      setGlobeYear(y, { syncUrl, overlays });
+      if (overlays && ensureYearInScrubWindow) ensureYearInScrubWindow(y);
     } finally {
       internalYearUpdate = false;
     }
@@ -213,7 +213,7 @@ export function createGlobeTourController({
     if (following) flyToStop(stop, animate ? FLIGHT_MS : 900);
 
     if (!animate || startYear === targetYear) {
-      setYearSafe(targetYear, false);
+      setYearSafe(targetYear, { syncUrl: false, overlays: true });
       scheduleNext();
       return;
     }
@@ -225,14 +225,16 @@ export function createGlobeTourController({
       const u = Math.min(1, (now - t0) / FLIGHT_MS);
       if (u >= 1) {
         animRaf = null;
-        setYearSafe(targetYear, false);
+        // Commit full 3D polygons/labels/routes ONCE on arrival instead of re-tessellating
+        // Three.js GeoJSON meshes 16+ times per second mid-flight.
+        setYearSafe(targetYear, { syncUrl: false, overlays: true });
         scheduleNext();
         return;
       }
       if (now - lastTick >= YEAR_STEP_MS) {
         lastTick = now;
         const y = Math.round(startYear + (targetYear - startYear) * easeInOutCubic(u));
-        setYearSafe(y, false);
+        setYearSafe(y, { syncUrl: false, overlays: false });
       }
       animRaf = requestAnimationFrame(step);
     };
@@ -243,6 +245,7 @@ export function createGlobeTourController({
     hideWelcome(true);
     return getGlobeApp().then(async (G) => {
       if (!isGlobeView()) return;
+      if (G.prewarmTourData) G.prewarmTourData();
       stops = G.getTourStops ? await G.getTourStops() : [];
       if (!stops.length) return;
       active = true;
@@ -264,9 +267,11 @@ export function createGlobeTourController({
 
   function handleUserCameraInteract() {
     if (!active || !following) return;
+    const wasFlying = animRaf != null;
     following = false;
     paused = true;
     clearTimers();
+    if (wasFlying) setYearSafe(getGlobeYear(), { syncUrl: false, overlays: true });
     updateUI();
   }
 
@@ -315,7 +320,9 @@ export function createGlobeTourController({
     } else if (action === 'toggle-pause') {
       paused = !paused;
       if (paused) {
+        const wasFlying = animRaf != null;
         clearTimers();
+        if (wasFlying) setYearSafe(getGlobeYear(), { syncUrl: false, overlays: true });
         updateUI();
       } else {
         if (currentIndex >= stops.length - 1) {

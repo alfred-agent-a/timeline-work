@@ -166,6 +166,10 @@ function scheduleTextureUpgrade() {
 }
 
 // Nations (1815+) are only fetched up front when the year needs them; otherwise on idle.
+export function prewarmTourData() {
+  if (!isNationsLoaded()) loadNationsTopology().catch(() => {});
+}
+
 function ensureNationsForYear(year, { soon = false } = {}) {
   if (isNationsLoaded()) return;
   const need = Number(year) >= NATIONS_HANDOFF_YEAR - 5;

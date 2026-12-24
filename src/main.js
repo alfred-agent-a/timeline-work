@@ -598,7 +598,7 @@ function syncDeepLinkUrl() {
   } else {
     if (isCountryViewId(currentView)) {
       params.set('view', 'country:' + currentView);
-    } else if (currentView !== 'cosmic') {
+    } else if (currentView !== 'globe') {
       params.set('view', currentView);
     }
 
@@ -870,7 +870,13 @@ function applyDeepLinkFromUrl() {
   if (cradlesRaw != null && cradlesRaw !== '') setCradlesOn(!/^(0|off|false|no|none)$/i.test(cradlesRaw.trim()), { syncUrl: false });
 
   if (!comparePair && !resolved && !id && (year == null || year === '') && (filtersRaw == null || filtersRaw === '') && (layerRaw == null || layerRaw === '') && (entityRaw == null || entityRaw === '') && (fullscreenRaw == null || fullscreenRaw === '') && (hideRaw == null || hideRaw === '') && (labelsRaw == null || labelsRaw === '') && (certaintyRaw == null || certaintyRaw === '') && (citiesRaw == null || citiesRaw === '') && (eventsRaw == null || eventsRaw === '') && (flowsRaw == null || flowsRaw === '') && (migrationsRaw == null || migrationsRaw === '') && (constellationsRaw == null || constellationsRaw === '') && (lidarRaw == null || lidarRaw === '')) {
-    updateActiveViewChrome();
+    _syncingFromUrl = true;
+    try {
+      activateViewForDeepLink('globe', { clearSelection: true });
+      setGlobeFullscreen(true, { syncUrl: false });
+    } finally {
+      _syncingFromUrl = false;
+    }
     updateFiltersUI();
     return;
   }
@@ -902,6 +908,8 @@ function applyDeepLinkFromUrl() {
       if (isCountryViewId(resolved.id) && !swimStates[resolved.id]) {
         getOrCreateCountryState(resolved.id, () => applyDeepLinkFromUrl());
       }
+    } else if (!id && (filtersRaw == null || filtersRaw === '')) {
+      activateViewForDeepLink('globe', { clearSelection: true });
     } else {
       updateActiveViewChrome();
     }
@@ -3585,6 +3593,7 @@ function setGlobeFullscreen(on, { syncUrl = true } = {}) {
     const labelEl = globeFullscreenBtn.querySelector('.globe-fullscreen-label');
     if (labelEl) labelEl.textContent = label;
   }
+  if (!next && globeOverlayPanelDirty) updateGlobeOverlayPanel();
   if (syncUrl) syncDeepLinkUrl();
 }
 
@@ -4211,8 +4220,14 @@ function updateGlobeOverlayPanelSelectionOnly() {
   });
 }
 
+var globeOverlayPanelDirty = false;
 function updateGlobeOverlayPanel() {
   if (!globeOverlayList || !G) return;
+  if (globeFullscreen) {
+    globeOverlayPanelDirty = true;
+    return;
+  }
+  globeOverlayPanelDirty = false;
   const active = G.getActiveSchematicOverlaysAtYear(globeYear);
   const nations = G.getActiveNationsAtYear(globeYear);
   const yearLabel = formatGlobeYear(globeYear);
@@ -4358,7 +4373,7 @@ function appendGlobeNationsGroup(nations) {
   globeOverlayList.appendChild(li);
 }
 
-function updateGlobeYearUI() {
+function updateGlobeYearUI({ overlays = true } = {}) {
   const label = formatGlobeYear(globeYear);
   if (globeYearLabel) globeYearLabel.textContent = label;
   if (globeYearCaption) globeYearCaption.textContent = globeCaptionForYear(globeYear);
@@ -4373,8 +4388,10 @@ function updateGlobeYearUI() {
     btn.classList.toggle('is-active', y === globeYear);
   });
   updateGlobePopulation();
-  updateGlobeOverlayPanel();
-  globeSet('setGlobeOverlayYear', globeYear);
+  if (overlays) {
+    updateGlobeOverlayPanel();
+    globeSet('setGlobeOverlayYear', globeYear);
+  }
 }
 
 // Day 67: approximate world population next to the year readout. The data (≈2 KB) loads with
@@ -4418,7 +4435,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && globePopNote && !globePopNote.hidden) setGlobePopNoteOpen(false);
 });
 
-function setGlobeYear(yearRaw, { syncUrl = true } = {}) {
+function setGlobeYear(yearRaw, { syncUrl = true, overlays = true } = {}) {
   let year = Math.round(Number(yearRaw));
   if (!Number.isFinite(year)) return;
   year = Math.max(GLOBE_YEAR_MIN, Math.min(GLOBE_YEAR_MAX, year));
@@ -4437,7 +4454,7 @@ function setGlobeYear(yearRaw, { syncUrl = true } = {}) {
     }
   }
   if (globeTour) globeTour.handleUserManualScrub();
-  updateGlobeYearUI();
+  updateGlobeYearUI({ overlays });
   if (syncUrl) syncDeepLinkUrl();
 }
 
