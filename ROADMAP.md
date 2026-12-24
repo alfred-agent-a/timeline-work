@@ -1982,6 +1982,11 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 120 — Close-zoom flicker fixed, notes for agents — merged
+
+- **Flicker:** at camera heights around 0.45–0.75 in a wide window, the close-up imagery was wiped and reloaded about twice a second. The guard in `globe-view.js` cleared the tile engine after any refused tile, and a normal plan always includes some on the far side of the globe. It now clears only when a refused tile has come into view.
+- **AGENTS.md** explains which repo is the real one, what the `timeline-work` copy is for, and what to test before merging.
+
 #### Day 119 — Stories, and a blank-timeline fix — merged
 
 - **Stories:** see “Story mode” above.

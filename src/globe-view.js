@@ -214,11 +214,16 @@ function gibsTileUrl(x, y, level) {
  * The tile engine's planner intermittently asks for a huge set of tiles nowhere near the view
  * (seen with portrait phone viewports: ~200 z7 tiles from the other side of the world instead of
  * ~8, same camera, roughly one load in two). So the URL callback is also a guard: a tile whose
- * centre is well outside the visible cap gets an empty data: URL (no network request), and the
- * next frame clears the engine's tile cache and re-plans. Loaded tiles come back from the HTTP
- * cache (GIBS sends max-age 3 days for this layer).
+ * centre is well outside the visible cap gets an empty data: URL (no network request).
+ *
+ * The engine never asks again for a tile it was refused, so when one of those comes into view the
+ * engine's cache is cleared and it plans afresh (loaded tiles come back from the HTTP cache). That
+ * blanks the tiles for a moment, so it must only happen then. It used to happen after any refusal,
+ * but a normal plan includes tiles on the far side of the globe: in a wide window the tiles were
+ * wiped and reloaded twice a second for as long as you looked (the Dec 2026 flicker).
  */
-let tileRejects = 0;
+const TILE_GUARD_MIN_LEVEL = 3; // z0–z2 are a handful of tiles
+const refusedTiles = new Map(); // "level/x/y" → { level, lat, lng }
 let tileReplans = 0;
 let tileReplanAt = 0;
 const EMPTY_TILE = 'data:,';
@@ -233,14 +238,14 @@ function tileCentre(x, y, level) {
 function guardedTileUrl(x, y, level) {
   try {
     const cam = globe?.camera?.();
-    if (cam && level >= 3) {
+    if (cam && level >= TILE_GUARD_MIN_LEVEL) {
       const camAlt = cam.position.length() / 100 - 1;
       const pov = globe.pointOfView();
       const [lat, lng] = tileCentre(x, y, level);
       const tileDeg = 360 / 2 ** level;
       const allowed = visibleRadiusDeg(camAlt) * 1.5 + tileDeg * 1.5;
       if (angularDistDeg(pov.lat, pov.lng, lat, lng) > allowed) {
-        tileRejects++;
+        refusedTiles.set(`${level}/${x}/${y}`, { level, lat, lng });
         return EMPTY_TILE;
       }
     }
@@ -258,15 +263,26 @@ function angularDistDeg(lat1, lng1, lat2, lng2) {
   return (2 * Math.asin(Math.min(1, Math.sqrt(a)))) / r;
 }
 
-/** After a bad plan: clear the engine's tile state and plan again (rate-limited). */
-function maybeReplanTiles() {
-  if (!tileRejects || !globe || !tileEngineObj) return;
+/** A refused tile is now in view: clear the engine's tile state and plan again (rate-limited). */
+function maybeReplanTiles(camAlt) {
+  if (!refusedTiles.size || !globe || !tileEngineObj) return;
   const now = performance.now();
   if (now - tileReplanAt < 400) return;
   tileReplanAt = now;
-  tileRejects = 0;
-  tileReplans++;
   try {
+    const pov = globe.pointOfView();
+    const seen = visibleRadiusDeg(camAlt);
+    let needed = false;
+    for (const t of refusedTiles.values()) {
+      if (t.level !== tileEngineObj.level) continue; // another zoom's tiles aren't on screen
+      if (angularDistDeg(pov.lat, pov.lng, t.lat, t.lng) <= seen + 180 / 2 ** t.level) {
+        needed = true;
+        break;
+      }
+    }
+    if (!needed) return;
+    refusedTiles.clear();
+    tileReplans++;
     globe.globeTileEngineClearCache();
     tileEngineObj.updatePov(globe.camera());
   } catch (_) {
@@ -353,7 +369,7 @@ function syncTileVisibility(scene, camAlt) {
   if (tileEngineObj.visible !== tilesShown) tileEngineObj.visible = tilesShown;
   const s = tilesShown ? BASE_UNDER_TILES_SCALE : 1;
   if (baseGlobeObj.scale.x !== s) baseGlobeObj.scale.setScalar(s);
-  maybeReplanTiles();
+  maybeReplanTiles(camAlt);
   // The tile engine only re-plans on camera events, and its first plan after the URL is set
   // can use a stale view (deep links opened close up got a tile strip off to one side).
   // Re-plan a couple of times a second while tiles show; already-loaded tiles are kept.
