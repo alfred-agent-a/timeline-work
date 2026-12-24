@@ -50,6 +50,7 @@ export function createGlobeTourController({
   getGlobeYear,
   ensureYearInScrubWindow,
   onSyncUrl,
+  openStories,
 }) {
   const stageEl = document.querySelector('#globe-view .globe-stage');
   const triggerBtn = document.getElementById('globe-tour-btn');
@@ -69,7 +70,10 @@ export function createGlobeTourController({
     <p class="globe-welcome-hint">Follow 39 turning points from 3000 BCE to today, or drag and scrub freely on your own.</p>
     <div class="globe-welcome-actions">
       <button type="button" class="globe-welcome-btn is-primary" data-welcome-action="play">
-        <span aria-hidden="true">&#9654;</span> Play through history
+        <span aria-hidden="true">&#9654;</span> Play the tour
+      </button>
+      <button type="button" class="globe-welcome-btn is-secondary" data-welcome-action="stories">
+        Pick a story
       </button>
       <button type="button" class="globe-welcome-btn is-secondary" data-welcome-action="explore">
         Explore
@@ -311,6 +315,9 @@ export function createGlobeTourController({
     const action = btn.dataset.welcomeAction;
     if (action === 'play') {
       startTour(0);
+    } else if (action === 'stories') {
+      hideWelcome(true);
+      openStories?.();
     } else if (action === 'explore') {
       hideWelcome(true);
     }

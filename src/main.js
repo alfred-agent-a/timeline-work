@@ -55,6 +55,7 @@ import { initShare } from './share.js';
 import { initMobileMenu } from './mobile-menu.js';
 import { initGlobeInfoToggle } from './globe-info-toggle.js';
 import { createGlobeTourController } from './globe-tour-ui.js';
+import { createStories } from './stories-ui.js';
 import { cradleHighlightSpec, CRADLE_TIMELINE_IDS } from './cradles.js';
 import { initCradlesPanel } from './cradles-ui.js';
 import { confidenceForEntity, confidenceForNationPeriod, CONFIDENCE_LABEL, CONFIDENCE_DRAWING } from './globe-confidence.js';
@@ -633,6 +634,13 @@ function syncDeepLinkUrl() {
     }
   }
 
+  const reading = typeof stories !== 'undefined' && stories?.current();
+  if (reading) {
+    params.delete('id'); // the story picks what is selected
+    params.set('story', reading.id);
+    params.set('step', String(reading.step));
+  }
+
   // Cradles of civilisation view: off unless chosen, so only `cradles=1` is ever written.
   if (cradlesOn && !compareMode) params.set('cradles', '1');
 
@@ -1187,7 +1195,9 @@ function drawCosmicTimeline() {
     const x = logToX(e.logPos);
     return x > -50 && x < w + 50;
   });
-  const { placed, eventRadius, rowStep, axisY } = layoutCosmicEvents(visibleEvents, h, s, baseOffset);
+  // A story's card covers the lower part of a phone screen: keep the events above it.
+  const clearH = w <= 700 && document.body.classList.contains('story-open') ? h * 0.62 : h;
+  const { placed, eventRadius, rowStep, axisY } = layoutCosmicEvents(visibleEvents, clearH, s, baseOffset);
   const iconFontSize = Math.max(8, Math.round(eventRadius * 0.78));
 
   // Timeline axis
@@ -2341,6 +2351,9 @@ function switchView(view) {
     exitCompareMode({ restoreView: false });
   }
 
+  const readingOn = typeof stories !== 'undefined' && stories?.current()?.on;
+  if (readingOn && (readingOn === 'timeline' ? 'cosmic' : 'globe') !== view) stories.stop({ sync: false });
+
   const prevView = currentView;
   const syncedYear = !_syncingFromUrl
     ? (view === 'globe' && prevView !== 'globe'
@@ -2383,7 +2396,9 @@ function switchView(view) {
   clearGlobeEntitySelection({ syncUrl: false, closeDetail: false });
 
   updateFiltersUI();
-  draw();
+  // The canvas has no size while the globe covers it, so measure it when it comes back.
+  if (view !== 'globe' && canvas.style.width !== container.getBoundingClientRect().width + 'px') resize();
+  else draw();
   syncDeepLinkUrl();
   afterTimelineSwitch();
 }
@@ -4796,9 +4811,54 @@ var globeTour = createGlobeTourController({
   getGlobeYear: () => globeYear,
   ensureYearInScrubWindow: ensureScrubWindowContains,
   onSyncUrl: syncDeepLinkUrl,
+  openStories: () => stories.openList(),
 });
 
+// Guided stories (src/stories-ui.js; content in src/stories.js).
+var stories = createStories({
+  onStart: (view) => {
+    if (globeTour.isActive()) globeTour.stopTour({ syncUrl: false });
+    globeTour.hideWelcome(true);
+    if (cradlesOn) setCradlesOn(false, { syncUrl: false });
+    hideDetailPanel();
+    if (currentView !== view || compareMode) switchView(view);
+    clearGlobeEntitySelection({ syncUrl: false, closeDetail: true });
+  },
+  showOnGlobe: ({ lat, lng, alt, year, place, nextYear }) => {
+    hideDetailPanel();
+    setGlobeYear(year, { syncUrl: false });
+    ensureScrubWindowContains(globeYear);
+    // On a phone the card covers the lower part of the screen: aim a little south of the place.
+    const phone = window.matchMedia('(max-width: 700px)').matches;
+    const height = phone ? alt * 1.35 : alt;
+    loadGlobeApp().then((g) => {
+      g.flyGlobeTo(lat - (phone ? height * 9 : 0), lng, height, 1600);
+      g.prewarmTourData(globeYear);
+      if (Number.isFinite(nextYear)) g.prewarmTourData(nextYear);
+    }).catch(() => {});
+    return `${formatGlobeYear(year)} · ${place}`;
+  },
+  showOnTimeline: (eventTitle) => {
+    const evt = events.find((e) => e.title === eventTitle);
+    if (!evt) return '';
+    hideDetailPanel();
+    const center = yearToLog(evt.year);
+    const range = LOG_RANGE * 0.12;
+    targetViewStart = center - range / 2;
+    targetViewEnd = center + range / 2;
+    selectedEvent = evt;
+    if (!animationId) animateZoom();
+    return formatYear(evt.year);
+  },
+  onSyncUrl: syncDeepLinkUrl,
+});
+for (const btn of document.querySelectorAll('[data-open-stories]')) btn.addEventListener('click', () => stories.openList().catch(() => {}));
+
+const storyInUrl = new URLSearchParams(location.search).get('story');
+const storyStepInUrl = Math.max(1, Number(new URLSearchParams(location.search).get('step')) || 1);
+if (storyInUrl) arrivedViaGlobeDeepLink = true; // no welcome card over a shared story
 applyDeepLinkFromUrl();
+if (storyInUrl) stories.start(storyInUrl, storyStepInUrl - 1).catch(() => {});
 updateFiltersUI();
 updateBookmarksUI();
 resize();
