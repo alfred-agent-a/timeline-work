@@ -3584,3 +3584,18 @@ export const REPEAT_PINS = (() => {
   }
   return repeats;
 })();
+
+/** "<year>|<label>" of drawn pins that another timeline pins as well: the better-known events. */
+export const PIN_TWICE = (() => {
+  const twice = new Set();
+  const byYear = new Map();
+  EVENT_PINS.forEach((pin, i) => {
+    if (!REPEAT_PINS.has(i)) byYear.set(pin.year, [...(byYear.get(pin.year) || []), pin]);
+  });
+  for (const i of REPEAT_PINS) {
+    const p = EVENT_PINS[i];
+    const drawn = (byYear.get(p.year) || []).find((q) => isSameEvent(p, q));
+    if (drawn) twice.add(`${drawn.year}|${drawn.label}`);
+  }
+  return twice;
+})();

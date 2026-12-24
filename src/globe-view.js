@@ -59,6 +59,7 @@ import {
   setGlobeCitiesEnabled,
   areGlobeCitiesEnabled,
   setGlobeEventsEnabled,
+  setGlobeFocusPin,
   areGlobeEventsEnabled,
   setGlobePinHandlers,
   setGlobeLidarEnabled,
@@ -70,7 +71,7 @@ import { loadMigrations, migrationEntriesAtYear, areMigrationsLoaded, formatMigr
 import { initGlobeSky, destroyGlobeSky, setGlobeConstellationsEnabled, areGlobeConstellationsEnabled, setSkyYear } from './globe-sky.js';
 
 /** Day 43: dated cities (`&cities=0`) and event pins (`&events=0`) — see globe-labels.js. */
-export { setGlobeCitiesEnabled, areGlobeCitiesEnabled, setGlobeEventsEnabled, areGlobeEventsEnabled, setGlobePinHandlers };
+export { setGlobeCitiesEnabled, areGlobeCitiesEnabled, setGlobeEventsEnabled, areGlobeEventsEnabled, setGlobeFocusPin, setGlobePinHandlers };
 /** Day 63: lidar "hidden cities" pins (`&lidar=0`) — see globe-labels.js. */
 export { setGlobeLidarEnabled, areGlobeLidarEnabled };
 export { setGlobeConstellationsEnabled, areGlobeConstellationsEnabled };
@@ -726,7 +727,7 @@ function densifyFeature(f) {
  * full-screen mode"). 'polities' covers the hand-drawn empires and, from 1815, the nations.
  */
 export { GLOBE_LAYER_KEYS };
-let hiddenLayers = new Set();
+let hiddenLayers = new Set(['peoples', 'presence']); // Day 121 defaults; main.js sets it
 
 function layerKeyForFeature(d) {
   const layer = featureLayer(d);
@@ -1435,8 +1436,8 @@ const MIGRATION_STROKE = {
   desktop: { 1: { glow: 9, core: 4, flow: 2.4 }, 2: { glow: 12, core: 5.5, flow: 3.2 }, 3: { glow: 16, core: 7.5, flow: 4.2 }, 4: { glow: 21, core: 10, flow: 5.4 } },
   mobile: { 1: { glow: 11, core: 4.5, flow: 2.6 }, 2: { glow: 14, core: 6, flow: 3.4 }, 3: { glow: 18, core: 8, flow: 4.4 }, 4: { glow: 23, core: 10.5, flow: 5.6 } },
 };
-let flowsEnabled = true;
-let migrationsEnabled = true;
+let flowsEnabled = false; // Day 121: off until turned on (main.js)
+let migrationsEnabled = false;
 let routeClickHandler = null;
 let migrationClickHandler = null;
 let routeKey = '';
@@ -1736,6 +1737,9 @@ export async function mountGlobe(container, opts = {}) {
   }
 
   const year = Number.isFinite(Number(opts.year)) ? Number(opts.year) : currentPolygonYear;
+  // Loading takes a moment, and the year can change meanwhile (a story opening, the reader
+  // scrubbing): keep it in one place and draw whatever it is by the time the globe is up.
+  if (!mounted && Number.isFinite(year)) currentPolygonYear = year;
 
   if (globe && mounted) {
     scheduleSizeToHost();
@@ -1876,7 +1880,7 @@ export async function mountGlobe(container, opts = {}) {
 
   mounted = true;
   routeKey = '';
-  if (Number.isFinite(year)) setGlobeOverlayYear(year);
+  if (Number.isFinite(currentPolygonYear)) setGlobeOverlayYear(currentPolygonYear);
   // Day 53: trade routes (~5 KB gzipped) load once the globe is up.
   loadRoutesForGlobe();
   exposeGlobeDebugHandle();

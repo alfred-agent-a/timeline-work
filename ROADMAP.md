@@ -1982,6 +1982,15 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 121 — A calmer globe — merged
+
+- **Fewer layers at first.** The globe opens with states (or nations), names, cities and events. Presence, trade routes, migrations and lidar finds start off. Peoples show by themselves before 500 BCE, when few states exist, and are off after that; once a reader switches them, that choice holds for every year.
+- **A short key.** It lists the main layers and anything else that is on; "More layers" opens the full list.
+- **Fewer event pins from afar** (`maxPins` in `globe-labels.js`): about six over the whole globe, more as you zoom in, no limit close up. World events win over a single country's own (`pinWeight`).
+- **A story's own pin always shows**, with a gold outline, however crowded the map is.
+- **Links:** `show=peoples,presence`, `flows=1`, `migrations=1` and `lidar=1` turn extra layers on. Older links with `hide=…` or `flows=0` still work.
+- **Fixed:** opening a story link directly could leave the map at 117 CE under another year; on phones the "Key" button sat half under the year bar.
+
 #### Day 120 — Close-zoom flicker fixed, notes for agents — merged
 
 - **Flicker:** at camera heights around 0.45–0.75 in a wide window, the close-up imagery was wiped and reloaded about twice a second. The guard in `globe-view.js` cleared the tile engine after any refused tile, and a normal plan always includes some on the far side of the globe. It now clears only when a refused tile has come into view.

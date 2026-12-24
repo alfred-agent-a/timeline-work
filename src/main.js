@@ -294,8 +294,16 @@ const COMPARE_DIVIDER_H = 30;
 let compareMode = false;
 /** Day 37: full-screen globe (only the globe, its key and the year scrubber). */
 let globeFullscreen = false;
-/** Day 40: map layers switched off from the key ('polities' | 'peoples' | 'presence'); all on by default. */
-let globeHiddenLayers = new Set();
+/**
+ * Day 121 (Arthur: "the globe has too much info right now"): the globe opens with states, names,
+ * cities and events. Presence, trade routes, migrations and lidar finds are a tap away under
+ * "More layers". Peoples show by themselves until PEOPLES_AUTO_UNTIL, when there are few states to
+ * draw and an empty land would look uninhabited; after that only if someone turns them on.
+ */
+const PEOPLES_AUTO_UNTIL = -500;
+let globePeoplesAuto = true; // false once the reader (or a link) has chosen
+/** Day 40: map layers that are off now ('polities' | 'peoples' | 'presence'). */
+let globeHiddenLayers = new Set(['peoples', 'presence']);
 // Day 42: country / place labels on the globe (key toggle; `&labels=0` when off).
 let globeLabelsOn = true;
 // Day 44: certainty styling on the globe (solid / soft / dotted edges; `&certainty=0` when off).
@@ -303,15 +311,15 @@ let globeCertaintyOn = true;
 // Day 43: dated cities and event pins on the globe (key toggles; `&cities=0` / `&events=0`).
 let globeCitiesOn = true;
 let globeEventsOn = true;
-// Day 53: trade-route flows on the globe (key "Flows" toggle; `&flows=0` when off).
-let globeFlowsOn = true;
-// Day 55: migrations on the globe (key "Migrations" toggle; `&migrations=0` when off).
-let globeMigrationsOn = true;
+// Day 53: trade routes on the globe (key toggle; off unless `&flows=1`).
+let globeFlowsOn = false;
+// Day 55: migrations on the globe (key toggle; off unless `&migrations=1`).
+let globeMigrationsOn = false;
 // Day 62: constellation lines/names on the globe (key "Constellations" toggle).
 // Day 67: off by default (Arthur: they make the space background hard to see); `&constellations=1` turns them on.
 let globeConstellationsOn = false;
-// Day 63: lidar "hidden cities" pins on the globe (key "Lidar finds" toggle; `&lidar=0` when off).
-let globeLidarOn = true;
+// Day 63: lidar "hidden cities" pins on the globe (key toggle; off unless `&lidar=1`).
+let globeLidarOn = false;
 let compareLeft = 'technology';
 let compareRight = 'wars';
 let compareShared = null; // { viewStart, viewEnd, targetStart, targetEnd, minYear, maxYear }
@@ -608,15 +616,19 @@ function syncDeepLinkUrl() {
       if (selectedGlobeEntityId) params.set('entity', selectedGlobeEntityId);
       // Day 48: full screen is the globe default, so only the windowed layout is written.
       if (!globeFullscreen) params.set('fullscreen', '0');
-      if (globeHiddenLayers.size) params.set('hide', GLOBE_LAYER_KEYS.filter((k) => globeHiddenLayers.has(k)).join(','));
+      // Only what differs from the defaults (peoples follow the year until someone chooses).
+      const chosenOff = [globeHiddenLayers.has('polities') && 'polities', !globePeoplesAuto && globeHiddenLayers.has('peoples') && 'peoples'].filter(Boolean);
+      const chosenOn = [!globePeoplesAuto && !globeHiddenLayers.has('peoples') && 'peoples', !globeHiddenLayers.has('presence') && 'presence'].filter(Boolean);
+      if (chosenOff.length) params.set('hide', chosenOff.join(','));
+      if (chosenOn.length) params.set('show', chosenOn.join(','));
       if (!globeLabelsOn) params.set('labels', '0');
       if (!globeCertaintyOn) params.set('certainty', '0');
       if (!globeCitiesOn) params.set('cities', '0');
       if (!globeEventsOn) params.set('events', '0');
-      if (!globeFlowsOn) params.set('flows', '0');
-      if (!globeMigrationsOn) params.set('migrations', '0');
+      if (globeFlowsOn) params.set('flows', '1');
+      if (globeMigrationsOn) params.set('migrations', '1');
       if (globeConstellationsOn) params.set('constellations', '1');
-      if (!globeLidarOn) params.set('lidar', '0');
+      if (globeLidarOn) params.set('lidar', '1');
     } else {
       const selectedId = getSelectedDeepLinkId();
       if (selectedId) {
@@ -862,6 +874,7 @@ function applyDeepLinkFromUrl() {
   const entityRaw = params.get('entity');
   const fullscreenRaw = params.get('fullscreen');
   const hideRaw = params.get('hide');
+  const showRaw = params.get('show');
   const labelsRaw = params.get('labels');
   const certaintyRaw = params.get('certainty');
   const citiesRaw = params.get('cities');
@@ -877,7 +890,7 @@ function applyDeepLinkFromUrl() {
   }
   if (cradlesRaw != null && cradlesRaw !== '') setCradlesOn(!/^(0|off|false|no|none)$/i.test(cradlesRaw.trim()), { syncUrl: false });
 
-  if (!comparePair && !resolved && !id && (year == null || year === '') && (filtersRaw == null || filtersRaw === '') && (layerRaw == null || layerRaw === '') && (entityRaw == null || entityRaw === '') && (fullscreenRaw == null || fullscreenRaw === '') && (hideRaw == null || hideRaw === '') && (labelsRaw == null || labelsRaw === '') && (certaintyRaw == null || certaintyRaw === '') && (citiesRaw == null || citiesRaw === '') && (eventsRaw == null || eventsRaw === '') && (flowsRaw == null || flowsRaw === '') && (migrationsRaw == null || migrationsRaw === '') && (constellationsRaw == null || constellationsRaw === '') && (lidarRaw == null || lidarRaw === '')) {
+  if (!comparePair && !resolved && !id && (year == null || year === '') && (filtersRaw == null || filtersRaw === '') && (layerRaw == null || layerRaw === '') && (entityRaw == null || entityRaw === '') && (fullscreenRaw == null || fullscreenRaw === '') && (hideRaw == null || hideRaw === '') && (showRaw == null || showRaw === '') && (labelsRaw == null || labelsRaw === '') && (certaintyRaw == null || certaintyRaw === '') && (citiesRaw == null || citiesRaw === '') && (eventsRaw == null || eventsRaw === '') && (flowsRaw == null || flowsRaw === '') && (migrationsRaw == null || migrationsRaw === '') && (constellationsRaw == null || constellationsRaw === '') && (lidarRaw == null || lidarRaw === '')) {
     _syncingFromUrl = true;
     try {
       activateViewForDeepLink('globe', { clearSelection: true });
@@ -943,7 +956,15 @@ function applyDeepLinkFromUrl() {
     }
 
     // Day 40: ?hide=peoples,presence (also accepts "nations" for polities).
-    if (hideRaw != null) setGlobeLayersHidden(parseHiddenLayersParam(hideRaw), { syncUrl: false });
+    // Day 121: ?show=peoples,presence turns on layers that are off by default.
+    if (hideRaw != null || showRaw != null) {
+      const off = parseHiddenLayersParam(hideRaw);
+      const on = parseHiddenLayersParam(showRaw);
+      const next = new Set(globeHiddenLayers);
+      for (const k of off) next.add(k);
+      for (const k of on) next.delete(k);
+      setGlobeLayersHidden(next, { syncUrl: false, chosen: off.has('peoples') || on.has('peoples') });
+    }
     // Day 42: ?labels=0 switches the country / place labels off.
     if (labelsRaw != null) setGlobeLabelsShown(!/^(0|off|false|no|none)$/i.test(labelsRaw.trim()), { syncUrl: false });
     // Day 44: ?certainty=0 draws every shape crisp (no soft / dotted edges).
@@ -3722,7 +3743,20 @@ function syncGlobeLegendToggleUI() {
   });
 }
 
-function setGlobeLayersHidden(keys, { syncUrl = true } = {}) {
+/** Peoples come and go with the year until the reader decides (see PEOPLES_AUTO_UNTIL). */
+function syncAutoPeoples() {
+  if (!globePeoplesAuto) return;
+  const hide = globeYear >= PEOPLES_AUTO_UNTIL;
+  if (hide === globeHiddenLayers.has('peoples')) return;
+  const next = new Set(globeHiddenLayers);
+  if (hide) next.add('peoples');
+  else next.delete('peoples');
+  setGlobeLayersHidden(next, { syncUrl: false, chosen: false });
+}
+
+/** `chosen`: the reader picked the peoples layer, so it stops following the year. */
+function setGlobeLayersHidden(keys, { syncUrl = true, chosen = false } = {}) {
+  if (chosen) globePeoplesAuto = false;
   globeHiddenLayers = new Set([...keys].filter((k) => GLOBE_LAYER_KEYS.includes(k)));
   // A selected shape on a layer that just went away is deselected (its popover closes).
   if (selectedGlobeEntityId) {
@@ -3741,14 +3775,14 @@ function toggleGlobeLayer(key) {
   const next = new Set(globeHiddenLayers);
   if (next.has(key)) next.delete(key);
   else next.add(key);
-  setGlobeLayersHidden(next);
+  setGlobeLayersHidden(next, { chosen: key === 'peoples' });
 }
 
 function revealGlobeLayerFor(key) {
   if (!globeHiddenLayers.has(key)) return;
   const next = new Set(globeHiddenLayers);
   next.delete(key);
-  setGlobeLayersHidden(next, { syncUrl: false });
+  setGlobeLayersHidden(next, { syncUrl: false, chosen: key === 'peoples' });
 }
 
 document.querySelectorAll('.globe-legend-item[data-layer]').forEach((btn) => {
@@ -3861,6 +3895,19 @@ document.querySelectorAll('.globe-legend-item[data-overlay]').forEach((btn) => {
   });
 });
 syncGlobeExtrasToggleUI();
+
+// Day 121: the key shows the main layers (plus any extra that is on); "More layers" opens the rest.
+const globeLegendMore = document.getElementById('globe-legend-more');
+if (globeLegendMore) {
+  globeLegendMore.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = document.getElementById('globe-legend').classList.toggle('is-open');
+    globeLegendMore.setAttribute('aria-expanded', String(open));
+    globeLegendMore.querySelector('.globe-legend-more-label').textContent = open ? 'Fewer layers' : 'More layers';
+  });
+}
+globeSet('setGlobeHiddenLayers', globeHiddenLayers);
+for (const which of ['flows', 'migrations', 'lidar']) setGlobeExtraShown(which, isGlobeExtraOn(which), { syncUrl: false });
 
 // Day 43 — event pins: each pin points at a timeline entry ('event:<title>' or '<view>:<id>').
 function resolveGlobePinRef(ref) {
@@ -4476,6 +4523,7 @@ function updateGlobeYearUI({ overlays = true } = {}) {
   });
   updateGlobePopulation();
   if (overlays) {
+    syncAutoPeoples();
     updateGlobeOverlayPanel();
     globeSet('setGlobeOverlayYear', globeYear);
   }
@@ -4824,13 +4872,14 @@ var stories = createStories({
     if (currentView !== view || compareMode) switchView(view);
     clearGlobeEntitySelection({ syncUrl: false, closeDetail: true });
   },
-  showOnGlobe: ({ lat, lng, alt, year, place, nextYear }) => {
+  showOnGlobe: ({ lat, lng, alt, year, place, nextYear, pin }) => {
     hideDetailPanel();
     setGlobeYear(year, { syncUrl: false });
     ensureScrubWindowContains(globeYear);
     // On a phone the card covers the lower part of the screen: aim a little south of the place.
     const phone = window.matchMedia('(max-width: 700px)').matches;
     const height = phone ? alt * 1.35 : alt;
+    globeSet('setGlobeFocusPin', pin);
     loadGlobeApp().then((g) => {
       g.flyGlobeTo(lat - (phone ? height * 9 : 0), lng, height, 1600);
       g.prewarmTourData(globeYear);
@@ -4850,6 +4899,7 @@ var stories = createStories({
     if (!animationId) animateZoom();
     return formatYear(evt.year);
   },
+  onStop: () => globeSet('setGlobeFocusPin', null),
   onSyncUrl: syncDeepLinkUrl,
 });
 for (const btn of document.querySelectorAll('[data-open-stories]')) btn.addEventListener('click', () => stories.openList().catch(() => {}));

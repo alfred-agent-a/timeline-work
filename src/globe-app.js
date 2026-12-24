@@ -16,6 +16,7 @@ export {
   setGlobeCertaintyEnabled,
   setGlobeCitiesEnabled,
   setGlobeEventsEnabled,
+  setGlobeFocusPin,
   setGlobePinHandlers,
   setGlobeFlowsEnabled,
   setOnGlobeRouteClick,

@@ -12,7 +12,7 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-export function createStories({ showOnGlobe, showOnTimeline, onStart, onSyncUrl }) {
+export function createStories({ showOnGlobe, showOnTimeline, onStart, onStop, onSyncUrl }) {
   let lib = null; // { STORIES, pinForStep }
   let pins = null;
   let story = null;
@@ -125,6 +125,7 @@ export function createStories({ showOnGlobe, showOnTimeline, onStart, onSyncUrl 
       when.textContent = showOnGlobe({
         lat: pin.lat, lng: pin.lng, alt: s.alt, year: s.year ?? pin.year, place: pin.place,
         nextYear: following?.year ?? nextPin?.year,
+        pin: (s.year ?? pin.year) === pin.year ? pin : null, // shown even when the map is crowded
       });
     }
     onSyncUrl();
@@ -149,6 +150,7 @@ export function createStories({ showOnGlobe, showOnTimeline, onStart, onSyncUrl 
     if (!story) return;
     story = null;
     turn += 1;
+    onStop();
     card.hidden = true;
     document.body.classList.remove('story-open');
     if (sync) onSyncUrl();

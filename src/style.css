@@ -3231,7 +3231,7 @@ body.globe-fullscreen .globe-canvas-host > .globe-credit {
   body.globe-fullscreen .globe-canvas-host > .globe-credit {
     left: auto;
     top: auto;
-    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 126px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--globe-scrubber-h, 122px) + 4px);
     max-width: 220px;
     text-align: right;
   }
@@ -3538,7 +3538,7 @@ body.globe-fullscreen .globe-canvas-host > .feedback-open-fs {
 @media (max-width: 1100px) {
   /* the scrubber spans the bottom: sit just above it */
   body.globe-fullscreen .globe-canvas-host > .feedback-open-fs {
-    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 126px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--globe-scrubber-h, 122px) + 4px);
   }
 }
 
@@ -5520,11 +5520,62 @@ body.globe-info-hidden .globe-info-toggle .gi-hide {
   /* full-screen globe: bottom-left, just above the year scrubber (same row as the ☕ 💬 dock) */
   body.globe-fullscreen .globe-canvas-host > .globe-info-toggle {
     left: max(12px, env(safe-area-inset-left, 0px));
-    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 132px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--globe-scrubber-h, 122px) + 10px);
   }
 
   body.globe-info-hidden .globe-canvas-host > .globe-legend,
   body.globe-info-hidden .globe-canvas-host > .globe-credit {
     display: none;
   }
+}
+
+/* Day 121: a short key. Layers that are off, and the rarely used switches, sit behind
+   "More layers"; one that is on always shows, so it can be turned off again. */
+.globe-legend:not(.is-open) .globe-legend-item.is-extra.is-off,
+.globe-legend:not(.is-open) .globe-legend-item.is-tucked:not(.is-off):not(.is-cradles-key),
+.globe-legend:not(.is-open) .globe-legend-item.is-cradles-key[aria-pressed="false"] {
+  display: none;
+}
+
+.globe-legend:not(.is-open) .globe-legend-sub {
+  display: none;
+}
+
+/* Off by default isn't "crossed out": just quieter. */
+.globe-legend-item.is-extra.is-off {
+  opacity: 0.7;
+  text-decoration: none;
+}
+
+.globe-legend-more {
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 7px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.globe-legend-more:hover,
+.globe-legend-more:focus-visible {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  outline: none;
+}
+
+@media (pointer: coarse) {
+  .globe-legend-more {
+    min-height: 32px;
+  }
+}
+
+/* The pin a story is standing on. */
+.globe-pin.is-focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
