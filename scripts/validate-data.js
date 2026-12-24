@@ -282,6 +282,29 @@ function validateEvents(events, eras) {
   }
 }
 
+/** Every main-topic entry has sources: its own, or Wikipedia titles in data/topic-sources.json. */
+async function validateTopicSources() {
+  const all = JSON.parse(readFileSync(join(root, 'data/topic-sources.json'), 'utf8'));
+  const topics = {
+    events: ['events.js', 'events'], civilisations: ['civilisations.js', 'civilisations'], technology: ['technology.js', 'technologies'],
+    science: ['science.js', 'sciences'], religion: ['religion.js', 'religionItems'], philosophy: ['philosophy.js', 'philosophyItems'],
+    art: ['art.js', 'artItems'], economics: ['economics.js', 'economicsItems'], wars: ['wars.js', 'warsItems'],
+    'cosmic-history': ['cosmic-history.js', 'cosmicHistoryItems'],
+  };
+  for (const view of Object.keys(all)) if (!topics[view]) err(`topic-sources: unknown view "${view}"`);
+  for (const [view, [file, name]] of Object.entries(topics)) {
+    const items = (await import(pathToFileURL(join(root, 'src', file)).href))[name];
+    const listed = all[view] || {};
+    const keys = new Set(items.map((i) => i.id || i.title));
+    for (const key of Object.keys(listed)) if (!keys.has(key)) err(`topic-sources/${view}: no entry "${key}"`);
+    for (const it of items) {
+      const titles = listed[it.id || it.title];
+      if (titles && !(Array.isArray(titles) && titles.length && titles.every((t) => typeof t === 'string' && t.trim()))) err(`topic-sources/${view}/${it.id || it.title}: must be a list of titles`);
+      if (!it.sources?.length && !titles?.length) err(`${view}/${it.id || it.title}: no sources (add its own, or titles in data/topic-sources.json)`);
+    }
+  }
+}
+
 /** Day 51: country timelines are plain JSON in data/countries/<id>.json (one file per country). */
 function readCountryFiles() {
   const dir = join(root, 'data/countries');
@@ -485,6 +508,7 @@ async function main() {
   validateEvents(eventsMod.events, eventsMod.eras);
 
   await validateCountries();
+  await validateTopicSources();
 
   const knownItemIds = await collectSwimLaneItemIds();
   const overlaysMod = await importModule('src/globe-overlays.js');

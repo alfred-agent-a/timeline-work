@@ -754,7 +754,7 @@ function applyItemFocus(result) {
     if (displayDuration >= 1_000_000_000) durationStr = (displayDuration / 1_000_000_000).toFixed(1) + ' billion years';
     else if (displayDuration >= 1_000_000) durationStr = Math.round(displayDuration / 1_000_000).toLocaleString() + ' million years';
     else durationStr = displayDuration.toLocaleString() + ' years';
-    showDetail(item.icon + ' ' + item.name, `${formatYear(displayStart)} — ${formatYear(displayEnd)}  (${durationStr})`, item.description, item.sources);
+    showDetail(item.icon + ' ' + item.name, `${formatYear(displayStart)} — ${formatYear(displayEnd)}  (${durationStr})`, item.description, sourcesOf(item));
   } else if (result.type === 'cosmic') {
     const evt = result.item;
     const center = yearToLog(evt.year);
@@ -763,7 +763,7 @@ function applyItemFocus(result) {
     targetViewEnd = center + range / 2;
     hoveredEvent = null;
     selectedEvent = evt;
-    showDetail(evt.icon + ' ' + evt.title, formatYear(evt.year), evt.description, evt.sources, {
+    showDetail(evt.icon + ' ' + evt.title, formatYear(evt.year), evt.description, sourcesOf(evt), {
       view: 'cosmic',
       id: evt.title,
       icon: evt.icon || '',
@@ -794,7 +794,7 @@ function applyItemFocus(result) {
     else if (displayDuration >= 1_000_000) durationStr = Math.round(displayDuration / 1_000_000).toLocaleString() + ' million years';
     else durationStr = displayDuration.toLocaleString() + ' years';
     const dateLabel = `${formatYear(displayStart)} — ${formatYear(displayEnd)}  (${durationStr})`;
-    showDetail(item.icon + ' ' + item.name, dateLabel, item.description, item.sources, {
+    showDetail(item.icon + ' ' + item.name, dateLabel, item.description, sourcesOf(item), {
       view: getDeepLinkViewParam(currentView),
       id: item.id,
       icon: item.icon || '',
@@ -1010,7 +1010,7 @@ function focusCompareItemById(id) {
     if (displayDuration >= 1_000_000_000) durationStr = (displayDuration / 1_000_000_000).toFixed(1) + ' billion years';
     else if (displayDuration >= 1_000_000) durationStr = Math.round(displayDuration / 1_000_000).toLocaleString() + ' million years';
     else durationStr = displayDuration.toLocaleString() + ' years';
-    showDetail(item.icon + ' ' + item.name, `${formatYear(displayStart)} — ${formatYear(displayEnd)}  (${durationStr})`, item.description, item.sources);
+    showDetail(item.icon + ' ' + item.name, `${formatYear(displayStart)} — ${formatYear(displayEnd)}  (${durationStr})`, item.description, sourcesOf(item));
     return true;
   }
   return false;
@@ -1644,7 +1644,7 @@ canvas.addEventListener('click', (e) => {
       else if (duration >= 1_000_000) durationStr = Math.round(duration / 1_000_000).toLocaleString() + ' million years';
       else durationStr = duration.toLocaleString() + ' years';
       const dateStr = formatYear(itemStart) + ' — ' + formatYear(itemEnd) + '  (' + durationStr + ')';
-      showDetail(item.icon + ' ' + item.name, dateStr, item.description, item.sources);
+      showDetail(item.icon + ' ' + item.name, dateStr, item.description, sourcesOf(item));
       draw();
       syncDeepLinkUrl();
     }
@@ -1652,7 +1652,7 @@ canvas.addEventListener('click', (e) => {
     const evt = getEventAtPos(mx, my);
     if (evt) {
       selectedEvent = evt;
-      showDetail(evt.icon + ' ' + evt.title, formatYear(evt.year), evt.description, evt.sources, {
+      showDetail(evt.icon + ' ' + evt.title, formatYear(evt.year), evt.description, sourcesOf(evt), {
         view: 'cosmic',
         id: evt.title,
         icon: evt.icon || '',
@@ -1675,7 +1675,7 @@ canvas.addEventListener('click', (e) => {
       else if (duration >= 1_000_000) durationStr = Math.round(duration / 1_000_000).toLocaleString() + ' million years';
       else durationStr = duration.toLocaleString() + ' years';
       const dateStr = formatYear(itemStart) + ' — ' + formatYear(itemEnd) + '  (' + durationStr + ')';
-      showDetail(item.icon + ' ' + item.name, dateStr, item.description, item.sources, {
+      showDetail(item.icon + ' ' + item.name, dateStr, item.description, sourcesOf(item), {
         view: getDeepLinkViewParam(currentView),
         id: item.id,
         icon: item.icon || '',
@@ -1952,7 +1952,44 @@ function clearDetailSources() {
   }
 }
 
+/**
+ * Sources of the main topics' entries live in data/topic-sources.json (view → entry → Wikipedia
+ * titles), fetched the first time one is needed so the landing bundle stays small. Entries with
+ * their own `sources` keep them.
+ */
+const TOPIC_ENTRIES = {
+  events, civilisations, technology: technologies, science: sciences, religion: religionItems, philosophy: philosophyItems,
+  art: artItems, economics: economicsItems, wars: warsItems, 'cosmic-history': cosmicHistoryItems,
+};
+const TOPIC_KEY = new Map();
+for (const [view, list] of Object.entries(TOPIC_ENTRIES)) for (const it of list) TOPIC_KEY.set(it, [view, it.id || it.title]);
+let topicSourcesPromise = null;
+function sourcesOf(entry) {
+  if (entry?.sources?.length || !TOPIC_KEY.has(entry)) return entry?.sources;
+  topicSourcesPromise ||= import('../data/topic-sources.json').then((m) => m.default || m, () => {
+    topicSourcesPromise = null; // offline: try again next time
+    return {};
+  });
+  const [view, id] = TOPIC_KEY.get(entry);
+  return topicSourcesPromise.then((all) => (all[view]?.[id] || []).map((title) => ({
+    title: `Wikipedia — ${title}`,
+    url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`,
+  })));
+}
+
+let detailSourcesTurn = 0;
+/** `sources` may be a list or a promise of one; a late answer is dropped if another entry is open. */
 function renderDetailSources(sources) {
+  const turn = ++detailSourcesTurn;
+  if (typeof sources?.then === 'function') {
+    renderDetailSourceList([]);
+    sources.then((list) => {
+      if (turn === detailSourcesTurn) renderDetailSourceList(list);
+    });
+  } else renderDetailSourceList(sources);
+}
+
+function renderDetailSourceList(sources) {
   const wrap = document.getElementById('detail-sources');
   const list = document.getElementById('detail-sources-list');
   if (!wrap || !list) return;
@@ -3818,7 +3855,7 @@ function resolveGlobePinRef(ref) {
   const key = ref.slice(i + 1);
   if (kind === 'event') {
     const evt = events.find((e) => e.title === key);
-    return evt ? { view: 'cosmic', id: evt.title, item: evt, icon: evt.icon || '', title: evt.title, description: evt.description || '', sources: evt.sources } : null;
+    return evt ? { view: 'cosmic', id: evt.title, item: evt, icon: evt.icon || '', title: evt.title, description: evt.description || '', sources: sourcesOf(evt) } : null;
   }
   if (kind === 'country') {
     // Day 65: country-pack pins, 'country:<cid>:<item id>'. Until the country file has loaded only
@@ -3832,7 +3869,7 @@ function resolveGlobePinRef(ref) {
   }
   const it = swimStates[kind]?.items.find((x) => x.id === key);
   if (!it) return null;
-  return { view: kind, id: it.id, item: it, icon: it.icon || '', title: it.name, description: it.description || '', sources: it.sources };
+  return { view: kind, id: it.id, item: it, icon: it.icon || '', title: it.name, description: it.description || '', sources: sourcesOf(it) };
 }
 /** Day 65: full country items fetched for pin details ('<cid>:<item id>' → item). */
 const countryPinItems = new Map();

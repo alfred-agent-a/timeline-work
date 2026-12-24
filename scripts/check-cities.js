@@ -189,6 +189,9 @@ const OTHER_PLACE = new Set([
   'country:mexico:Tula', // Tollan, not the Russian city
   'country:nepal:Srinagar', // in Garhwal, not Kashmir
   'country:philippines:Buayan', // the sultanate's seat, not today's General Santos
+  'country:spain:Mérida', // Emerita Augusta, not Yucatán
+  'country:portugal:Lagos', // in the Algarve, not Nigeria
+  'country:portugal:Belém', // in Lisbon, not Pará
   'country:kazakhstan:Semipalatinsk', // the test site, west of the city
 ]);
 const placeKey = (p) => `${p.ref.startsWith('country:') ? p.ref.split(':').slice(0, 2).join(':') : p.ref.split(':')[0]}:${p.place}`;

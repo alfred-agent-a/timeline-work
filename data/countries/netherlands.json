@@ -46,6 +46,16 @@
           "start": 1566,
           "end": 1581
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Habsburg Netherlands",
+          "url": "https://en.wikipedia.org/wiki/Habsburg_Netherlands"
+        },
+        {
+          "title": "Wikipedia — Eighty Years' War",
+          "url": "https://en.wikipedia.org/wiki/Eighty_Years%27_War"
+        }
       ]
     },
     {
@@ -72,6 +82,16 @@
           "start": 1672,
           "end": 1795
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Dutch Republic",
+          "url": "https://en.wikipedia.org/wiki/Dutch_Republic"
+        },
+        {
+          "title": "Wikipedia — Dutch Golden Age",
+          "url": "https://en.wikipedia.org/wiki/Dutch_Golden_Age"
+        }
       ]
     },
     {
@@ -92,6 +112,16 @@
           "name": "Constitutional Kingdom",
           "start": 1840,
           "end": 1940
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Kingdom of the Netherlands",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_the_Netherlands"
+        },
+        {
+          "title": "Wikipedia — Belgian Revolution",
+          "url": "https://en.wikipedia.org/wiki/Belgian_Revolution"
         }
       ]
     },
@@ -119,6 +149,20 @@
           "start": 1944,
           "end": 1945
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — German invasion of the Netherlands",
+          "url": "https://en.wikipedia.org/wiki/German_invasion_of_the_Netherlands"
+        },
+        {
+          "title": "Wikipedia — Dutch famine of 1944–1945",
+          "url": "https://en.wikipedia.org/wiki/Dutch_famine_of_1944%E2%80%931945"
+        },
+        {
+          "title": "Wikipedia — Anne Frank",
+          "url": "https://en.wikipedia.org/wiki/Anne_Frank"
+        }
       ]
     },
     {
@@ -144,6 +188,20 @@
           "name": "Modern Netherlands",
           "start": 2000,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — North Sea flood of 1953",
+          "url": "https://en.wikipedia.org/wiki/North_Sea_flood_of_1953"
+        },
+        {
+          "title": "Wikipedia — Delta Works",
+          "url": "https://en.wikipedia.org/wiki/Delta_Works"
+        },
+        {
+          "title": "Wikipedia — Treaty of Rome",
+          "url": "https://en.wikipedia.org/wiki/Treaty_of_Rome"
         }
       ]
     }
