@@ -81,6 +81,8 @@ import { nigeriaPolities, applyNigeriaShapeFixes } from './globe-pack-nigeria.js
 import { polandPolities, applyPolandShapeFixes } from './globe-pack-poland.js';
 import { russiaPolities, applyRussiaShapeFixes } from './globe-pack-russia.js';
 import { swedenPolities, applySwedenShapeFixes } from './globe-pack-sweden.js';
+import { ukPolities, applyUkShapeFixes } from './globe-pack-uk.js';
+import { francePolities, applyFranceShapeFixes } from './globe-pack-france.js';
 
 export { resolveRegionHoles, SEA_HOLE_RINGS };
 
@@ -6758,6 +6760,25 @@ for (const ent of swedenPolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 115 — United Kingdom globe refinement (globe-pack-uk.js): twelve pre-1815 polities on 20 UK
+// pieces — Roman Britain, Pictland, Dál Riata, Strathclyde, Dumnonia & Cornwall, Welsh Kingdoms,
+// Anglo-Saxon kingdoms (replacing the schematic ring by id), Danelaw & Jórvík, Earldom of Orkney
+// & Kingdom of the Isles, Gaelic Ulster, Kingdom of Scotland, and Kingdom of England / Great
+// Britain / United Kingdom (43–1813).
+for (const ent of ukPolities) {
+  const k = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (k >= 0) spatialEntities[k] = ent;
+  else spatialEntities.push(ent);
+}
+
+// Day 116 — France globe refinement (globe-pack-france.js): fifteen pre-1815 polities on 19
+// metropolitan French pieces (844–1813).
+for (const ent of francePolities) {
+  const k = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (k >= 0) spatialEntities[k] = ent;
+  else spatialEntities.push(ent);
+}
+
 /**
  * Day 56 — the name an entity went by in `year` (e.g. "Archaic Greece" before 480 BCE, "Athens and
  * the Delian League" from 478). Entities without `nameAt` always use `name`.
@@ -7464,3 +7485,5 @@ applyRussiaShapeFixes(spatialEntities, resolveRegionRing);
 
 // Day 114 — Sweden pack shape fixes: Viking-age Scandinavia ring notched off the Sweden pieces.
 applySwedenShapeFixes(spatialEntities, resolveRegionRing);
+applyUkShapeFixes(spatialEntities, resolveRegionRing);
+applyFranceShapeFixes(spatialEntities, resolveRegionRing);
