@@ -810,8 +810,19 @@ const hatchPeriodUniform = { value: HATCH_PERIOD_DEG };
  * Day 44: certainty styling. Feather widths are in globe units (radius 100) at the default view
  * and shrink with the camera like the hatch, so the fade stays a similar width on screen.
  */
+const landMaskUniform = { value: null };
+function loadLandMask() {
+  if (landMaskUniform.value || !THREE_NS) return;
+  const t = new THREE_NS.TextureLoader().load(new URL('./data/land-mask.png', import.meta.url).href);
+  t.generateMipmaps = true;
+  t.minFilter = THREE_NS.LinearMipmapLinearFilter;
+  t.anisotropy = 8;
+  t.wrapS = THREE_NS.RepeatWrapping;
+  landMaskUniform.value = t;
+}
 const FEATHER_W = 3.2; // ≈ 1.8° of fade at the default view (approximate); conjectural × 1.8
 const FEATHER_STYLE = {
+  wash: { mul: 2.2, min: 0 },
   approximate: { mul: 1, min: 0.3 },
   conjectural: { mul: 1.8, min: 0.12 },
   // Presence is already a faint wash with no edge: fade it less, or small footprints vanish.
@@ -824,7 +835,7 @@ const FEATHER_EDGE = { coarse: 4, fine: 2 };
 // Distances past this (unit sphere) are clamped: the widest fade is 1.8 × 3.2 ≈ 5.8 globe units.
 const FEATHER_MAX_D = 0.08;
 const FEATHER_CELL = 0.11; // > FEATHER_MAX_D + the longest densified ring segment (~0.025)
-const FEATHER_SHAPE_FRAC = 0.6; // fade width ≤ 60% of the shape's deepest point from its edge
+const FEATHER_SHAPE_FRAC = 0.85; // fade width ≤ 60% of the shape's deepest point from its edge
 let certaintyEnabled = true;
 let dashScale = 1;
 
@@ -863,6 +874,7 @@ function featureConfidence(d) {
 function featherModeFor(d) {
   const layer = featureLayer(d);
   if (layer === 'nation') return null;
+  if (layer === 'people' || (layer === 'presence' && !isLidarShape(d))) return 'wash';
   const c = featureConfidence(d);
   if (c !== 'approximate' && c !== 'conjectural') return null;
   return layer === 'presence' ? `presence-${c}` : c;
@@ -897,10 +909,11 @@ function syncHatchPeriod(camAlt) {
  * a per-vertex `etEdgeD` (distance to the shape's edge + 1, in globe units); 0 means "not built
  * yet", which draws without a fade rather than flashing transparent.
  */
-function addCapShader(mat, { hatch = false, feather = null } = {}) {
+function addCapShader(mat, { wash = false, feather = null } = {}) {
+  loadLandMask();
   const fs = feather ? FEATHER_STYLE[feather] : null;
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.etHatchPeriod = hatchPeriodUniform;
+    shader.uniforms.etLand = landMaskUniform;
     shader.uniforms.etFeatherW = featherWidthUniform;
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -912,17 +925,13 @@ function addCapShader(mat, { hatch = false, feather = null } = {}) {
         '#include <begin_vertex>\nvEtPos = position;' + (fs ? '\nvEtEdgeD = etEdgeD;\nvEtEdgeMax = etEdgeMax;' : ''),
       );
     let frag = '#include <alphamap_fragment>\n';
-    if (hatch) {
+    {
       frag += `{
+          // Land only: the coast is the one hard edge these shapes really have.
           vec3 etP = normalize(vEtPos);
-          float etLat = asin(clamp(etP.y, -1.0, 1.0));
           float etLng = atan(etP.x, etP.z);
-          float etC = (degrees(etLat) + degrees(etLng) * cos(etLat)) / etHatchPeriod;
-          float etW = min(fwidth(etC), 1.0);
-          float etF = abs(fract(etC) - 0.5);
-          float etLine = 1.0 - smoothstep(0.22 - etW, 0.22 + etW, etF);
-          float etFade = clamp(1.6 - etW * 3.0, 0.0, 1.0);
-          diffuseColor.a *= mix(0.6, mix(0.22, 1.3, etLine), etFade);
+          vec2 etUv = vec2(etLng / 6.2831853 + 0.5, asin(clamp(etP.y, -1.0, 1.0)) / 3.14159265 + 0.5);
+          diffuseColor.a = min(0.8, diffuseColor.a * ${wash ? "1.7" : "1.0"}) * smoothstep(0.35, 0.65, texture2D(etLand, etUv).r);
         }\n`;
     }
     if (fs) {
@@ -937,12 +946,12 @@ function addCapShader(mat, { hatch = false, feather = null } = {}) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vEtPos;\nuniform float etHatchPeriod;\nuniform float etFeatherW;' +
+        '#include <common>\nvarying vec3 vEtPos;\nuniform sampler2D etLand;\nuniform float etFeatherW;' +
           (fs ? '\nvarying float vEtEdgeD;\nvarying float vEtEdgeMax;' : ''),
       )
       .replace('#include <alphamap_fragment>', frag);
   };
-  mat.customProgramCacheKey = () => `et-cap-v2-${hatch ? 'h' : 'n'}-${feather || 'none'}`;
+  mat.customProgramCacheKey = () => `et-cap-v3-${wash ? 'w' : 'n'}-${feather || 'none'}`;
   return mat;
 }
 
@@ -1046,10 +1055,10 @@ let THREE_NS = null;
 
 function capMaterialFor(d, rgba) {
   if (!THREE_NS) return undefined; // fall back to Globe.gl default until three is loaded
-  const hatch = featureLayer(d) === 'people';
+  const wash = featureLayer(d) === 'people' || (featureLayer(d) === 'presence' && !isLidarShape(d));
   // Cradles view: lit shapes are a solid gold fill (no feathered fade), so they read on desert too.
   const feather = isHighlightedFeature(d) ? null : featherModeFor(d);
-  const key = `${rgba}|${hatch ? 'hatch' : 'solid'}|${feather || 'crisp'}`;
+  const key = `${rgba}|${wash ? 'wash' : 'solid'}|${feather || 'crisp'}`;
   let mat = capMaterialCache.get(key);
   if (!mat) {
     const m = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba);
@@ -1065,7 +1074,7 @@ function capMaterialFor(d, rgba) {
     });
     mat.userData.etBaseOpacity = a;
     mat.opacity = a * capZoomOpacityMul();
-    if (hatch || feather) addCapShader(mat, { hatch, feather });
+    if (wash || feather) addCapShader(mat, { wash, feather });
     capMaterialCache.set(key, mat);
   }
   return mat;
@@ -1628,7 +1637,7 @@ function applyPolygonLayer() {
         return soft ? 'rgba(255, 255, 255, 0.42)' : 'rgba(255, 255, 255, 0.62)';
       }
       if (layer === 'people') {
-        const conj = featureConfidence(d) === 'conjectural';
+        return null; // a wash that fades out: no line claims a border nobody drew
         if (d.nationsEraDim) return conj ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.34)';
         return conj ? 'rgba(255, 255, 255, 0.62)' : 'rgba(255, 255, 255, 0.7)';
       }
