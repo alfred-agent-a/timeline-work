@@ -44,6 +44,14 @@ export function initGlobeInfoToggle() {
   const pref = readPref();
   let hidden = pref ? pref === 'hidden' : window.matchMedia?.(PHONE_QUERY).matches === true;
   apply(btn, hidden);
+  // Full screen: sit just above the year bar, however tall its buttons make it.
+  const bar = document.querySelector('.globe-scrubber');
+  if (bar && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      const h = bar.offsetHeight;
+      if (h) document.documentElement.style.setProperty('--globe-scrubber-h', `${h}px`);
+    }).observe(bar);
+  }
   btn.addEventListener('click', () => {
     hidden = !hidden;
     writePref(hidden ? 'hidden' : 'shown');

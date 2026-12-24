@@ -44,7 +44,7 @@ let container = null;
 let enabled = true;
 let citiesEnabled = true;
 let eventsEnabled = true;
-let lidarEnabled = true;
+let lidarEnabled = false; // Day 121: off until turned on
 let getSelected = () => null;
 let pinResolve = null; // (ref) → { icon, title } | null — set by main.js
 let pinClick = null; // (pin) → void
@@ -443,6 +443,33 @@ function announcePlaces() {
   }
 }
 
+/**
+ * Day 121: how much a pin matters from far away. World events come first, then wars, empires and
+ * ideas, then a single country's own events. Something pinned by two timelines counts for more.
+ */
+function pinWeight(pin) {
+  const kind = pin.ref.slice(0, pin.ref.indexOf(':'));
+  const base = kind === 'event' ? 3 : kind === 'country' ? 1 : 1.8;
+  return base * (pinsMod.PIN_TWICE.has(`${pin.year}|${pin.label}`) ? 1.5 : 1);
+}
+
+/** Most pins drawn at a camera height: a handful from afar, all that fit close up. */
+function maxPins(camAlt) {
+  const n = camAlt > 1.6 ? 6 : camAlt > 1.1 ? 8 : camAlt > 0.6 ? 10 : camAlt > 0.4 ? 14 : camAlt > 0.25 ? 20 : Infinity;
+  return mobile ? Math.ceil(n * 0.6) : n;
+}
+
+let focusPin = null;
+/** A story's own pin: always drawn, whatever else is there. `null` for none. */
+export function setGlobeFocusPin(pin) {
+  focusPin = pin || null;
+  for (const [, rec] of records) if (rec.cand.kind === 'pin') rec.el.classList.toggle('is-focus', isFocusPin(rec.cand));
+  invalidateGlobeLabels();
+}
+function isFocusPin(c) {
+  return Boolean(focusPin && c.pin && !c.pin.lidar && (c.pin.label === focusPin.label ? c.pin.year === focusPin.year : pinsMod.isSameEvent(c.pin, focusPin)));
+}
+
 function rebuildExtras() {
   if (extrasState !== 'ready' || curYear == null) {
     cityCands = [];
@@ -482,6 +509,7 @@ function rebuildExtras() {
             weight: 600, italic: false, tier: 'pin', fitKm: 1, fit: 0, prio: 700,
             extraW: 24, extraH: 6, dotX: 9, cls: 'is-pin', entityId: `pin:${i}`,
             pin: { ...pin, index: i, icon: info.icon || '', title: info.title || pin.label },
+            weightInHistory: pinWeight(pin),
           })
         : null;
       pinCandCache.set(i, c);
@@ -578,13 +606,14 @@ function place(camera, camAlt, now) {
     const rec = records.get(c.id);
     let prio = c.prio;
     if (c.kind === 'city') prio *= cityBoost;
-    else if (c.kind === 'pin') prio *= pinBoost * (c.near ?? 1);
+    else if (c.kind === 'pin') prio *= pinBoost * (c.near ?? 1) * (c.weightInHistory ?? 1);
     let score = prio * (rec?.on ? 1.3 : 1);
     // State names come first (Day 42 order among them); cities and pins fill the gaps around them.
     // Close up, world cities go first and a state name moves aside (grid alternatives below).
     if (c.kind === 'nation' || c.kind === 'polity') score += 1e5;
     else if (c.kind === 'city' && grid && c.rank === 1) score += 2e5;
     if (selected) score *= 1e4;
+    else if (c.kind === 'pin' && isFocusPin(c)) score = 1e8;
     const f = facing(c.pos, cx, cy, cz, dist);
     if (c.point) {
       if (f < LIMB_MIN) return;
@@ -681,10 +710,13 @@ function place(camera, camAlt, now) {
   // treat them as already-placed boxes so no label hides underneath.
   const boxes = obstacles.slice();
   const chosen = new Set();
+  let pinsLeft = maxPins(camAlt);
   for (const it of list) {
     if (chosen.size >= max) break;
     const { c, x, y } = it;
     if (chosen.has(c.id)) continue;
+    const timelinePin = c.kind === 'pin' && !c.pin.lidar;
+    if (timelinePin && pinsLeft <= 0 && !(sel && c.entityId === sel)) continue;
     const v = it.v || 0;
     const bx = x + (c.dx || 0);
     const by = y + c.dys[v];
@@ -699,6 +731,7 @@ function place(camera, camAlt, now) {
     if (hit) continue;
     boxes.push(b);
     chosen.add(c.id);
+    if (timelinePin) pinsLeft -= 1;
     if (it.lazyDyn) {
       it.dyn.pos = coords(it.dyn.lat, it.dyn.lng);
       it.pos = it.dyn.pos;
@@ -727,7 +760,10 @@ function place(camera, camAlt, now) {
       requestAnimationFrame(() => rec.on && rec.el.classList.add('is-on'));
     }
     rec.el.classList.toggle('is-selected', Boolean(sel && c.entityId === sel));
-    if (c.kind === 'pin') rec.el.classList.toggle('is-faded', Boolean(c.faded));
+    if (c.kind === 'pin') {
+      rec.el.classList.toggle('is-faded', Boolean(c.faded));
+      rec.el.classList.toggle('is-focus', isFocusPin(c));
+    }
   }
   for (const [id, rec] of records) {
     if (chosen.has(id)) continue;
