@@ -1976,9 +1976,18 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116, done-in-PR), biggest gaps first: next Germany. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116), biggest gaps first: next Germany. Germany, Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
+
+#### Day 117 — Pin fixes, five deeper timelines, sources everywhere — merged
+
+- **Pins:** 26 Türkiye and Egypt pins had latitude and longitude swapped (Constantinople fell in Arabia); 4 more were misplaced. `check-cities.js` now measures each pin against its named place and looks for swapped or sign-flipped positions. A place that shares a name with another city goes in `OTHER_PLACE`.
+- **Doubles:** when a world view and a country pack pin the same event, the globe draws one (`REPEAT_PINS`). Keep both rows: each links its own timeline entry. If the wording differs, add the pair to `SAME_EVENT`.
+- **Landing timeline:** all events fit; markers shrink when stacks are too tall.
+- **Timelines:** Germany 8 → 29, Italy 7 → 28, Spain 7 → 27, Portugal 7 → 28, Brazil 6 → 28, with 148 event pins. **Not done:** their pre-1815 globe shapes and extra cities.
+- **Sources:** every entry in every view now has sources, and `validate-data.js` fails without them. Main topics keep theirs as Wikipedia titles in `data/topic-sources.json`, loaded when a detail first needs them.
+- **Checks:** `check-country-packs.js` takes about 2 minutes instead of 20+ (indexed land test, scanline overlap test, one process per core).
 
 ## Globe load speed + loading state (Arthur, 9 Oct 2026: "the globe takes a long time to load") — Day 49, done (merged, PR #55)
 

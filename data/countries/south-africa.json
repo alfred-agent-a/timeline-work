@@ -51,6 +51,16 @@
           "start": -2000,
           "end": 1652
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — San peoples",
+          "url": "https://en.wikipedia.org/wiki/San_peoples"
+        },
+        {
+          "title": "Wikipedia — Khoekhoe",
+          "url": "https://en.wikipedia.org/wiki/Khoekhoe"
+        }
       ]
     },
     {
@@ -71,6 +81,16 @@
           "name": "Mapungubwe Kingdom",
           "start": 900,
           "end": 1290
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Bantu expansion",
+          "url": "https://en.wikipedia.org/wiki/Bantu_expansion"
+        },
+        {
+          "title": "Wikipedia — Kingdom of Mapungubwe",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Mapungubwe"
         }
       ]
     },
@@ -98,6 +118,16 @@
           "start": 1879,
           "end": 1906
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Zulu Kingdom",
+          "url": "https://en.wikipedia.org/wiki/Zulu_Kingdom"
+        },
+        {
+          "title": "Wikipedia — Mfecane",
+          "url": "https://en.wikipedia.org/wiki/Mfecane"
+        }
       ]
     },
     {
@@ -124,6 +154,16 @@
           "start": 1867,
           "end": 1910
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Cape Colony",
+          "url": "https://en.wikipedia.org/wiki/Cape_Colony"
+        },
+        {
+          "title": "Wikipedia — Second Boer War",
+          "url": "https://en.wikipedia.org/wiki/Second_Boer_War"
+        }
       ]
     },
     {
@@ -144,6 +184,16 @@
           "name": "Apartheid Enacted",
           "start": 1948,
           "end": 1960
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Union of South Africa",
+          "url": "https://en.wikipedia.org/wiki/Union_of_South_Africa"
+        },
+        {
+          "title": "Wikipedia — Apartheid",
+          "url": "https://en.wikipedia.org/wiki/Apartheid"
         }
       ]
     },
@@ -171,6 +221,20 @@
           "start": 1986,
           "end": 1990
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Internal resistance to apartheid in South Africa",
+          "url": "https://en.wikipedia.org/wiki/Internal_resistance_to_apartheid_in_South_Africa"
+        },
+        {
+          "title": "Wikipedia — Sharpeville massacre",
+          "url": "https://en.wikipedia.org/wiki/Sharpeville_massacre"
+        },
+        {
+          "title": "Wikipedia — Soweto uprising",
+          "url": "https://en.wikipedia.org/wiki/Soweto_uprising"
+        }
       ]
     },
     {
@@ -191,6 +255,16 @@
           "name": "Mandela Presidency",
           "start": 1994,
           "end": 1999
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Negotiations to end apartheid in South Africa",
+          "url": "https://en.wikipedia.org/wiki/Negotiations_to_end_apartheid_in_South_Africa"
+        },
+        {
+          "title": "Wikipedia — Nelson Mandela",
+          "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
         }
       ]
     },
@@ -217,6 +291,12 @@
           "name": "Ramaphosa & Democracy Tested",
           "start": 2018,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — History of South Africa (1994–present)",
+          "url": "https://en.wikipedia.org/wiki/History_of_South_Africa_(1994%E2%80%93present)"
         }
       ]
     }

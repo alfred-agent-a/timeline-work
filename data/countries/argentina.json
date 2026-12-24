@@ -56,6 +56,16 @@
           "start": 1450,
           "end": 1516
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Indigenous peoples in Argentina",
+          "url": "https://en.wikipedia.org/wiki/Indigenous_peoples_in_Argentina"
+        },
+        {
+          "title": "Wikipedia — Cueva de las Manos",
+          "url": "https://en.wikipedia.org/wiki/Cueva_de_las_Manos"
+        }
       ]
     },
     {
@@ -81,6 +91,12 @@
           "name": "Viceroyalty & British Invasions",
           "start": 1776,
           "end": 1810
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Viceroyalty of the Río de la Plata",
+          "url": "https://en.wikipedia.org/wiki/Viceroyalty_of_the_R%C3%ADo_de_la_Plata"
         }
       ]
     },
@@ -108,6 +124,20 @@
           "start": 1852,
           "end": 1862
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Argentine War of Independence",
+          "url": "https://en.wikipedia.org/wiki/Argentine_War_of_Independence"
+        },
+        {
+          "title": "Wikipedia — May Revolution",
+          "url": "https://en.wikipedia.org/wiki/May_Revolution"
+        },
+        {
+          "title": "Wikipedia — Argentine Civil Wars",
+          "url": "https://en.wikipedia.org/wiki/Argentine_Civil_Wars"
+        }
       ]
     },
     {
@@ -133,6 +163,20 @@
           "name": "Belle Époque & Tango",
           "start": 1900,
           "end": 1930
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Immigration to Argentina",
+          "url": "https://en.wikipedia.org/wiki/Immigration_to_Argentina"
+        },
+        {
+          "title": "Wikipedia — Conquest of the Desert",
+          "url": "https://en.wikipedia.org/wiki/Conquest_of_the_Desert"
+        },
+        {
+          "title": "Wikipedia — Generation of '80",
+          "url": "https://en.wikipedia.org/wiki/Generation_of_%2780"
         }
       ]
     },
@@ -160,6 +204,20 @@
           "start": 1976,
           "end": 1983
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Peronism",
+          "url": "https://en.wikipedia.org/wiki/Peronism"
+        },
+        {
+          "title": "Wikipedia — Juan Perón",
+          "url": "https://en.wikipedia.org/wiki/Juan_Per%C3%B3n"
+        },
+        {
+          "title": "Wikipedia — Dirty War",
+          "url": "https://en.wikipedia.org/wiki/Dirty_War"
+        }
       ]
     },
     {
@@ -186,6 +244,16 @@
           "start": 2001,
           "end": 2001
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Falklands War",
+          "url": "https://en.wikipedia.org/wiki/Falklands_War"
+        },
+        {
+          "title": "Wikipedia — Raúl Alfonsín",
+          "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Alfons%C3%ADn"
+        }
       ]
     },
     {
@@ -211,6 +279,16 @@
           "name": "Milei's Radical Experiment",
           "start": 2023,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — 1998–2002 Argentine great depression",
+          "url": "https://en.wikipedia.org/wiki/1998%E2%80%932002_Argentine_great_depression"
+        },
+        {
+          "title": "Wikipedia — Kirchnerism",
+          "url": "https://en.wikipedia.org/wiki/Kirchnerism"
         }
       ]
     }

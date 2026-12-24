@@ -100,6 +100,16 @@
           "start": -400,
           "end": 250
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Olmecs",
+          "url": "https://en.wikipedia.org/wiki/Olmecs"
+        },
+        {
+          "title": "Wikipedia — Maya civilization",
+          "url": "https://en.wikipedia.org/wiki/Maya_civilization"
+        }
       ]
     },
     {
@@ -248,6 +258,16 @@
           "name": "Toltec",
           "start": 900,
           "end": 1150
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Teotihuacan",
+          "url": "https://en.wikipedia.org/wiki/Teotihuacan"
+        },
+        {
+          "title": "Wikipedia — Toltec",
+          "url": "https://en.wikipedia.org/wiki/Toltec"
         }
       ]
     },
@@ -597,6 +617,16 @@
           "start": 1519,
           "end": 1521
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Aztec Empire",
+          "url": "https://en.wikipedia.org/wiki/Aztec_Empire"
+        },
+        {
+          "title": "Wikipedia — Spanish conquest of the Aztec Empire",
+          "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"
+        }
       ]
     },
     {
@@ -811,6 +841,12 @@
           "name": "Pre-Independence",
           "start": 1750,
           "end": 1821
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — New Spain",
+          "url": "https://en.wikipedia.org/wiki/New_Spain"
         }
       ]
     },
@@ -1054,6 +1090,16 @@
           "start": 1855,
           "end": 1876
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Mexican War of Independence",
+          "url": "https://en.wikipedia.org/wiki/Mexican_War_of_Independence"
+        },
+        {
+          "title": "Wikipedia — Reform War",
+          "url": "https://en.wikipedia.org/wiki/Reform_War"
+        }
       ]
     },
     {
@@ -1202,6 +1248,16 @@
           "start": 1920,
           "end": 1940
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Porfiriato",
+          "url": "https://en.wikipedia.org/wiki/Porfiriato"
+        },
+        {
+          "title": "Wikipedia — Mexican Revolution",
+          "url": "https://en.wikipedia.org/wiki/Mexican_Revolution"
+        }
       ]
     },
     {
@@ -1280,6 +1336,16 @@
           "name": "Post-PRI & Modern",
           "start": 2000,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — History of Mexico",
+          "url": "https://en.wikipedia.org/wiki/History_of_Mexico"
+        },
+        {
+          "title": "Wikipedia — Institutional Revolutionary Party",
+          "url": "https://en.wikipedia.org/wiki/Institutional_Revolutionary_Party"
         }
       ]
     },

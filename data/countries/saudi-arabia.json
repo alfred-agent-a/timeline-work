@@ -56,6 +56,16 @@
           "start": 400,
           "end": 610
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Pre-Islamic Arabia",
+          "url": "https://en.wikipedia.org/wiki/Pre-Islamic_Arabia"
+        },
+        {
+          "title": "Wikipedia — Nabataean Kingdom",
+          "url": "https://en.wikipedia.org/wiki/Nabataean_Kingdom"
+        }
       ]
     },
     {
@@ -81,6 +91,16 @@
           "name": "Conquest of Mecca & Unification",
           "start": 630,
           "end": 632
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Muhammad",
+          "url": "https://en.wikipedia.org/wiki/Muhammad"
+        },
+        {
+          "title": "Wikipedia — Hijrah",
+          "url": "https://en.wikipedia.org/wiki/Hijrah"
         }
       ]
     },
@@ -108,6 +128,16 @@
           "start": 661,
           "end": 750
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Rashidun Caliphate",
+          "url": "https://en.wikipedia.org/wiki/Rashidun_Caliphate"
+        },
+        {
+          "title": "Wikipedia — Umayyad Caliphate",
+          "url": "https://en.wikipedia.org/wiki/Umayyad_Caliphate"
+        }
       ]
     },
     {
@@ -133,6 +163,20 @@
           "name": "Ottoman Decline & Arab Revolt",
           "start": 1891,
           "end": 1924
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Hejaz Vilayet",
+          "url": "https://en.wikipedia.org/wiki/Hejaz_Vilayet"
+        },
+        {
+          "title": "Wikipedia — Wahhabism",
+          "url": "https://en.wikipedia.org/wiki/Wahhabism"
+        },
+        {
+          "title": "Wikipedia — First Saudi state",
+          "url": "https://en.wikipedia.org/wiki/First_Saudi_state"
         }
       ]
     },
@@ -160,6 +204,16 @@
           "start": 1938,
           "end": 1953
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Unification of Saudi Arabia",
+          "url": "https://en.wikipedia.org/wiki/Unification_of_Saudi_Arabia"
+        },
+        {
+          "title": "Wikipedia — Ibn Saud",
+          "url": "https://en.wikipedia.org/wiki/Ibn_Saud"
+        }
       ]
     },
     {
@@ -186,6 +240,20 @@
           "start": 1990,
           "end": 2000
         }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — 1973 oil crisis",
+          "url": "https://en.wikipedia.org/wiki/1973_oil_crisis"
+        },
+        {
+          "title": "Wikipedia — Saudi Aramco",
+          "url": "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        },
+        {
+          "title": "Wikipedia — OPEC",
+          "url": "https://en.wikipedia.org/wiki/OPEC"
+        }
       ]
     },
     {
@@ -206,6 +274,16 @@
           "name": "MBS & Vision 2030",
           "start": 2017,
           "end": 2025
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia — Saudi Vision 2030",
+          "url": "https://en.wikipedia.org/wiki/Saudi_Vision_2030"
+        },
+        {
+          "title": "Wikipedia — Mohammed bin Salman",
+          "url": "https://en.wikipedia.org/wiki/Mohammed_bin_Salman"
         }
       ]
     }
