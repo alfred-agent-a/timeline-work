@@ -64,6 +64,7 @@ import {
   setGlobeLidarEnabled,
   areGlobeLidarEnabled,
 } from './globe-labels.js';
+import { globeShapesReady, loadGlobeShapes, loadGlobeDetails } from './globe-overlays.js';
 import { loadTradeRoutes, tradeRouteEntriesAtYear, areTradeRoutesLoaded, formatRouteYears } from './globe-routes.js';
 import { loadMigrations, migrationEntriesAtYear, areMigrationsLoaded, formatMigrationYears } from './globe-migrations.js';
 import { initGlobeSky, destroyGlobeSky, setGlobeConstellationsEnabled, areGlobeConstellationsEnabled, setSkyYear } from './globe-sky.js';
@@ -103,13 +104,14 @@ function earthHighUrl() {
 // ------------------------------------------------------------
 let prefetchPromise = null;
 let lowTexturePrefetch = null;
-export function prefetchGlobe() {
+export function prefetchGlobe(year) {
   if (!prefetchPromise) {
     prefetchPromise = Promise.all([import('globe.gl'), import('three')]);
     prefetchPromise.catch(() => {
       prefetchPromise = null;
     });
   }
+  if (Number.isFinite(year)) loadGlobeShapes(year).catch(() => {});
   if (!lowTexturePrefetch && typeof Image !== 'undefined') {
     lowTexturePrefetch = new Image();
     lowTexturePrefetch.crossOrigin = 'anonymous';
@@ -166,8 +168,9 @@ function scheduleTextureUpgrade() {
 }
 
 // Nations (1815+) are only fetched up front when the year needs them; otherwise on idle.
-export function prewarmTourData() {
-  if (!isNationsLoaded()) loadNationsTopology().catch(() => {});
+export function prewarmTourData(year) {
+  if (Number.isFinite(year)) loadGlobeShapes(year).catch(() => {});
+  if (!Number.isFinite(year) && !isNationsLoaded()) loadNationsTopology().catch(() => {});
 }
 
 function ensureNationsForYear(year, { soon = false } = {}) {
@@ -716,10 +719,13 @@ function layerKeyForFeature(d) {
   return 'polities';
 }
 
+let lastPolygons = [];
 function polygonsForYear(year) {
+  if (!globeShapesReady(year)) return lastPolygons; // still loading: keep what is on the globe
   const all = getGlobePolygonFeatures(year, { hidePolities: hiddenLayers.has('polities'), fineShapes });
   const shown = hiddenLayers.size ? all.filter((f) => !hiddenLayers.has(layerKeyForFeature(f))) : all;
-  return shown.map(densifyFeature);
+  lastPolygons = shown.map(densifyFeature);
+  return lastPolygons;
 }
 
 /**
@@ -1650,6 +1656,26 @@ export function getGlobeSelectedEntity() {
   return selectedEntityId;
 }
 
+let shapesRetry = null;
+function waitForShapes(y) {
+  clearTimeout(shapesRetry);
+  loadGlobeShapes(y).then(
+    () => {
+      if (!mounted || !Number.isFinite(currentPolygonYear) || !globeShapesReady(currentPolygonYear)) return;
+      setGlobeOverlayYear(currentPolygonYear);
+      requestAnimationFrame(() => requestAnimationFrame(() => emitLoadStep('borders')));
+      setTimeout(() => loadGlobeDetails().catch(() => {}), 1500);
+      window.dispatchEvent(new Event('et-globe-shapes')); // main.js refreshes the list of who is active
+    },
+    (err) => {
+      console.warn('Globe shapes could not load, trying again soon:', err);
+      shapesRetry = setTimeout(() => {
+        if (mounted && currentPolygonYear === y) setGlobeOverlayYear(y);
+      }, 4000);
+    },
+  );
+}
+
 /**
  * Update on-globe polygons for `year` without remounting Globe.gl.
  * @param {number} year
@@ -1664,6 +1690,11 @@ export function setGlobeOverlayYear(year) {
   currentPolygonYear = y;
   syncNationsEraUI(y);
   ensureNationsForYear(y);
+  if (!globeShapesReady(y)) {
+    // The shapes of this period aren't here yet: leave the last ones up and draw when they arrive.
+    waitForShapes(y);
+    return;
+  }
   const features = polygonsForYear(y);
   try {
     globe.polygonsData(features);
@@ -1706,7 +1737,7 @@ export async function mountGlobe(container, opts = {}) {
 
   loadSteps.clear();
   upgradeScheduled = false;
-  const [{ default: Globe }, THREE] = await prefetchGlobe();
+  const [{ default: Globe }, THREE] = await prefetchGlobe(year);
   emitLoadStep('engine');
   THREE_NS = THREE;
   const mobile = isCoarsePointer();
@@ -1837,7 +1868,7 @@ export async function mountGlobe(container, opts = {}) {
   // otherwise shortly after the earth is up (see ensureNationsForYear).
   ensureNationsForYear(currentPolygonYear);
   // Borders are on screen once the first frame with the polygons has rendered.
-  requestAnimationFrame(() => requestAnimationFrame(() => emitLoadStep('borders')));
+  if (!Number.isFinite(currentPolygonYear) || globeShapesReady(currentPolygonYear)) requestAnimationFrame(() => requestAnimationFrame(() => emitLoadStep('borders')));
   return globe;
 }
 

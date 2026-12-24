@@ -61,7 +61,7 @@ console.log(`build-data: ${SUPPORT_CONFIG.CRYPTO.length} support QR codes → sr
 // can offer "On the globe" jumps. Written to src/generated/globe-links.json (gitignored) and
 // imported lazily by src/main.js the first time a timeline detail opens.
 // ---------------------------------------------------------------------------------------------
-import { spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
+import { spatialEntities, resolveRegionRing, getEntityLifespan } from '../src/globe-overlays.js';
 import { EVENT_PINS } from '../src/globe-event-pins.js';
 import { civilisations } from '../src/civilisations.js';
 import { warsItems } from '../src/wars.js';
@@ -130,3 +130,79 @@ for (const list of Object.values(links)) list.sort((a, b) => a.y - b.y || (a.e ?
 const linksJson = JSON.stringify(links);
 if (!fs.existsSync(LINKS_OUT) || fs.readFileSync(LINKS_OUT, 'utf8') !== linksJson) fs.writeFileSync(LINKS_OUT, linksJson);
 console.log(`build-data: globe links for ${Object.keys(links).length} timeline items → src/generated/globe-links.json (${(linksJson.length / 1024).toFixed(1)} KB)`);
+
+// ---------------------------------------------------------------------------------------------
+// Globe shapes → src/generated/globe/ (read by src/globe-entities-baked.js). The source is over
+// 4 MB of hand-written modules that also redraw each other's shapes on load, so it runs here, once.
+// Browsers get a small list of who existed when, plus one file of shapes per period, holding every
+// keyframe needed to draw any year in it (so also the last one before it and the first one after).
+// ---------------------------------------------------------------------------------------------
+export const GLOBE_PERIOD_STARTS = [-3000, -1200, -400, 100, 500, 800, 1000, 1200, 1350, 1475, 1575, 1690, 1815];
+const GLOBE_OUT = path.join(ROOT, 'src/generated/globe');
+fs.rmSync(GLOBE_OUT, { recursive: true, force: true });
+fs.mkdirSync(GLOBE_OUT, { recursive: true });
+/** Closed ring → steps between points in 1/1000° (about 100 m), which compress far better. */
+const packRing = (ring) => {
+  const out = [];
+  let px = 0, py = 0;
+  for (const [lng, lat] of ring) {
+    const x = Math.round(lng * 1000), y = Math.round(lat * 1000);
+    out.push(x - px, y - py);
+    px = x; py = y;
+  }
+  return out;
+};
+const globePeriods = GLOBE_PERIOD_STARTS.map((from, i) => [from, GLOBE_PERIOD_STARTS[i + 1] ?? 2026]);
+let globeBytes = 0;
+const writeGlobe = (name, data) => {
+  const json = JSON.stringify(data);
+  globeBytes += json.length;
+  fs.writeFileSync(path.join(GLOBE_OUT, name), json);
+};
+writeGlobe('core.json', {
+  periods: globePeriods,
+  entities: spatialEntities.map(({ overlays, description, sources, ...entity }) => ({ ...entity, years: overlays.map((o) => o.year) })),
+});
+writeGlobe('details.json', spatialEntities.map((e) => [e.description, e.sources]));
+globePeriods.forEach(([from, to], i) => {
+  const rings = [];
+  const ringIndex = new Map();
+  const addRing = (ring) => {
+    const packed = packRing(ring);
+    const key = packed.join();
+    if (!ringIndex.has(key)) {
+      ringIndex.set(key, rings.length);
+      rings.push(packed);
+    }
+    return ringIndex.get(key);
+  };
+  const keyframes = [];
+  spatialEntities.forEach((entity, e) => {
+    const { overlays } = entity;
+    const life = getEntityLifespan(entity);
+    // The first period also serves earlier years, and the last one later years.
+    const first = i === 0 ? -Infinity : from;
+    const last = i === globePeriods.length - 1 ? Infinity : to - 1;
+    if (!overlays.length || life.end < first || life.start > last) return;
+    const before = overlays.filter((o) => o.year < first).map((o) => o.year);
+    const after = overlays.filter((o) => o.year > last).map((o) => o.year);
+    const lo = before.length ? Math.max(...before) : -Infinity;
+    const hi = after.length ? Math.min(...after) : Infinity;
+    const frames = [];
+    overlays.forEach((o, k) => {
+      if (o.year < lo || o.year > hi) return;
+      const regions = [];
+      for (const r of o.regions) {
+        const ring = resolveRegionRing(r);
+        if (!ring) continue; // an intentional gap
+        const region = typeof r === 'string' ? { id: r, name: r } : r;
+        const holes = region.holes?.map((h) => (typeof h === 'string' ? h : { ...h, ring: addRing(h.ring) }));
+        regions.push([region.id, region.name, addRing(ring), ...(holes?.length ? [holes] : [])]);
+      }
+      frames.push([k, o.label, o.approximation, regions, ...(o.confidence ? [o.confidence] : [])]);
+    });
+    if (frames.length) keyframes.push([e, frames]);
+  });
+  writeGlobe(`shapes-${i}.json`, { rings, keyframes });
+});
+console.log(`build-data: ${spatialEntities.length} globe shapes in ${globePeriods.length} periods → src/generated/globe/ (${(globeBytes / 1024 / 1024).toFixed(1)} MB)`);
