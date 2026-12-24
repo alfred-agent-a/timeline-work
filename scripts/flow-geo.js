@@ -20,13 +20,6 @@ for (const g of topo.objects.shapes.geometries) {
     polys.push({ bbox: [a, b, c, d], rings });
   }
 }
-const inRings = (x, y, rings) => {
-  let inside = false;
-  for (const r of rings) for (let i = 0, n = r.length, j = n - 1; i < n; j = i++) {
-    if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) inside = !inside;
-  }
-  return inside;
-};
 const TOL = 0.25; // degrees (~25 km)
 function segDist(px, py, ax, ay, bx, by, k) {
   const ux = (bx - ax) * k, uy = by - ay, vx = (px - ax) * k, vy = py - ay;
@@ -34,21 +27,57 @@ function segDist(px, py, ax, ay, bx, by, k) {
   const t = L ? Math.max(0, Math.min(1, (vx * ux + vy * uy) / L)) : 0;
   return Math.hypot(vx - t * ux, vy - t * uy);
 }
-export function landAt(lat, lng) {
-  const k = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
-  let near = false;
-  for (const p of polys) {
+/**
+ * Point → 'in' (on land), 'coast' (within TOL of it) or null, over a list of { bbox, rings }.
+ * The nations data repeats the same outline in every period it is used, so exact repeats are dropped
+ * and edges are filed by place: by 1° of latitude for the inside test (only edges that cross the
+ * point's latitude count) and by 1° cell for the distance-to-coast test. Without that, the
+ * country-pack check spends most of its time re-walking the same coastlines.
+ */
+function landTester(list) {
+  const seen = new Set();
+  const seenEdge = new Set();
+  const outlines = []; // { bbox, bands: Map(1° of latitude → edges) }
+  const byCell = new Map(); // 1° cell → outlines whose bbox reaches it
+  const coast = new Map(); // 1° cell → edges that come within TOL of it
+  const put = (m, k, v) => (m.has(k) ? m.get(k).push(v) : m.set(k, [v]));
+  for (const p of list) {
+    const key = JSON.stringify(p.rings);
+    if (seen.has(key)) continue;
+    seen.add(key);
     const [a, b, c, d] = p.bbox;
-    if (lng < a - TOL / k || lng > c + TOL / k || lat < b - TOL || lat > d + TOL) continue;
-    if (inRings(lng, lat, p.rings)) return 'in';
-    if (!near) {
-      for (const r of p.rings) {
-        for (let i = 1; i < r.length && !near; i++) if (segDist(lng, lat, r[i - 1][0], r[i - 1][1], r[i][0], r[i][1], k) < TOL) near = true;
-      }
+    const o = { bbox: p.bbox, bands: new Map() };
+    outlines.push(o);
+    for (let i = Math.floor(a); i <= Math.floor(c); i++) for (let j = Math.floor(b); j <= Math.floor(d); j++) put(byCell, i * 1000 + j, o);
+    for (const r of p.rings) for (let i = 0, n = r.length, j = n - 1; i < n; j = i++) {
+      const edge = [r[i][0], r[i][1], r[j][0], r[j][1]];
+      const lo = Math.min(edge[1], edge[3]), hi = Math.max(edge[1], edge[3]);
+      for (let y = Math.floor(lo); y <= Math.floor(hi); y++) put(o.bands, y, edge);
+      if (i === 0) continue; // rings are closed: the j → 0 edge has no length
+      const id = edge[0] < edge[2] || (edge[0] === edge[2] && edge[1] < edge[3]) ? edge.join() : [edge[2], edge[3], edge[0], edge[1]].join();
+      if (seenEdge.has(id)) continue; // shared borders
+      seenEdge.add(id);
+      const far = Math.min(89.99, Math.max(Math.abs(lo), Math.abs(hi)) + TOL);
+      const pad = TOL / Math.max(0.2, Math.cos((far * Math.PI) / 180));
+      const x0 = Math.floor(Math.min(edge[0], edge[2]) - pad), x1 = Math.floor(Math.max(edge[0], edge[2]) + pad);
+      for (let x = x0; x <= x1; x++) for (let y = Math.floor(lo - TOL); y <= Math.floor(hi + TOL); y++) put(coast, x * 1000 + y, edge);
     }
   }
-  return near ? 'coast' : null;
+  return (lat, lng) => {
+    const band = Math.floor(lat);
+    const cell = Math.floor(lng) * 1000 + band;
+    for (const { bbox: [a, b, c, d], bands } of byCell.get(cell) || []) {
+      if (lng < a || lng > c || lat < b || lat > d) continue;
+      let inside = false;
+      for (const [x, y, u, v] of bands.get(band) || []) if (y > lat !== v > lat && lng < ((u - x) * (lat - y)) / (v - y) + x) inside = !inside;
+      if (inside) return 'in';
+    }
+    const k = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    for (const [x, y, u, v] of coast.get(cell) || []) if (segDist(lng, lat, u, v, x, y, k) < TOL) return 'coast';
+    return null;
+  };
 }
+export const landAt = landTester(polys);
 /** The same linear lat/lng interpolation the globe uses (shortest way across the antimeridian). */
 export function samplePath(points, stepDeg = 0.25) {
   const out = [];
@@ -100,12 +129,11 @@ export function checkPathTerrain(kind, p) {
  * Day 71: the same test against the close-zoom land (src/data/nations-fine.topo.json), for islands
  * too small for the simplified shapes (Jolo, Tawi-Tawi). Loaded on first use.
  */
-let finePolys = null;
+let fineTest = null;
 export function landAtFine(lat, lng) {
-  if (!finePolys) {
-    finePolys = [];
+  if (!fineTest) {
+    const finePolys = [];
     const fine = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/nations-fine.topo.json'), 'utf8'));
-    const seen = new Set();
     for (const g of fine.objects.shapes.geometries) {
       const geom = feature(fine, g).geometry;
       if (!geom) continue;
@@ -114,24 +142,10 @@ export function landAtFine(lat, lng) {
         for (const [x, y] of rings[0]) {
           a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y);
         }
-        const k = `${a},${b},${c},${d},${rings[0].length}`; // the same island repeats in every table version
-        if (seen.has(k)) continue;
-        seen.add(k);
         finePolys.push({ bbox: [a, b, c, d], rings });
       }
     }
+    fineTest = landTester(finePolys);
   }
-  const k = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
-  let near = false;
-  for (const p of finePolys) {
-    const [a, b, c, d] = p.bbox;
-    if (lng < a - TOL / k || lng > c + TOL / k || lat < b - TOL || lat > d + TOL) continue;
-    if (inRings(lng, lat, p.rings)) return 'in';
-    if (!near) {
-      for (const r of p.rings) {
-        for (let i = 1; i < r.length && !near; i++) if (segDist(lng, lat, r[i - 1][0], r[i - 1][1], r[i][0], r[i][1], k) < TOL) near = true;
-      }
-    }
-  }
-  return near ? 'coast' : null;
+  return fineTest(lat, lng);
 }

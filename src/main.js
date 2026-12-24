@@ -1110,6 +1110,42 @@ function xToLog(x) {
   return viewStart + (x / w) * (viewEnd - viewStart);
 }
 
+/** Stack events that would overlap into rows (0 = nearest the axis), left to right. */
+function stackCosmicEvents(evts, eventRadius) {
+  const gap = eventRadius * 2.2;
+  const lastX = []; // per row: x of the last event placed in it
+  return evts
+    .map((evt) => ({ evt, x: logToX(evt.logPos) }))
+    .sort((a, b) => a.x - b.x)
+    .map(({ evt, x }) => {
+      let row = 0;
+      while (row < lastX.length && x - lastX[row] < gap) row++;
+      lastX[row] = x;
+      return { x, row, evt };
+    });
+}
+
+/**
+ * Every event in view must fit: recorded history is so crowded at full zoom-out that its tallest
+ * stacks used to run off the top of the screen. The axis normally sits in the lower quarter; when a
+ * stack is too tall the axis moves down first, then the markers shrink. They grow back on zooming in.
+ */
+function layoutCosmicEvents(evts, h, s, baseOffset) {
+  const top = Math.round(26 * s); // clear of the era names
+  let best = null;
+  for (let k = 1; k >= 0.3; k -= 0.05) {
+    const eventRadius = Math.max(5, Math.round(18 * s * k));
+    const placed = stackCosmicEvents(evts, eventRadius);
+    const rows = placed.reduce((m, p) => Math.max(m, p.row), 0);
+    const rowStep = eventRadius * (k === 1 ? 2.5 : 2.3);
+    const need = top + eventRadius + rows * rowStep + baseOffset;
+    const axisY = Math.min(h * 0.88, Math.max(h * 0.75, need));
+    best = { placed, eventRadius, rowStep, axisY };
+    if (need <= axisY) break;
+  }
+  return best;
+}
+
 function drawCosmicTimeline() {
   const w = parseFloat(canvas.style.width);
   const h = parseFloat(canvas.style.height);
@@ -1118,12 +1154,10 @@ function drawCosmicTimeline() {
   ctx.clearRect(0, 0, w, h);
 
   // Scaled constants
-  const eventRadius = Math.round(18 * s);
   const baseOffset = Math.round(40 * s);
   const hoverGrow = Math.round(4 * s);
   const connectorDash = Math.round(3 * s);
   const eraFontSize = Math.round(12 * s);
-  const iconFontSize = Math.max(10, Math.round(14 * s));
 
   // Era backgrounds
   for (const era of eras) {
@@ -1148,8 +1182,15 @@ function drawCosmicTimeline() {
     }
   }
 
-  // Timeline axis — positioned in the lower quarter for breathing room
-  const axisY = h * 0.75;
+  // Events
+  const visibleEvents = eventPositions.filter(e => {
+    const x = logToX(e.logPos);
+    return x > -50 && x < w + 50;
+  });
+  const { placed, eventRadius, rowStep, axisY } = layoutCosmicEvents(visibleEvents, h, s, baseOffset);
+  const iconFontSize = Math.max(8, Math.round(eventRadius * 0.78));
+
+  // Timeline axis
   ctx.strokeStyle = theme.axis;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -1159,33 +1200,9 @@ function drawCosmicTimeline() {
 
   drawTicks(w, h, axisY);
 
-  // Events
-  const visibleEvents = eventPositions.filter(e => {
-    const x = logToX(e.logPos);
-    return x > -50 && x < w + 50;
-  });
-
-  // Collision resolution
-  const placed = [];
-  for (const evt of visibleEvents) {
-    const x = logToX(evt.logPos);
-    let row = 0;
-    let collides = true;
-    while (collides) {
-      collides = false;
-      for (const p of placed) {
-        if (Math.abs(p.x - x) < eventRadius * 2.2 && p.row === row) {
-          collides = true;
-          row++;
-          break;
-        }
-      }
-    }
-    placed.push({ x, row, evt });
-  }
-
+  for (const evt of eventPositions) evt._hitX = undefined; // off-screen events can't be tapped
   for (const { x, row, evt } of placed) {
-    const yOffset = row * (eventRadius * 2.5);
+    const yOffset = row * rowStep;
     const y = axisY - baseOffset - yOffset;
     const isHovered = hoveredEvent === evt;
     const isSelected = selectedEvent === evt;
@@ -1220,7 +1237,7 @@ function drawCosmicTimeline() {
 
     evt._hitX = x;
     evt._hitY = y;
-    evt._hitR = eventRadius + hoverGrow;
+    evt._hitR = Math.max(eventRadius + hoverGrow, rowStep / 2);
   }
 
   drawCosmicMinimap();
@@ -1252,7 +1269,9 @@ function drawTicks(w, h, axisY) {
     ctx.stroke();
 
     ctx.fillStyle = theme.textMuted;
-    ctx.fillText(formatYearShort(year), x, axisY + tickLabelOffset);
+    // The first and last labels sit at the screen's edges: keep them whole.
+    ctx.textAlign = i === 0 ? 'left' : i === numTicks ? 'right' : 'center';
+    ctx.fillText(formatYearShort(year), i === 0 ? x + 6 : i === numTicks ? x - 6 : x, axisY + tickLabelOffset);
   }
 }
 
@@ -1435,13 +1454,18 @@ function drawCompareView() {
 // Interaction — cosmic
 // ============================================================
 function getEventAtPos(mx, my) {
+  // Nearest marker wins: in a crowded stack the touch areas of neighbours overlap.
+  let best = null;
+  let bestD = Infinity;
   for (const evt of eventPositions) {
     if (evt._hitX === undefined) continue;
-    const dx = mx - evt._hitX;
-    const dy = my - evt._hitY;
-    if (dx * dx + dy * dy < evt._hitR * evt._hitR) return evt;
+    const d = (mx - evt._hitX) ** 2 + (my - evt._hitY) ** 2;
+    if (d < evt._hitR * evt._hitR && d < bestD) {
+      best = evt;
+      bestD = d;
+    }
   }
-  return null;
+  return best;
 }
 
 // ============================================================

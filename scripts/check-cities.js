@@ -15,7 +15,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { feature } from 'topojson-client';
 import { CITIES, cityNameAt, citiesAtYear } from '../src/globe-cities.js';
-import { EVENT_PINS } from '../src/globe-event-pins.js';
+import { EVENT_PINS, REPEAT_PINS } from '../src/globe-event-pins.js';
+import { geoContains, geoDistance } from 'd3-geo';
+import { setNationsTopology, getNationPolygonFeatures } from '../src/globe-nations.js';
 import { events } from '../src/events.js';
 import { civilisations } from '../src/civilisations.js';
 import { warsItems } from '../src/wars.js';
@@ -172,6 +174,62 @@ for (const [i, p] of EVENT_PINS.entries()) {
   else if (p.sea) seaPins++;
   else if (p.island) continue;
   else if (!onLand(p.lat, p.lng)) fail(`${tag}: ${p.place} (${p.lat}, ${p.lng}) is not on land (mark naval pins { sea: true })`);
+}
+
+// A pin must be where it says it is. Being on land isn't enough: 26 Türkiye and Egypt pins once had
+// latitude and longitude swapped, which put the fall of Constantinople in Arabia, on land.
+const EARTH_KM = 6371;
+const PLACE_KM = 100;
+const kmApart = (a, b) => geoDistance([a.lng, a.lat], [b.lng, b.lat]) * EARTH_KM;
+// Places that share a name with a dated city but are somewhere else.
+const OTHER_PLACE = new Set([
+  'technology:Santa Clara', 'event:Santa Clara', // California, not Cuba
+  'country:dominican-republic:Santiago', // de los Caballeros
+  'country:guatemala:Santiago', // de los Caballeros de Guatemala
+  'country:mexico:Tula', // Tollan, not the Russian city
+  'country:nepal:Srinagar', // in Garhwal, not Kashmir
+  'country:philippines:Buayan', // the sultanate's seat, not today's General Santos
+  'country:kazakhstan:Semipalatinsk', // the test site, west of the city
+]);
+const placeKey = (p) => `${p.ref.startsWith('country:') ? p.ref.split(':').slice(0, 2).join(':') : p.ref.split(':')[0]}:${p.place}`;
+const cityByName = new Map();
+for (const c of CITIES) for (const n of c.names) {
+  const k = n.name.toLowerCase();
+  cityByName.set(k, [...(cityByName.get(k) || []), c]);
+}
+let placed = 0;
+for (const p of EVENT_PINS) {
+  const named = cityByName.get((p.place || '').toLowerCase());
+  if (!named || OTHER_PLACE.has(placeKey(p))) continue;
+  placed++;
+  const d = Math.min(...named.map((c) => kmApart(p, c)));
+  if (d > PLACE_KM) fail(`pin ${p.ref} (${p.year}): ${p.lat}, ${p.lng} is ${Math.round(d)} km from ${p.place}`);
+  // Near the diagonal a swap moves a pin less than that (Alexandria: 188 km, Sais: 29 km).
+  const swapped = Math.abs(p.lng) <= 90 ? Math.min(...named.map((c) => kmApart({ lat: p.lng, lng: p.lat }, c))) : Infinity;
+  if (d > 15 && swapped < d / 3) fail(`pin ${p.ref} (${p.year}): latitude and longitude of ${p.place} look swapped`);
+}
+// Places that aren't dated cities: a country's own pin that is far outside that country, but lands
+// inside it with latitude and longitude swapped or a sign flipped, is a typing slip.
+setNationsTopology(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/nations.topo.json'), 'utf8')));
+const today = new Map();
+for (const f of getNationPolygonFeatures(2025)) today.set(f.entityId, [...(today.get(f.entityId) || []), f]);
+const kmOutside = (shapes, lat, lng) => {
+  if (shapes.some((f) => geoContains(f, [lng, lat]))) return 0;
+  let best = Infinity;
+  for (const f of shapes) for (const poly of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) {
+    for (const ring of poly) for (const [x, y] of ring) best = Math.min(best, kmApart({ lat, lng }, { lat: y, lng: x }));
+  }
+  return best;
+};
+const REALLY_ABROAD = new Set(['country:chad:Bilma']); // Kanem's salt oasis, in today's Niger
+for (const p of EVENT_PINS) {
+  if (!p.ref.startsWith('country:') || REALLY_ABROAD.has(placeKey(p))) continue;
+  const cid = p.ref.split(':')[1];
+  const shapes = today.get(`nation-${cid === 'us' ? 'usa' : cid}`);
+  if (!shapes || kmOutside(shapes, p.lat, p.lng) < 60) continue;
+  for (const [what, lat, lng] of [['swapped', p.lng, p.lat], ['with the wrong sign', -p.lat, p.lng], ['with the wrong sign', p.lat, -p.lng]]) {
+    if (Math.abs(lat) <= 90 && kmOutside(shapes, lat, lng) < 60) fail(`pin ${p.ref} (${p.year}): the position of ${p.place} looks ${what}`);
+  }
 }
 const dup = new Set();
 for (const p of EVENT_PINS) {

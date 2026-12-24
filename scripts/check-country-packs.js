@@ -29,6 +29,9 @@
  *    land (nations-fine.topo.json) for islands too small for the simplified shapes (Jolo, Tawi-Tawi).
  */
 import fs from 'node:fs';
+import os from 'node:os';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { geoContains } from 'd3-geo';
 import { peruPolities, peruShapeFixes } from '../src/globe-pack-peru.js';
 import { ghanaPolities, ghanaShapeFixes, GOLD_COAST } from '../src/globe-pack-ghana.js';
@@ -170,6 +173,45 @@ function planarFeature(f) {
     },
   };
 }
+
+/**
+ * Fast version of planarFeature().has over a whole row of the overlap grid: for one latitude, find
+ * where each ring crosses it once, then fill in the grid points between the crossings. Same even-odd
+ * rule and same grid as asking has() point by point, without walking every ring for every point.
+ */
+function rowHits(f, lngs, lat, row) {
+  const cross = (r) => {
+    const xs = [];
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [a, b] = r[i];
+      const [e, g] = r[j];
+      if ((b > lat) !== (g > lat)) xs.push(((e - a) * (lat - b)) / (g - b) + a);
+    }
+    return xs.sort((p, q) => p - q);
+  };
+  const [outer, ...holes] = f.geometry.coordinates;
+  const xs = cross(outer);
+  if (!xs.length) return false;
+  const holeXs = holes.map(cross).filter((h) => h.length);
+  // x is inside when an odd number of crossings lie to its right (x < crossing).
+  const odd = (h, x) => {
+    let n = 0;
+    for (let i = h.length - 1; i >= 0 && x < h[i]; i--) n += 1;
+    return n % 2 === 1;
+  };
+  let any = false;
+  for (let i = 0; i < lngs.length; i++) {
+    const x = lngs[i];
+    if (x < xs[0]) continue;
+    if (x >= xs[xs.length - 1]) break;
+    row[i] = odd(xs, x) && !holeXs.some((h) => odd(h, x)) ? 1 : 0;
+    if (row[i]) any = true;
+  }
+  return any;
+}
+
+/** One entity's drawn shapes in a year (building every shape on the globe to test one is slow). */
+const featuresOf = (ids, y) => getOverlayPolygonFeatures(Number(y), spatialEntities.filter((e) => ids.has(e.id)));
 
 const PACKS = [
   {
@@ -5033,7 +5075,21 @@ const allCountryItems = new Set(fs.readdirSync(countriesDir).filter((f) => f.end
 
 let rings = 0;
 const landMemo = new Map();
-for (const pack of PACKS.filter((p) => !process.env.PACK || p.country === process.env.PACK)) {
+const { PACK, PACK_SHARD } = process.env;
+// PACK=russia checks one pack. Otherwise the packs are shared out between one process per CPU core.
+const shards = Math.min(4, os.availableParallelism());
+if (!PACK && !PACK_SHARD && shards > 1) {
+  const codes = await Promise.all(Array.from({ length: shards }, (_, i) => new Promise((done) => {
+    spawn(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, PACK_SHARD: `${i}/${shards}` }, stdio: 'inherit' })
+      .on('error', () => done(1))
+      .on('close', (code) => done(code ?? 1)); // killed (e.g. out of memory) counts as failed
+  })));
+  process.exit(codes.some(Boolean) ? 1 : 0);
+}
+const [shard, of] = PACK_SHARD ? PACK_SHARD.split('/').map(Number) : [0, 1];
+const chosen = PACKS.filter((p, i) => (PACK ? p.country === PACK : i % of === shard));
+if (PACK && !chosen.length) fail(`no country pack called ${PACK}`);
+for (const pack of chosen) {
   const file = new URL(`../data/countries/${pack.country}.json`, import.meta.url);
   const items = new Set(JSON.parse(fs.readFileSync(file, 'utf8')).items.map((i) => i.id));
   const civIds = new Set(civilisations.map((c) => c.id));
@@ -5114,7 +5170,7 @@ for (const pack of PACKS.filter((p) => !process.env.PACK || p.country === proces
     const on = new Set(activeAt(y).map((a) => a.entity.id));
     for (const id of ids) if (on.has(id)) fail(`${id} should be gone by ${y}`);
   }
-  const regionOn = (id, y, rid) => getOverlayPolygonFeatures(Number(y), spatialEntities).some((f) => f.entityId === id && f.regionId === rid);
+  const regionOn = (id, y, rid) => featuresOf(new Set([id]), y).some((f) => f.regionId === rid);
   for (const [id, y, rid] of pack.absent) if (regionOn(id, y, rid)) fail(`${id} ${rid} should not be drawn in ${y}`);
   for (const [id, y, rid] of pack.present) if (!regionOn(id, y, rid)) fail(`${id} ${rid} should be drawn in ${y}`);
   if (pack.offshore) {
@@ -5132,25 +5188,43 @@ for (const pack of PACKS.filter((p) => !process.env.PACK || p.country === proces
     else if (e.overlays.some((o) => o.regions.some((r) => (typeof r === 'string' ? r : r.id) === rid))) fail(`${id} still has its ${rid} region`);
   }
   for (const [id, y, lng, lat, place] of pack.notOver || []) {
-    const over = getOverlayPolygonFeatures(Number(y), spatialEntities).some((f) => f.entityId === id && geoContains(f, [lng, lat]));
+    const over = featuresOf(new Set([id]), y).some((f) => geoContains(f, [lng, lat]));
     if (over) fail(`${id} still covers ${place} in ${y}`);
   }
   if (pack.noOverlap) {
     const { from, to, box: [x0, y0, x1, y1], planar = false } = pack.noOverlap;
     const ids = new Set(pack.polities.map((e) => e.id));
     const others = new Set(pack.noOverlap.with || []);
+    const watched = new Set([...ids, ...others]);
+    const lngs = [];
+    for (let lng = x0; lng < x1; lng += 0.1) lngs.push(lng);
     let worst = null;
     for (let y = from; y <= to && !worst; y += 5) {
       const remnant = (f) => (pack.noOverlap.remnants || []).some(([ry, re, rr]) => ry === y && re === f.entityId && rr === f.regionId);
-      const all = getOverlayPolygonFeatures(y, spatialEntities).filter((f) => (ids.has(f.entityId) || others.has(f.entityId)) && !remnant(f));
-      const feats = planar ? all.map(planarFeature) : all.map((f) => ({ f, has: (x, yy) => geoContains(f, [x, yy]) }));
+      const feats = featuresOf(watched, y).filter((f) => !remnant(f)).map((f) => {
+        const lats = f.geometry.coordinates[0].map((p) => p[1]);
+        return { f, own: ids.has(f.entityId), y0: Math.min(...lats), y1: Math.max(...lats) };
+      });
       for (let lat = y0; lat < y1 && !worst; lat += 0.1) {
-        for (let lng = x0; lng < x1; lng += 0.1) {
-          const hit = feats.filter((q) => q.has(lng, lat)).map((q) => q.f);
+        const rows = [];
+        for (const q of feats) {
+          const row = new Uint8Array(lngs.length);
+          if (planar) {
+            if (lat < q.y0 || lat > q.y1 || !rowHits(q.f, lngs, lat, row)) continue;
+          } else {
+            lngs.forEach((x, i) => { row[i] = geoContains(q.f, [x, lat]) ? 1 : 0; });
+          }
+          rows.push({ q, row });
+        }
+        if (rows.length < 2) continue;
+        for (let i = 0; i < lngs.length; i++) {
           // Two of the pack's shapes, or one of them and a listed neighbour (a neighbour's own regions may overlap each other).
-          const own = hit.filter((f) => ids.has(f.entityId));
-          if (own.length > 1 || (own.length === 1 && hit.length > 1)) {
-            worst = `${y}: ${hit.map((f) => `${f.entityId}/${f.regionId}`).join(' + ')} at ${lng.toFixed(2)},${lat.toFixed(2)}`;
+          let own = 0;
+          let hits = 0;
+          for (const { q, row } of rows) if (row[i]) { hits += 1; if (q.own) own += 1; }
+          if (own > 1 || (own === 1 && hits > 1)) {
+            const hit = rows.filter((r) => r.row[i]).map((r) => r.q.f);
+            worst = `${y}: ${hit.map((f) => `${f.entityId}/${f.regionId}`).join(' + ')} at ${lngs[i].toFixed(2)},${lat.toFixed(2)}`;
             break;
           }
         }
@@ -5183,6 +5257,6 @@ if (failed) {
   console.error(`check-country-packs: ${failed} problem(s)`);
   process.exit(1);
 }
-const n = PACKS.reduce((t, p) => t + p.polities.length, 0);
-const caps = PACKS.reduce((t, p) => t + p.capitals.length, 0);
-console.log(`✓ country packs (${PACKS.map((p) => p.country).join(', ')}): ${n} polities, ${rings} clean on-land outlines, ${caps} sites inside, anachronisms fixed`);
+const n = chosen.reduce((t, p) => t + p.polities.length, 0);
+const caps = chosen.reduce((t, p) => t + p.capitals.length, 0);
+console.log(`✓ country packs (${chosen.map((p) => p.country).join(', ')}): ${n} polities, ${rings} clean on-land outlines, ${caps} sites inside, anachronisms fixed`);

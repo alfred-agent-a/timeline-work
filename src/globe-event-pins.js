@@ -113,7 +113,7 @@ export const EVENT_PINS = [
   P('event:DNA Structure Discovered', 1953, 52.20, 0.12, 'Cambridge', 'Double helix'),
   P('event:Civil Rights Movement', 1955, 32.38, -86.30, 'Montgomery', 'Montgomery bus boycott'),
   P('event:Sputnik Launched', 1957, 45.92, 63.34, 'Baikonur', 'Sputnik'),
-  P('event:Year of Africa — Decolonisation Wave', 1960, 4.32, 15.31, 'Léopoldville', 'Year of Africa'),
+  P('event:Year of Africa — Decolonisation Wave', 1960, -4.32, 15.31, 'Léopoldville', 'Year of Africa'),
   P('event:Moon Landing', 1969, 28.57, -80.65, 'Cape Kennedy', 'Apollo 11 launch'),
   P('event:The Microprocessor', 1971, 37.39, -121.96, 'Santa Clara', 'Intel 4004'),
   P('event:The Personal Computer', 1981, 41.11, -73.72, 'Armonk', 'IBM PC'),
@@ -481,7 +481,7 @@ export const EVENT_PINS = [
   P('civilisations:sikh-empire', 1799, 31.55, 74.34, 'Lahore', 'Ranjit Singh takes Lahore'),
   P('civilisations:british-raj', 1930, 20.91, 72.83, 'Dandi', 'Salt March'),
   P('civilisations:srivijaya', 683, -2.98, 104.76, 'Palembang', 'Srivijaya'),
-  P('civilisations:frankish', 800, 50.78, 6.08, 'Aachen', 'Charlemagne crowned'),
+  P('civilisations:frankish', 800, 50.78, 6.08, 'Aachen', 'Charlemagne’s court'),
   P('civilisations:visigothic-kingdom', 589, 39.86, -4.02, 'Toledo', 'Reccared converts'),
   P('civilisations:visigothic-kingdom', 711, 36.52, -6.28, 'Guadalete', 'Visigoths fall'),
   P('civilisations:anglo-saxon-kingdoms', 664, 54.49, -0.62, 'Whitby', 'Synod of Whitby'),
@@ -1337,7 +1337,7 @@ export const EVENT_PINS = [
   P('art:renaissance-enlightenment-literature', 1599, 51.51, -0.09, 'London', 'The Globe Theatre'),
   P('art:renaissance-enlightenment-literature', 1605, 40.42, -3.70, 'Madrid', 'Don Quixote'),
   P('art:ancient-medieval-literature', 1010, 35.01, 135.77, 'Heian-kyō', 'The Tale of Genji'),
-  P('art:ancient-medieval-literature', 1320, 45.42, 12.20, 'Ravenna', 'Divine Comedy'),
+  P('art:ancient-medieval-literature', 1320, 44.42, 12.20, 'Ravenna', 'Divine Comedy'),
   P('art:cinema', 1895, 48.87, 2.33, 'Paris', 'Lumière screening'),
   P('art:cinema', 1927, 34.10, -118.33, 'Hollywood', 'The talkies'),
   P('art:modern-architecture', 1889, 48.86, 2.29, 'Paris', 'Eiffel Tower'),
@@ -3127,27 +3127,27 @@ export const EVENT_PINS = [
   P('country:iran:ir-qajar-rise', 1786, 35.69, 51.42, 'Tehran', 'Tehran made the capital'),
   P('country:iran:ir-qajar-rise', 1796, 36.30, 59.60, 'Mashhad', 'Mashhad taken from the Afsharids'),
   // Day 105 — Türkiye globe refinement: Hittites to the early Ottomans.
-  P('country:turkey:tr-hittites', -1274, 34.62, 40.02, 'Hattusa', 'Treaty after Kadesh'),
+  P('country:turkey:tr-hittites', -1274, 40.02, 34.62, 'Hattusa', 'Treaty after Kadesh'),
   P('country:turkey:tr-urartu', -780, 38.50, 43.40, 'Tushpa', 'Argishti I at Tushpa'),
-  P('country:turkey:tr-phrygia', -740, 31.99, 39.65, 'Gordion', 'Midas at Gordion'),
-  P('country:turkey:tr-lydia', -546, 28.04, 38.49, 'Sardis', 'Cyrus takes Sardis'),
-  P('country:turkey:tr-hellenistic', -188, 27.18, 39.13, 'Pergamon', 'Peace of Apamea'),
-  P('country:turkey:tr-roman-anatolia', -129, 27.34, 37.94, 'Ephesus', 'Asia becomes a province'),
-  P('country:turkey:tr-byzantine-anatolia', 740, 29.72, 40.43, 'Nicaea', 'Theme system in Anatolia'),
+  P('country:turkey:tr-phrygia', -740, 39.65, 31.99, 'Gordion', 'Midas at Gordion'),
+  P('country:turkey:tr-lydia', -546, 38.49, 28.04, 'Sardis', 'Cyrus takes Sardis'),
+  P('country:turkey:tr-hellenistic', -188, 39.13, 27.18, 'Pergamon', 'Peace of Apamea'),
+  P('country:turkey:tr-roman-anatolia', -129, 37.94, 27.34, 'Ephesus', 'Asia becomes a province'),
+  P('country:turkey:tr-byzantine-anatolia', 740, 40.43, 29.72, 'Nicaea', 'Theme system in Anatolia'),
   P('country:turkey:tr-manzikert', 1071, 39.14, 42.46, 'Manzikert', 'Battle of Manzikert'),
-  P('country:turkey:tr-danishmends', 1097, 36.95, 40.59, 'Niksar', 'Danishmends hold Niksar'),
-  P('country:turkey:tr-sultanate-of-rum', 1081, 29.72, 40.43, 'Nicaea', 'Suleiman at Nicaea'),
+  P('country:turkey:tr-danishmends', 1097, 40.59, 36.95, 'Niksar', 'Danishmends hold Niksar'),
+  P('country:turkey:tr-sultanate-of-rum', 1081, 40.43, 29.72, 'Nicaea', 'Suleiman at Nicaea'),
   P('country:turkey:tr-sultanate-of-rum', 1176, 38.00, 30.50, 'Myriokephalon', 'Battle of Myriokephalon'),
   P('country:turkey:tr-sultanate-of-rum', 1243, 39.90, 37.20, 'Köse Dağ', 'Battle of Köse Dağ'),
-  P('country:turkey:tr-trebizond', 1204, 39.72, 41.00, 'Trebizond', 'Empire of Trebizond founded'),
-  P('country:turkey:tr-trebizond', 1461, 39.72, 41.00, 'Trebizond', 'Mehmed II takes Trebizond'),
+  P('country:turkey:tr-trebizond', 1204, 41.00, 39.72, 'Trebizond', 'Empire of Trebizond founded'),
+  P('country:turkey:tr-trebizond', 1461, 41.00, 39.72, 'Trebizond', 'Mehmed II takes Trebizond'),
   P('country:turkey:tr-cilician-armenia', 1198, 37.25, 35.80, 'Sis', 'Leo I crowned'),
-  P('country:turkey:tr-karamanids', 1277, 33.22, 37.18, 'Karaman', 'Karamanid beylik'),
-  P('country:turkey:tr-beyliks', 1300, 29.98, 39.42, 'Kütahya', 'Germiyan beylik'),
-  P('country:turkey:tr-early-ottomans', 1299, 30.18, 40.02, 'Söğüt', 'Osman I'),
-  P('country:turkey:tr-early-ottomans', 1326, 29.06, 40.19, 'Bursa', 'Orhan takes Bursa'),
-  P('country:turkey:tr-early-ottomans', 1402, 32.86, 39.93, 'Ankara', 'Battle of Ankara'),
-  P('country:turkey:tr-constantinople-1453', 1453, 28.98, 41.01, 'Constantinople', 'Fall of Constantinople'),
+  P('country:turkey:tr-karamanids', 1277, 37.18, 33.22, 'Karaman', 'Karamanid beylik'),
+  P('country:turkey:tr-beyliks', 1300, 39.42, 29.98, 'Kütahya', 'Germiyan beylik'),
+  P('country:turkey:tr-early-ottomans', 1299, 40.02, 30.18, 'Söğüt', 'Osman I'),
+  P('country:turkey:tr-early-ottomans', 1326, 40.19, 29.06, 'Bursa', 'Orhan takes Bursa'),
+  P('country:turkey:tr-early-ottomans', 1402, 39.93, 32.86, 'Ankara', 'Battle of Ankara'),
+  P('country:turkey:tr-constantinople-1453', 1453, 41.01, 28.98, 'Constantinople', 'Fall of Constantinople'),
   P('country:turkey:tr-selim-suleiman', 1514, 39.07, 44.38, 'Chaldiran', 'Battle of Chaldiran'),
   P('country:indonesia:id-british-java', 1811, -6.20, 106.85, 'Meester Cornelis', 'British take Java'),
   P('country:indonesia:id-padri-java-war', 1825, -7.80, 110.36, 'Yogyakarta', 'Diponegoro’s Java War'),
@@ -3163,16 +3163,16 @@ export const EVENT_PINS = [
   P('country:egypt:eg-new-kingdom-empire', -1274, 30.8, 31.83, 'Pi-Ramesses', 'Ramesses II after Kadesh'),
   P('country:egypt:eg-third-intermediate', -730, 26.56, 31.75, 'Akhmim', 'Piye conquers Egypt'),
   P('country:egypt:eg-third-intermediate', -663, 25.7, 32.64, 'Thebes', 'Assyrians sack Thebes'),
-  P('country:egypt:eg-saite', -600, 30.77, 30.97, 'Sais', 'Saite dynasty'),
+  P('country:egypt:eg-saite', -600, 30.97, 30.77, 'Sais', 'Saite dynasty'),
   P('country:egypt:eg-persian-egypt', -525, 31.04, 32.55, 'Pelusium', 'Cambyses defeats Psamtik III'),
-  P('country:egypt:eg-native-revolts', -404, 30.77, 30.97, 'Sais', 'Amyrtaeus throws off Persian rule'),
-  P('country:egypt:eg-alexander', -331, 29.92, 31.2, 'Alexandria', 'Alexandria founded'),
-  P('country:egypt:eg-alexander', -331, 25.52, 29.2, 'Siwa', 'Oracle of Amun'),
-  P('country:egypt:eg-ptolemaic', -280, 29.89, 31.21, 'Alexandria', 'Library of Alexandria'),
-  P('country:egypt:eg-ptolemaic', -30, 29.92, 31.2, 'Alexandria', 'Death of Cleopatra'),
-  P('country:egypt:eg-roman-egypt', 30, 29.92, 31.2, 'Alexandria', 'Roman province of Egypt'),
-  P('country:egypt:eg-byzantine-egypt', 451, 29.92, 31.2, 'Alexandria', 'Chalcedon splits the church'),
-  P('country:egypt:eg-sasanian-occupation', 619, 29.92, 31.2, 'Alexandria', 'Sasanian conquest'),
+  P('country:egypt:eg-native-revolts', -404, 30.97, 30.77, 'Sais', 'Amyrtaeus throws off Persian rule'),
+  P('country:egypt:eg-alexander', -331, 31.2, 29.92, 'Alexandria', 'Alexandria founded'),
+  P('country:egypt:eg-alexander', -331, 29.2, 25.52, 'Siwa', 'Oracle of Amun'),
+  P('country:egypt:eg-ptolemaic', -280, 31.21, 29.89, 'Alexandria', 'Library of Alexandria'),
+  P('country:egypt:eg-ptolemaic', -30, 31.2, 29.92, 'Alexandria', 'Death of Cleopatra'),
+  P('country:egypt:eg-roman-egypt', 30, 31.2, 29.92, 'Alexandria', 'Roman province of Egypt'),
+  P('country:egypt:eg-byzantine-egypt', 451, 31.2, 29.92, 'Alexandria', 'Chalcedon splits the church'),
+  P('country:egypt:eg-sasanian-occupation', 619, 31.2, 29.92, 'Alexandria', 'Sasanian conquest'),
   P('country:egypt:islamic-egypt', 641, 30.01, 31.23, 'Babylon Fortress', 'Amr ibn al-As takes Babylon'),
   P('country:egypt:eg-tulunids', 868, 30.02, 31.25, 'al-Qata’i', 'Ahmad ibn Tulun'),
   P('country:egypt:eg-ikhshidids', 935, 30.02, 31.25, 'Fustat', 'Ibn Tughj takes Egypt'),
@@ -3180,8 +3180,8 @@ export const EVENT_PINS = [
   P('country:egypt:eg-ayyubids', 1176, 30.03, 31.26, 'Cairo Citadel', 'Saladin builds the Citadel'),
   P('country:egypt:eg-mamluks', 1260, 30.04, 31.25, 'Cairo', 'Mamluks after Ain Jalut'),
   P('country:egypt:eg-ottoman-egypt', 1517, 30.04, 31.25, 'Cairo', 'Selim I conquers Egypt'),
-  P('country:egypt:eg-french-expedition', 1799, 30.42, 31.4, 'Rosetta', 'Rosetta Stone found'),
-  P('country:egypt:eg-french-expedition', 1798, 31.1, 31.3, 'Aboukir Bay', 'Battle of the Nile'),
+  P('country:egypt:eg-french-expedition', 1799, 31.4, 30.42, 'Rosetta', 'Rosetta Stone found'),
+  P('country:egypt:eg-french-expedition', 1798, 31.33, 30.1, 'Aboukir Bay', 'Battle of the Nile'),
   P('country:egypt:eg-muhammad-ali', 1805, 30.03, 31.26, 'Cairo Citadel', 'Muhammad Ali governor'),
   // Day 107 — Canada globe refinement: Norse Newfoundland to the War of 1812.
   P('country:canada:ca-norse-vinland', 1021, 51.6, -55.53, 'L\'Anse aux Meadows', 'Norse camp in Newfoundland'),
@@ -3229,7 +3229,7 @@ export const EVENT_PINS = [
   P('country:us:us-louisiana', 1718, 29.95, -90.07, 'New Orleans', 'New Orleans founded'),
   P('country:us:us-spanish-texas', 1718, 29.42, -98.49, 'San Antonio', 'San Antonio founded'),
   P('country:us:us-seven-years', 1754, 40.44, -80.01, 'Fort Duquesne', 'Ohio Country war begins'),
-  P('country:us:us-seven-years', 1763, 40.27, -76.89, 'Philadelphia', 'Proclamation of 1763'),
+  P('country:us:us-seven-years', 1763, 39.95, -75.16, 'Philadelphia', 'Proclamation of 1763'),
   P('country:us:us-alta-california', 1769, 32.72, -117.16, 'San Diego', 'Sacred Expedition'),
   P('country:us:us-alta-california', 1776, 37.8, -122.46, 'San Francisco', 'Presidio of San Francisco'),
   P('country:us:us-revolution-war', 1775, 42.45, -71.23, 'Lexington', 'Lexington and Concord'),
@@ -3344,5 +3344,89 @@ export const EVENT_PINS = [
   P('country:france:fr-may-1968', 1968, 48.85, 2.34, 'Latin Quarter', 'May 1968 protests & strike'),
 ];
 
+// ---------------------------------------------------------------------------------------------
+// The same event is often pinned twice: once from a world view (events, wars, civilisations …) and
+// once from a country pack. Both rows stay, because each links its own timeline entry to the globe,
+// but the globe draws one. Two pins are the same event when they share a year and a place and
+//   - one label's words are all in the other's ("Jamestown" / "Jamestown founded"), or
+//   - the pair is listed here because the wording differs.
+const SAME_EVENT = [
+  ['Birth of the Buddha', 'Birthplace of the Buddha'],
+  ['Qin unifies China', 'First Emperor unites China'],
+  ['Baghdad founded', 'Round City of Baghdad'],
+  ['Siege of Jerusalem', 'Crusaders take Jerusalem'],
+  ['Da Gama at Calicut', 'Vasco da Gama lands'],
+  ['Haitian independence', 'Independence declared (1 Jan)'],
+  ['Hiroshima', 'Atomic bombing'],
+  ["People's Republic", 'PRC proclaimed'],
+  ['Battle of Gaugamela', 'Alexander defeats Darius III'],
+  ['Inchon landing', 'Incheon landing'],
+  ['Dien Bien Phu', 'Siege of Điện Biên Phủ'],
+  ['Battle of Tours', 'Charles Martel wins at Tours'],
+  ['Battle of Adwa', 'Menelik defeats Italy'],
+  ['Corinth destroyed', 'Mummius defeats the Achaeans'],
+  ['Alexandria the Furthest', 'Alexandria Eschate founded'],
+  ['Clovis baptised', 'Baptism of Clovis at Reims'],
+  ['Fall of Tenochtitlan', 'Fall (13 Aug 1521)'],
+  ['Batavia founded', 'Coen founds Batavia'],
+  ['Quebec founded', 'Champlain founds Quebec'],
+  ['Massalia founded', 'Phocaean Greeks found Massalia'],
+  ["Chang'an", 'Han capital founded'],
+  ['Battle of Dan-no-ura', 'Taira destroyed'],
+  ['Kamakura shogunate', 'Yoritomo shogun'],
+  ['Shanhai Pass', 'Qing enter China'],
+  ['Boxer Rebellion', 'Boxer siege'],
+  ['Rebellion of 1857', 'The rebellion begins'],
+  ['Alfred at Edington', 'Alfred defeats Guthrum'],
+  ['Nanzhao founded', 'Nanzhao united'],
+  ['Ayutthaya takes Angkor', 'Ayutthaya sacks Angkor'],
+  ['Vijaya falls', 'Lê Thánh Tông takes Vijaya'],
+  ['Mongols beaten at Bạch Đằng', 'Trần Hưng Đạo’s stakes'],
+  ['Capital moved to Thăng Long', 'Capital moves to Thăng Long'],
+  ['Ayutthaya destroyed', 'Ayutthaya burned'],
+  ['Triple Alliance', 'Tepanecs defeated'],
+  ['Isma’il beats the Saffarids', 'Amr captured by the Samanids'],
+  ['Shahi capital at Hund', 'Hindu Shahi capital Udabhandapura'],
+  ['Mahmud sacks Somnath', 'Mahmud sacks the temple'],
+  ['Lahore becomes the capital', 'Last Ghaznavid capital'],
+  ['Last Ghaznavid deposed', 'Ghurids take Lahore'],
+  ['Isfahan falls to Mahmud', 'The Afghans take Isfahan'],
+  ['Kublai at Dadu', 'Yuan capital'],
+  ['Enlightenment', 'The Buddha’s enlightenment'],
+  ['Boyer occupies the east', 'Boyer’s occupation begins'],
+  ['Toussaint occupies the east', 'Toussaint enters the city'],
+  ['Afonso I protests to Portugal', 'Afonso I protests the slave trade'],
+  ['Idris Alooma installs Nanda', 'Nanda of Mandara installed'],
+  ['Déby overthrows Habré, 1 December', 'Déby takes power'],
+  ['Sabun of Wadai sacks the capital', 'Sabun sacks Massenya'],
+  ['Battle of Nicopolis', 'Crusade crushed'],
+  ['Souli falls to Ali', 'Fall of Souli'],
+  ['Isma’il takes Taraz', 'Samanids take Taraz'],
+  ['Surrender at Dhaka', 'Victory Day surrender'],
+];
+const SMALL_WORDS = new Set(['the', 'of', 'at', 'in', 'a', 'an', 'and', 'to', 's', 'is', 'battle', 'siege', 'founded', 'begins', 'ends', 'first', 'second', 'third']);
+const wordsOf = (label) => label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const NEAR_DEG = 0.8;
 
+/** Are these two pins the same event told by two timelines? */
+export function isSameEvent(p, q) {
+  if (p.year !== q.year || Math.abs(p.lat - q.lat) > NEAR_DEG || Math.abs(p.lng - q.lng) * Math.cos((p.lat * Math.PI) / 180) > NEAR_DEG) return false;
+  if (SAME_EVENT.some(([a, b]) => (p.label === a && q.label === b) || (p.label === b && q.label === a))) return true;
+  const [a, b] = [wordsOf(p.label), wordsOf(q.label)];
+  const [few, many] = a.length <= b.length ? [a, b] : [b, a];
+  if (few.join(' ') === many.join(' ')) return true;
+  return few.some((w) => !SMALL_WORDS.has(w)) && few.every((w) => many.includes(w));
+}
 
+/** Rows of EVENT_PINS that repeat an earlier row's event: linked from timelines, not drawn again. */
+export const REPEAT_PINS = (() => {
+  const byYear = new Map();
+  EVENT_PINS.forEach((pin, i) => byYear.set(pin.year, [...(byYear.get(pin.year) || []), i]));
+  const repeats = new Set();
+  for (const rows of byYear.values()) {
+    rows.forEach((i, k) => {
+      if (rows.slice(0, k).some((j) => !repeats.has(j) && isSameEvent(EVENT_PINS[i], EVENT_PINS[j]))) repeats.add(i);
+    });
+  }
+  return repeats;
+})();

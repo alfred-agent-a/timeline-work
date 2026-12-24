@@ -469,6 +469,7 @@ function rebuildExtras() {
   const win = pinsMod.pinWindow(y);
   const out = [];
   pinsMod.EVENT_PINS.forEach((pin, i) => {
+    if (pinsMod.REPEAT_PINS.has(i)) return; // the same event is already drawn from another timeline
     const dy = Math.abs(pin.year - y);
     if (dy > win) return;
     let c = pinCandCache.get(i);
