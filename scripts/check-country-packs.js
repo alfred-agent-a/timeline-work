@@ -80,6 +80,7 @@ import { polandPolities, polandShapeFixes } from '../src/globe-pack-poland.js';
 import { russiaPolities, russiaShapeFixes } from '../src/globe-pack-russia.js';
 import { swedenPolities, swedenShapeFixes } from '../src/globe-pack-sweden.js';
 import { ukPolities, ukShapeFixes } from '../src/globe-pack-uk.js';
+import { francePolities, franceShapeFixes } from '../src/globe-pack-france.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -4922,8 +4923,108 @@ const PACKS = [
       remnants: [[1000, 'viking-age', 'dublin-fringe']],
     },
   },
+  {
+    // Day 116 — France: 15 pre-1815 polities on 19 Natural Earth metropolitan France pieces
+    // (18 shared-arc mainland pieces + Corsica). Drops viking-age::normandy and
+    // french-colonial::frankish-west (<=1814); notches holy-roman-empire, spanish-empire, and
+    // dutch-republic off French pieces; sets frankish-empire edgeGrace to 1; stops by 1813.
+    country: 'france',
+    polities: francePolities,
+    fixes: franceShapeFixes,
+    redrawn: {},
+    trimmed: ['holy-roman-empire', 'spanish-empire', 'dutch-republic'],
+    dropped: [['viking-age', 'normandy']],
+    fineLand: true,
+    capitals: [
+      ['kingdom-of-france', 844, 2.35, 48.86, 'Paris (West Francia)'],
+      ['kingdom-of-france', 987, 1.91, 47.90, 'Orléans (Hugh Capet)'],
+      ['kingdom-of-france', 1204, 1.10, 49.44, 'Rouen (Philip II)'],
+      ['kingdom-of-france', 1271, 1.44, 43.60, 'Toulouse (Languedoc union)'],
+      ['kingdom-of-france', 1481, 5.37, 43.30, 'Marseille (Provence union)'],
+      ['kingdom-of-france', 1532, -1.68, 48.11, 'Rennes (Brittany union)'],
+      ['kingdom-of-france', 1659, 2.90, 42.70, 'Perpignan (Treaty of the Pyrenees)'],
+      ['kingdom-of-france', 1678, 6.02, 47.24, 'Besançon (Franche-Comté)'],
+      ['kingdom-of-france', 1766, 6.18, 48.69, 'Nancy (Lorraine)'],
+      ['kingdom-of-france', 1768, 8.74, 41.92, 'Ajaccio (Corsica)'],
+      ['kingdom-of-france', 1804, 2.35, 48.86, 'Paris (First Empire)'],
+      ['duchy-of-brittany', 1213, -1.68, 48.11, 'Rennes (Brittany)'],
+      ['duchy-of-brittany', 1364, -1.55, 47.22, 'Nantes (Brittany)'],
+      ['duchy-of-normandy', 911, 1.10, 49.44, 'Rouen (Rollo)'],
+      ['duchy-of-normandy', 1066, -0.37, 49.18, 'Caen (William)'],
+      ['angevin-aquitaine', 1154, -0.58, 44.84, 'Bordeaux (Angevin Aquitaine)'],
+      ['angevin-aquitaine', 1154, -0.56, 47.47, 'Angers (Angevin Anjou)'],
+      ['angevin-aquitaine', 1419, 1.10, 49.44, 'Rouen (English Normandy)'],
+      ['county-of-toulouse', 1095, 1.44, 43.60, 'Toulouse (Occitania)'],
+      ['county-of-roussillon', 1172, 2.90, 42.70, 'Perpignan (Roussillon)'],
+      ['kingdom-of-navarre-bearn', 1290, -0.37, 43.30, 'Pau (Béarn)'],
+      ['duchy-of-burgundy', 1384, 5.04, 47.32, 'Dijon (Valois Burgundy)'],
+      ['duchy-of-burgundy', 1384, 3.06, 50.63, 'Lille (Burgundian Flanders)'],
+      ['franche-comte', 1493, 6.02, 47.24, 'Besançon (Franche-Comté)'],
+      ['spanish-artois-flanders', 1556, 3.06, 50.63, 'Lille (Spanish Artois)'],
+      ['duchy-of-lorraine', 1431, 6.18, 48.69, 'Nancy (Lorraine)'],
+      ['imperial-alsace', 1354, 7.75, 48.58, 'Strasbourg (Imperial Alsace)'],
+      ['kingdom-of-arles-provence', 933, 4.63, 43.68, 'Arles (Kingdom of Arles)'],
+      ['kingdom-of-arles-provence', 1246, 5.37, 43.30, 'Marseille (Provence)'],
+      ['duchy-of-savoy', 1416, 5.92, 45.57, 'Chambéry (Savoy)'],
+      ['genoese-corsica', 1284, 8.74, 41.92, 'Ajaccio (Genoese Corsica)'],
+    ],
+    on: {
+      845: ['kingdom-of-france', 'duchy-of-brittany', 'angevin-aquitaine', 'county-of-toulouse', 'county-of-roussillon', 'kingdom-of-navarre-bearn', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-arles-provence', 'duchy-of-savoy', 'genoese-corsica'],
+      1066: ['kingdom-of-france', 'duchy-of-brittany', 'duchy-of-normandy', 'angevin-aquitaine', 'county-of-toulouse', 'duchy-of-burgundy', 'franche-comte', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-arles-provence', 'duchy-of-savoy', 'genoese-corsica'],
+      1180: ['kingdom-of-france', 'duchy-of-brittany', 'duchy-of-normandy', 'angevin-aquitaine', 'county-of-toulouse', 'duchy-of-burgundy', 'franche-comte'],
+      1420: ['kingdom-of-france', 'duchy-of-brittany', 'angevin-aquitaine', 'duchy-of-burgundy', 'franche-comte', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-arles-provence', 'duchy-of-savoy', 'genoese-corsica'],
+      1550: ['kingdom-of-france', 'county-of-roussillon', 'kingdom-of-navarre-bearn', 'franche-comte', 'spanish-artois-flanders', 'duchy-of-lorraine', 'imperial-alsace', 'duchy-of-savoy', 'genoese-corsica'],
+      1680: ['kingdom-of-france', 'duchy-of-lorraine', 'duchy-of-savoy', 'genoese-corsica'],
+      1780: ['kingdom-of-france', 'duchy-of-savoy'],
+      1810: ['kingdom-of-france'],
+    },
+    gone: {
+      840: francePolities.map((e) => e.id),
+      1205: ['duchy-of-normandy'],
+      1272: ['county-of-toulouse'],
+      1454: ['angevin-aquitaine'],
+      1478: ['duchy-of-burgundy'],
+      1482: ['kingdom-of-arles-provence'],
+      1533: ['duchy-of-brittany'],
+      1621: ['kingdom-of-navarre-bearn'],
+      1649: ['imperial-alsace'],
+      1660: ['county-of-roussillon'],
+      1679: ['franche-comte', 'spanish-artois-flanders'],
+      1767: ['duchy-of-lorraine'],
+      1769: ['genoese-corsica'],
+      1793: ['duchy-of-savoy'],
+      1815: francePolities.map((e) => e.id),
+    },
+    absent: [
+      ['angevin-aquitaine', 1450, 'normandy'],
+      ['french-colonial', 1750, 'frankish-west'],
+      ['french-colonial', 1800, 'frankish-west'],
+      ['viking-age', 950, 'normandy'],
+    ],
+    present: [
+      ['angevin-aquitaine', 1420, 'normandy'],
+      ['duchy-of-burgundy', 1420, 'flanders'],
+      ['kingdom-of-france', 1650, 'alsace'],
+      ['kingdom-of-france', 1780, 'corsica'],
+      ['kingdom-of-france', 1810, 'france'],
+    ],
+    notOver: [
+      ['viking-age', 950, 1.10, 49.44, 'Rouen (Duchy of Normandy pack)'],
+      ['french-colonial', 1750, 2.35, 48.86, 'Paris (Kingdom of France pack)'],
+      ['holy-roman-empire', 1050, 7.75, 48.58, 'Strasbourg (Imperial Alsace pack)'],
+      ['holy-roman-empire', 1250, 6.18, 48.69, 'Nancy (Duchy of Lorraine pack)'],
+      ['spanish-empire', 1600, 2.90, 42.70, 'Perpignan (County of Roussillon pack)'],
+      ['dutch-republic', 1650, 3.06, 50.63, 'Lille (Spanish Artois pack)'],
+    ],
+    noOverlap: {
+      from: 845,
+      to: 1813,
+      box: [-5.2, 41.3, 9.6, 51.1],
+      planar: true,
+      with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'spanish-empire', 'dutch-republic', 'french-colonial'],
+    },
+  },
 ];
-
 
 // A shape another pack extended may also link a later pack's items (Day 75: the Karakhanids link
 // kg-karakhanids), so links may resolve in any country file.
