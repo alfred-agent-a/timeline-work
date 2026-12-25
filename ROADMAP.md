@@ -1982,6 +1982,16 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 125 — Inland Africa, with looked-up dates — merged
+
+- **65 African states added, 1200–1911** (`scripts/africa-states.mjs`): Sennar, Darfur, Futa Jallon, the Mossi kingdoms, Kong, Bunyoro, the Azande and Mangbetu, Maravi, Rozvi, Lozi, Merina and more. Outlines are built from modern districts; every state's seat must fall inside its outline.
+- **African states no longer end in 1815.** 24 older ones (Benin, Luba, Lunda, Wadai…) and the new ones carry `lastsTo`, the year they really ended, and are drawn on top of colonial claims until then.
+- **Dates checked.** Every new date was compared with published lists; those not found are marked `?` and shown as conjectural. About 25 dates in `globe-nations-head-start.js` were corrected (Río de la Plata 1776, New Granada 1739, the Cape's British years 1795–1803, Etruria 1801–07, the Saudi state's growth…). Its header lists what is still unchecked.
+- **Wrong claims removed:** a Portuguese block from Senegal to Ivory Coast (now the posts round Cacheu and Bissau); Darfur inside Egyptian Sudan before 1874; the whole of Madagascar as Merina from 1817. Mali, Songhai, Ethiopia and Buganda no longer cover neighbours they didn't rule.
+- **States built from real geography keep more of their colour** near the edge, so small ones can be seen.
+- **Share of land inside a state on this globe:** 24% in 1600, 50% in 1750, 75% in 1814, 80% in 1815, 99% in 1900.
+- **Still open:** Darfur 1898–1916 (Ali Dinar), the Swahili towns after 1815, Samori's wars, the Hehe, Chokwe and other 19th-century states, and the unchecked dates.
+
 #### Day 124 — From empires to nations without the jump — merged
 
 - **Bug fixed: 1814 was nearly blank.** The country packs stop at 1813 and nations start in 1815. 1814 now keeps 1813's shapes, and a check fails if any year from 1806 to 1815 empties the map.

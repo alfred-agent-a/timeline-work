@@ -216,8 +216,11 @@ export function getActiveNationsAtYear(year) {
 /** Schematic polities stop at the handoff year so empires never double-paint over nations. */
 export function isSupersededByNations(entity, year) {
   if (!entity || entity.type === 'people' || entity.type === 'presence' || entity.type === 'nation' || entity.type === 'indigenous') return false;
-  return Math.round(Number(year)) >= NATIONS_HANDOFF_YEAR;
+  const y = Math.round(Number(year));
+  // Day 125: African states that outlived 1815 stay until they really ended (globe-pack-africa-states.js).
+  return y >= NATIONS_HANDOFF_YEAR && !(y < entity.lastsTo);
 }
+const LASTS_TO = new Map(spatialEntities.filter((e) => e.lastsTo).map((e) => [e.id, e.lastsTo]));
 
 /** Day 124: the country packs stop at 1813 and nations start in 1815; 1814 (once blank) keeps 1813's shapes. */
 const handDrawnYear = (y) => (y === NATIONS_HANDOFF_YEAR - 1 ? y - 1 : y);
@@ -511,6 +514,7 @@ export function getGlobePolygonFeatures(year, { hidePolities = false, fineShapes
     return [...getNationPolygonFeatures(y, fineShapes), ...drawn];
   }
   const kept = [];
+  const lasting = [];
   const indigenous = [];
   for (const f of schematic) {
     // Day 60: Indigenous nations keep full colour after 1815 (removals, reservations, Mapuche).
@@ -518,14 +522,20 @@ export function getGlobePolygonFeatures(year, { hidePolities = false, fineShapes
       indigenous.push(f);
       continue;
     }
-    if (f.entityType !== 'people' && f.entityType !== 'presence') continue;
+    if (f.entityType !== 'people' && f.entityType !== 'presence') {
+      if (y < LASTS_TO.get(f.entityId)) {
+        f.opacity = Math.min(0.56, f.opacity * 1.3); // the strength it had in 1814
+        lasting.push(f);
+      }
+      continue;
+    }
     // Day 40: with Polities / Nations switched off, peoples and presence come back to full
     // strength and their own band, so they can be tapped on land again.
     kept.push(hidePolities ? f : dimmedForNationsEra(f, y));
   }
   if (hidePolities) return [...kept, ...indigenous];
   // Indigenous on top of nations so Removal / reservation shapes stay visible over US/Chile fills.
-  return [...kept, ...getNationPolygonFeatures(y, fineShapes), ...indigenous];
+  return [...kept, ...getNationPolygonFeatures(y, fineShapes), ...lasting, ...indigenous];
 }
 
 /**

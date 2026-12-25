@@ -5111,7 +5111,7 @@ for (const pack of chosen) {
   for (const e of pack.polities) {
     if (byId.get(e.id) !== e) fail(`${e.id} not wired into spatialEntities`);
     for (const o of e.overlays) {
-      if (o.year > 1815) fail(`${e.id} has a keyframe after 1815 (${o.year})`);
+      if (o.year > 1815 && !(o.year < e.lastsTo)) fail(`${e.id} has a keyframe after 1815 (${o.year})`);
       for (const r of o.regions) {
         // Day 106: the Egypt pack marks intentional gap years with an undrawable
         // 'egypt-pack-gap' region (no ring) because the schema needs >= 1 region.
@@ -5168,7 +5168,11 @@ for (const pack of chosen) {
   }
   for (const [y, ids] of Object.entries(pack.gone)) {
     const on = new Set(activeAt(y).map((a) => a.entity.id));
-    for (const id of ids) if (on.has(id)) fail(`${id} should be gone by ${y}`);
+    for (const id of ids) {
+      // Day 125: African states that outlived 1815 go in their real last year instead.
+      const end = Number(y) >= 1815 && spatialEntities.find((e) => e.id === id)?.lastsTo;
+      if (end && end > y ? !on.has(id) || activeAt(end + 1).some((a) => a.entity.id === id) : on.has(id)) fail(`${id} should be gone by ${end || y}`);
+    }
   }
   const regionOn = (id, y, rid) => featuresOf(new Set([id]), y).some((f) => f.regionId === rid);
   for (const [id, y, rid] of pack.absent) if (regionOn(id, y, rid)) fail(`${id} ${rid} should not be drawn in ${y}`);

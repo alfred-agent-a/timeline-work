@@ -9,10 +9,15 @@
  *   - `shapeYear` picks the outline (1815 unless given).
  *   - `hides` lists hand-drawn shapes ("entity/region" or "entity/*") this one replaces meanwhile.
  * Hand-drawn shapes that stay are drawn on top, so Napoleon's conquests still cover these.
+ *
+ * Day 125: dates checked against Wikipedia's pages and lists (24 December 2026) for Bavaria, Hanover, Saxony,
+ * Holland, Tuscany, Parma, Lucca, Naples, Sardinia, Algiers, Oman, the Saudi state, Kuwait, Bahrain, Siam,
+ * Timor, Mauritius, the Cape, Spanish South America, Brazil, the Guianas, Rupert's Land, Trinidad and the
+ * Bahamas. NOT yet checked: Switzerland, the small German states, Spain and Portugal 1640, Yemen, Bhutan,
+ * Sikkim, Cambodia, Johor, Rwanda's extent, Australia, Hawaii, Puerto Rico.
  */
 const col = (owner, extra = {}) => ({ kind: 'colony', owner, ...extra });
 const vas = (owner, extra = {}) => ({ kind: 'vassal', owner, ...extra });
-const SPANISH_AMERICA = ['spanish-empire/andes', 'spanish-empire/southern-cone', 'colonial-americas/andes-coast'];
 
 export const HEAD_START_FROM = 1501;
 
@@ -22,7 +27,7 @@ export const HEAD_START = [
   ['bavaria', [[1506, 'Duchy of Bavaria'], [1623, 'Electorate of Bavaria'], [1806, 'Kingdom of Bavaria']]],
   ['wurttemberg-baden', [[1501, 'Württemberg and Baden']]],
   ['saxony', [[1501, 'Electorate of Saxony'], [1806, 'Kingdom of Saxony']]],
-  ['hanover', [[1501, 'Brunswick-Lüneburg lands'], [1692, 'Electorate of Hanover']]],
+  ['hanover', [[1501, 'Brunswick-Lüneburg lands'], [1692, 'Electorate of Hanover'], [1807, 'Hanover (under Napoleon)', col('france')], [1814, 'Kingdom of Hanover']]],
   ['hessian-states', [[1501, 'Hessian lands']]],
   ['thuringian-states', [[1501, 'Thuringian duchies']]],
   ['mecklenburg', [[1501, 'Mecklenburg']]],
@@ -48,18 +53,18 @@ export const HEAD_START = [
   // Italy
   ['two-sicilies', [[1504, 'Naples and Sicily (Spanish)', col('spain')], [1714, 'Naples and Sicily (Habsburg)', col('austria-hungary')], [1735, 'Kingdoms of Naples and Sicily']]],
   ['papal-states', [[1501, 'Papal States']]],
-  ['tuscany', [[1532, 'Duchy of Florence'], [1569, 'Grand Duchy of Tuscany']]],
+  ['tuscany', [[1532, 'Duchy of Florence'], [1569, 'Grand Duchy of Tuscany'], [1801, 'Kingdom of Etruria (Tuscany)'], [1807, 'Tuscany (annexed by France)', col('france')], [1814, 'Grand Duchy of Tuscany']]],
   ['modena', [[1501, 'Duchy of Modena']]],
-  ['parma', [[1545, 'Duchy of Parma']]],
-  ['lucca', [[1501, 'Republic of Lucca']]],
+  ['parma', [[1545, 'Duchy of Parma'], [1802, 'Parma (under France)', col('france')], [1814, 'Duchy of Parma']]],
+  ['lucca', [[1501, 'Republic of Lucca'], [1805, 'Lucca (under Napoleon)', col('france')]]],
   ['italy', [[1720, 'Kingdom of Sardinia (Piedmont-Sardinia)']]],
   // Ottoman world and Arabia
   ['ottoman-empire', [[1792, 'Ottoman Empire']], { hides: ['ottoman-empire/*'] }],
   ['egypt', [[1792, 'Egypt (Ottoman)', vas('ottoman-empire')]], { to: 1805 }],
-  ['algeria', [[1525, 'Regency of Algiers', vas('ottoman-empire')]]],
+  ['algeria', [[1516, 'Regency of Algiers', vas('ottoman-empire')]]],
   ['tunisia', [[1757, 'Beylik of Tunis', vas('ottoman-empire')]]],
-  ['saudi-arabia', [[1790, 'Emirate of Diriyah (First Saudi State)']]],
-  ['oman', [[1750, 'Oman']]],
+  ['saudi-arabia', [[1773, 'Emirate of Diriyah (First Saudi State)', { shapeYear: 1880, note: 'Riyadh fell to it in 1773.' }], [1803, 'Emirate of Diriyah (First Saudi State)', { note: 'It also held the Hejaz for some years after 1803.' }]]],
+  ['oman', [[1624, 'Oman (Yaruba Imamate)'], [1749, 'Oman (Al Busaid)']]],
   ['yemen', [[1636, 'Zaydi Imamate of Yemen']]],
   ['kuwait', [[1752, 'Sheikhdom of Kuwait']]],
   ['bahrain', [[1783, 'Bahrain (Al Khalifa)']]],
@@ -80,29 +85,29 @@ export const HEAD_START = [
   ['burundi', [[1680, 'Kingdom of Burundi']]],
   ['rwanda', [[1650, 'Kingdom of Rwanda']]],
   ['uganda', [[1810, 'Kingdom of Buganda']]],
-  ['eswatini', [[1750, 'Kingdom of Swaziland']]],
-  ['south-africa', [[1780, 'Dutch Cape Colony', col('netherlands')], [1806, 'Cape Colony (British)', col('uk')]], { hides: ['british-empire/south-africa'] }],
-  ['mauritius', [[1721, 'Isle de France (French)', col('france')], [1810, 'Mauritius (British)', col('uk')]]],
+  ['eswatini', [[1745, 'Kingdom of Swaziland']]],
+  ['south-africa', [[1780, 'Dutch Cape Colony', col('netherlands')], [1795, 'Cape Colony (British)', col('uk')], [1803, 'Cape Colony (Batavian Republic)', col('netherlands')], [1806, 'Cape Colony (British)', col('uk')]], { hides: ['british-empire/south-africa'] }],
+  ['mauritius', [[1715, 'Isle de France (French)', col('france')], [1810, 'Mauritius (British)', col('uk')]]],
   // The Americas
   ['brazil', [[1750, 'Portuguese Brazil', col('portugal', { note: 'The Treaty of Madrid (1750) drew borders close to today’s; the interior was mostly Indigenous land.' })]], { hides: ['colonial-americas/brazil-coast', 'portuguese-empire/brazil-coast'] }],
   ['venezuela', [[1777, 'Venezuela (Spanish)', col('spain')]]],
-  ['colombia', [[1777, 'New Granada (Spanish)', col('spain')]]],
-  ['ecuador', [[1777, 'Quito (Spanish)', col('spain')]]],
-  ['peru', [[1777, 'Viceroyalty of Peru (Spanish)', col('spain')]], { hides: SPANISH_AMERICA }],
-  ['bolivia', [[1777, 'Upper Peru (Spanish)', col('spain')]]],
-  ['chile', [[1777, 'Captaincy General of Chile (Spanish)', col('spain')]]],
-  ['argentina', [[1777, 'Río de la Plata (Spanish)', col('spain')], [1810, 'United Provinces of the Río de la Plata']]],
-  ['paraguay', [[1777, 'Paraguay (Spanish)', col('spain')], [1811, 'Paraguay']]],
-  ['uruguay', [[1777, 'Banda Oriental (Spanish)', col('spain')], [1811, 'Banda Oriental (Artigas)']]],
+  ['colombia', [[1739, 'New Granada (Spanish)', col('spain')]]],
+  ['ecuador', [[1739, 'Quito (Spanish, New Granada)', col('spain')]]],
+  ['peru', [[1739, 'Viceroyalty of Peru (Spanish)', col('spain')]], { hides: ['spanish-empire/andes', 'colonial-americas/andes-coast'] }],
+  ['bolivia', [[1739, 'Upper Peru (Spanish, under Lima)', col('spain')], [1776, 'Upper Peru (Spanish, Río de la Plata)', col('spain')]]],
+  ['chile', [[1776, 'Chile (Spanish, under Peru)', col('spain')], [1789, 'Captaincy General of Chile (Spanish)', col('spain')]]],
+  ['argentina', [[1776, 'Río de la Plata (Spanish)', col('spain')], [1810, 'United Provinces of the Río de la Plata']], { hides: ['spanish-empire/southern-cone'] }],
+  ['paraguay', [[1776, 'Paraguay (Spanish)', col('spain')], [1811, 'Paraguay']]],
+  ['uruguay', [[1776, 'Banda Oriental (Spanish)', col('spain')], [1811, 'Banda Oriental (Artigas)']]],
   ['central-america', [[1777, 'Captaincy General of Guatemala (Spanish)', col('spain')]], { hides: ['spanish-guatemala/*'] }],
   ['mexico', [[1777, 'New Spain (Spanish)', col('spain')]], { hides: ['spanish-new-spain/*', 'spanish-borderlands/*'] }],
   ['puerto-rico', [[1508, 'Puerto Rico (Spanish)', col('spain')]]],
-  ['guyana', [[1750, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1803, 'British Guiana', col('uk')]]],
-  ['suriname', [[1750, 'Surinam (Dutch)', col('netherlands')]]],
+  ['guyana', [[1750, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1781, 'Guiana (British-occupied)', col('uk')], [1782, 'Guiana (French-occupied)', col('france')], [1784, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1796, 'Guiana (British-occupied)', col('uk')], [1802, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1803, 'British Guiana', col('uk')]]],
+  ['suriname', [[1667, 'Surinam (Dutch)', col('netherlands')]]],
   ['french-guiana', [[1750, 'French Guiana', col('france')], [1809, 'French Guiana (Portuguese-occupied)', col('portugal')]]],
   ['ruperts-land', [[1763, 'Rupert’s Land (Hudson’s Bay Company)', col('uk', { note: 'Claimed by royal charter in 1670; in practice a few trading posts on Indigenous land.' })]], { hides: ['hudsons-bay-company/*'] }],
   ['trinidad', [[1530, 'Trinidad (Spanish)', col('spain')], [1797, 'Trinidad and Tobago (British)', col('uk')]]],
-  ['bahamas', [[1718, 'Bahamas (British)', col('uk')]]],
+  ['bahamas', [[1648, 'Bahamas (English, later British)', col('uk')]]],
   // Pacific
   ['australia', [[1788, 'New South Wales (British claim)', col('uk', { note: 'The claim of 1788 covered the eastern part of the continent; actual settlement was Sydney and its surroundings.' })]]],
   ['hawaii', [[1795, 'Kingdom of Hawaii']]],

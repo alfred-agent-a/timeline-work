@@ -410,6 +410,12 @@
             "$ref": "#/definitions/source"
           }
         },
+        "lastsTo": {
+          "type": "integer",
+          "minimum": 1815,
+          "maximum": 2025,
+          "description": "Day 125: first year without this state, when it outlived the 1815 hand-over to the nations layer."
+        },
         "edgeGrace": {
           "type": "number",
           "minimum": 1,

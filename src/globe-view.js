@@ -853,6 +853,9 @@ const FEATHER_STYLE = {
   glow: { width: 5.5 },
   approximate: { mul: 1, min: 0.3 },
   conjectural: { mul: 1.8, min: 0.12 },
+  // Day 125: states built from real geography are small and keep most of their colour.
+  'state-approximate': { mul: 0.6, min: 0.65 },
+  'state-conjectural': { mul: 1, min: 0.45 },
   // Lidar-mapped shapes are small: fade them less, or they vanish.
   'presence-approximate': { mul: 1, min: 0.55 },
   'presence-conjectural': { mul: 1.4, min: 0.4 },
@@ -911,7 +914,8 @@ function featherModeFor(d) {
   if (isGlow(d)) return 'glow';
   const c = featureConfidence(d);
   if (c !== 'approximate' && c !== 'conjectural') return null;
-  return layer === 'presence' ? `presence-${c}` : c;
+  if (layer === 'presence') return `presence-${c}`;
+  return (d?.approximation || d?.properties?.approximation) === 'simplified' ? `state-${c}` : c;
 }
 
 /** Edge style: solid / dotted (conjectural) / longdash (approximate nations). */
