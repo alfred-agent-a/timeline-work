@@ -67,7 +67,7 @@ function knots(ring) {
 
 const KM2 = 12364;
 /** Towns the pack checks ask about that are not on the globe's own list. */
-const MORE_TOWNS = [[39.03, 36.87], [44.4, 32.03], [58.2, 37.96], [120.96, 14.62], [83.28, 27.47], [-76.65, 37.41], [-4.28, 31.28], [6.73, 7.11], [-95, 34]];
+const MORE_TOWNS = [[39.03, 36.87], [44.4, 32.03], [58.2, 37.96], [120.96, 14.62], [83.28, 27.47], [-76.65, 37.41], [-4.28, 31.28], [6.73, 7.11], [-95, 34], [28.2, 36.4], [18.22, 42.58], [18.69, 45.55], [16.2, 44.04], [-73.97, 40.78]];
 const TOWNS = [...CITIES.map((c) => [c.lng, c.lat]), ...MORE_TOWNS.map(([x, y]) => [x, y, true])];
 
 export function ringKm2(ring) {
@@ -92,14 +92,17 @@ export function createLandFit(topo) {
   // Towns settle close calls: a cell whose town lies inside the sketch goes with it more easily, and the other way round.
   const towns = new Map();
   for (const [x, y, must] of TOWNS) {
-    const c = cellAt[row(y) * W + wrap(Math.floor((x + 180) / STEP))];
+    // Ports can sit a pixel or two off the simplified coast.
+    let c = -1;
+    for (let d = 0; d <= 3 && c < 0; d++) for (let i = -d; i <= d && c < 0; i++) for (let j = -d; j <= d && c < 0; j++) c = cellAt[(row(y) + j) * W + wrap(Math.floor((x + 180) / STEP) + i)] ?? -1;
     if (c >= 0) towns.set(c, [...(towns.get(c) || []), [x, y, must]]);
   }
   const wants = (c, ring, holes) => {
     const t = towns.get(c);
     if (!t) return 0.5;
     const inside = t.filter(([x, y]) => inRing(ring, x, y) && !holes.some((h) => inRing(h, x, y))).length / t.length;
-    if (inside > 0 && t.some((p) => p[2])) return 0.02;
+    const must = t.filter((p) => p[2]);
+    if (must.length) return must.every(([x, y]) => inRing(ring, x, y) && !holes.some((h) => inRing(h, x, y))) ? 0.02 : 1.01;
     return inside === 1 ? 0.2 : inside === 0 ? 0.8 : 0.5;
   };
   const isLand = (x, y) => cellAt[row(y) * W + wrap(Math.floor((x + 180) / STEP))] >= 0;
@@ -190,6 +193,7 @@ export function createLandFit(topo) {
   };
   const pieces = (polys, minHole = 1500) => untie(polys)
     .map((p) => ({ ring: ensureClockwise(p[0]), holes: p.slice(1).filter((h) => ringKm2(h) > minHole), km2: ringKm2(p[0]) }))
+    .filter((p, i, l) => l.length === 1 || p.km2 > 20)
     .sort((a, b) => b.km2 - a.km2);
   const mergedCache = new Map();
   const whole = new WeakSet(); // outlines made of whole cells: these never overlap each other
@@ -213,7 +217,14 @@ export function createLandFit(topo) {
       all += chosen ? cellPx[c] : k;
     }
     if (!land) return null;
-    if (hit / all >= 0.72 && list.length) return { key: `c${list.join()}`, list, parts: fromCells(list) };
+    if (hit / all >= 0.72 && list.length) {
+      const parts = fromCells(list);
+      // A port on an islet the cells leave out (New Amsterdam).
+      const lost = TOWNS.filter(([x, y, must]) => must && inRing(ring, x, y) && !parts.some((p) => inRing(p.ring, x, y)));
+      if (!lost.length) return { key: `c${list.join()}`, list, parts };
+      const polys = clipping.union(parts.map((p) => [p.ring, ...p.holes]), ...lost.map(([x, y]) => [round(Array.from({ length: 13 }, (_, i) => [x + 0.12 * Math.cos((i * Math.PI) / 6), y - 0.1 * Math.sin((i * Math.PI) / 6)]))]));
+      return { key: `c${list.join()}+${lost.join()}`, list, parts: pieces(polys.map((p) => p.map(round))) };
+    }
     const touched = [...n.keys()].filter((c) => !taken.has(c));
     if (!touched.length) return null;
     const around = feature(topo, mergeArcs(topo, touched.map((c) => geoms[c]))).geometry.coordinates;
@@ -222,14 +233,20 @@ export function createLandFit(topo) {
     if (holes.length) polys = clipping.difference(polys, holes.map((h) => [h]));
     polys = polys.map((p) => p.map(round));
     // A port can stand just off the simplified coast: give it its own bit of shore.
-    if (ringKm2(ring) < 80000) {
-      for (const [x, y] of TOWNS) {
-        if (!inRing(bent, x, y) || polys.some((p) => inRing(p[0], x, y)) || holes.some((h) => inRing(h, x, y))) continue;
-        polys = clipping.union(polys, [[...Array.from({ length: 13 }, (_, i) => [x + 0.09 * Math.cos((i * Math.PI) / 6), y - 0.08 * Math.sin((i * Math.PI) / 6)])]]);
+    {
+      const small = ringKm2(ring) < 80000;
+      for (const [x, y, must] of TOWNS) {
+        const disc = (r) => [[...Array.from({ length: 13 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 6), y - 0.9 * r * Math.sin((i * Math.PI) / 6)])]];
+        if (must && !inRing(ring, x, y) && polys.some((p) => inRing(p[0], x, y) && !p.slice(1).some((h) => inRing(h, x, y)))) {
+          polys = clipping.difference(polys, disc(0.14));
+          continue;
+        }
+        if (!(must || small) || !inRing(ring, x, y) || polys.some((p) => inRing(p[0], x, y)) || holes.some((h) => inRing(h, x, y))) continue;
+        polys = clipping.union(polys, disc(0.09));
       }
       polys = polys.map((p) => p.map(round));
     }
-    const parts = pieces(polys).filter((p) => p.ring.length > 4);
+    const parts = pieces(polys, 2).filter((p) => p.ring.length > 4);
     return parts.length ? { key: `r${bent.join()}`, list: [], parts } : null;
   }
   return { cover, straight, wind, fit, isLand, pieces, round, whole };
@@ -243,12 +260,16 @@ export function isRough(land, ring, holes) {
   const km2 = ringKm2(ring);
   if (km2 < 400) return false;
   if (seaShare > 0.12 && sea > 12) return true;
+  if (seaShare > 0.035 && sea > 60) return true;
+  if (max > 4.6) return true;
   if (ring.length <= 45 && (max > 1.6 || sum > 5 || (seaShare > 0.08 && sea > 4))) return true;
   return sum > 9 && ring.length < 130;
 }
 
 /** Provinces that share long borders without sharing their corners: bending would make them overlap. */
-const NO_BEND = new Set(['british-north-america', 'hudsons-bay-company', 'new-france', 'new-south-wales']);
+const NO_BEND = new Set(['new-south-wales', 'ethiopian-empire']);
+/** Egypt's borders with Libya and Sudan are straight in the district data the packs use. */
+const REALLY_STRAIGHT = /egypt|^(ayyubid|mamluk|fatimid|tulunid|ikhshidid|roman-empire|ottoman-empire)/;
 const HANDS_OFF = new Set(['people', 'presence', 'nation']);
 /** Still drawn beside the nations layer after 1815. */
 const lives = (e) => Boolean(e.lastsTo) || e.type === 'indigenous';
@@ -258,7 +279,6 @@ export const fittedBaseId = base;
 export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
   const land = createLandFit(topo);
   const stats = { fitted: 0, bent: 0, regions: new Set() };
-  const bentStates = new Set();
   const sketches = []; // [entity id, year, regions as sketched], for clearNeighbours
   for (const e of spatialEntities) {
     if (HANDS_OFF.has(e.type)) continue;
@@ -275,21 +295,24 @@ export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
     for (const m of sketched) for (const [id, v] of m) if (!rough.has(id) && isRough(land, v.ring, v.holes)) rough.add(id);
     let bent = false;
     const bend = (o) => NO_BEND.has(e.id) ? o : ({ ...o, regions: o.regions.map((r) => {
-      if (typeof r === 'string' || !r.ring || rough.has(r.id) || land.straight(r.ring, 1.6).max < 1.6) return r;
+      if (typeof r === 'string' || !r.ring || rough.has(r.id) || land.straight(r.ring, 3).max < 3) return r;
       stats.bent += 1;
       bent = true;
-      return { ...r, ring: land.wind(r.ring, 1.6) };
+      return { ...r, ring: land.wind(r.ring, 3) };
     }) });
     if (!rough.size) {
       const next = e.overlays.map(bend);
       if (bent) {
         e.overlays = next;
-        bentStates.add(e);
       }
       continue;
     }
     for (const id of rough) stats.regions.add(`${e.id}/${id}`);
     e.fitted = true;
+    // Whole outlines fade in place, so keep the fade short: the state wasn't there twenty years early.
+    e.edgeGrace = Math.min(Number(e.edgeGrace) || 20, 4);
+    // A few district borders are long parallels or cuts (60° N in Canada): bend those too, but not Egypt's real ones.
+    const soften = (r) => (REALLY_STRAIGHT.test(e.id) || land.straight(r, 4.4).max < 4.4 ? r : land.wind(r, 4));
     /** The state at one moment: original outlines in, fitted regions out. */
     const settle = (m, o) => {
       if (!m.size) return { o, key: `none${o.year}` }; // an intentional gap
@@ -300,14 +323,21 @@ export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
       const keys = [];
       for (const [id, v] of [...m].sort((a, b) => rough.has(a[0]) - rough.has(b[0]))) {
         if (!rough.has(id)) {
-          const ring = land.straight(v.ring, 1.6).max >= 1.6 ? land.wind(v.ring, 1.6) : v.ring;
+          const ring = land.straight(v.ring, 3).max >= 3 ? land.wind(v.ring, 3) : v.ring;
           regions.push({ ...v.meta, ring });
           cutBefore.push(ring);
           keys.push(`${id}:${ring.length}:${ring[0]}:${ring[ring.length >> 1]}`);
           continue;
         }
         let f = land.fit(v.ring, v.holes, taken);
-        if (!f) continue;
+        if (!f) {
+          // A foothold too small for the grid (Goa): keep the sketch.
+          if (ringKm2(v.ring) < 20000) {
+            regions.push({ ...v.meta, ring: v.ring });
+            keys.push(`${id}:sketch`);
+          }
+          continue;
+        }
         // Two regions of one state never overlap.
         const met = f.list.length ? cutBefore : [...cutBefore, ...cellsBefore];
         if (met.some((p) => f.parts.some((q) => meet(boxOf(p), boxOf(q.ring))))) {
@@ -319,10 +349,10 @@ export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
         for (const c of f.list) taken.add(c);
         stats.fitted += 1;
         keys.push(`${id}:${f.key}`);
-        const min = Math.max(120, Math.min(1500, f.parts[0].km2 * 0.004));
+        const min = Math.max(120, Math.min(600, f.parts[0].km2 * 0.004));
         f.parts.filter((p, i) => i === 0 || p.km2 > min).slice(0, 40).forEach((p, i) => {
           const { ring: _r, holes: _h, ...meta } = v.meta;
-          regions.push({ ...meta, id: i ? `${id}~${i + 1}` : id, ring: p.ring, ...(p.holes.length ? { holes: p.holes.map((ring, k) => ({ id: `gap-${k + 1}`, name: 'Gap', ring })) } : {}) });
+          regions.push({ ...meta, id: i ? `${id}~${i + 1}` : id, ring: soften(p.ring), ...(p.holes.length ? { holes: p.holes.map((ring, k) => ({ id: `gap-${k + 1}`, name: 'Gap', ring })) } : {}) });
         });
       }
       // Too small for the cells (a town on an islet): keep the sketch rather than nothing.
@@ -378,14 +408,14 @@ export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
     const later = e.overlays.filter((o) => !frames.includes(o));
     e.overlays = [...out, ...later].sort((a, b) => a.year - b.year);
   }
-  clearNeighbours(spatialEntities, sketches, land, bentStates);
+  clearNeighbours(spatialEntities, sketches, land);
   // Each change takes one year: hold an outline until the year before the next one.
   for (const e of spatialEntities) {
     if (!e.fitted) continue;
     const look = (o) => o.regions.map((r) => (typeof r === 'string' ? r : `${r.id}:${r.ring?.length}:${r.ring?.[0]}:${r.ring?.[(r.ring?.length || 0) >> 1]}:${r.holes?.length || 0}`)).join();
     e.overlays = e.overlays.flatMap((o, i, l) => {
       const next = l[i + 1];
-      return next && next.year - o.year > 1 && (next.year <= 1815 || lives(e)) && look(next) !== look(o) ? [o, { ...o, year: next.year - 1 }] : [o];
+      return next && next.year - o.year > 1 && look(next) !== look(o) ? [o, { ...o, year: next.year - 1 }] : [o];
     });
   }
   return stats;
@@ -400,6 +430,29 @@ const inRing = (r, x, y) => {
   }
   return c;
 };
+/** The globe draws a long side as a great circle, not a straight line on the map: add the points in between. */
+const spheres = new WeakMap();
+function onSphere(ring) {
+  if (spheres.has(ring)) return spheres.get(ring);
+  const R = Math.PI / 180;
+  const vec = ([x, y]) => [Math.cos(y * R) * Math.cos(x * R), Math.cos(y * R) * Math.sin(x * R), Math.sin(y * R)];
+  const out = ring.flatMap((b, i) => {
+    const a = ring[i - 1];
+    if (!i || Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) < 0.5 || Math.max(Math.abs(a[0]), Math.abs(b[0])) > 179) return [b];
+    const [u, v] = [vec(a), vec(b)];
+    const w = Math.acos(Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]));
+    const n = Math.ceil(w / R / 0.25);
+    return Array.from({ length: n }, (_, k) => {
+      if (k === n - 1) return b;
+      const t = (k + 1) / n;
+      const [p, q] = [Math.sin((1 - t) * w) / Math.sin(w), Math.sin(t * w) / Math.sin(w)];
+      const [x, y, z] = [0, 1, 2].map((j) => p * u[j] + q * v[j]);
+      return [Math.round((Math.atan2(y, x) / R) * 1e4) / 1e4, Math.round((Math.asin(z) / R) * 1e4) / 1e4];
+    });
+  });
+  spheres.set(ring, out);
+  return out;
+}
 const boxOf = (r) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [999, 999, -999, -999]);
 const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
@@ -407,7 +460,7 @@ const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
  * A sketch that carefully left room for a neighbour (Morocco round Portuguese Ceuta) must still do so once fitted:
  * wherever a fitted state now covers land of another state that its sketch didn't cover, that land is cut out.
  */
-function clearNeighbours(spatialEntities, sketches, land, bent) {
+function clearNeighbours(spatialEntities, sketches, land) {
   const boxes = new Map();
   const box = (r) => boxes.get(r) || boxes.set(r, boxOf(r)).get(r);
   const points = new Map();
@@ -436,7 +489,12 @@ function clearNeighbours(spatialEntities, sketches, land, bent) {
     drawn.get(id).push([year, [...m.values()].map((v) => [v.ring, ...v.holes])]);
   }
   for (const l of drawn.values()) l.sort((a, b) => a[0] - b[0]);
-  const at = (id, year) => (drawn.get(id) || []).filter(([y]) => y <= year).pop()?.[1] || [];
+  const atCache = new Map();
+  const at = (id, year) => {
+    const k = `${id}@${year}`;
+    if (!atCache.has(k)) atCache.set(k, (drawn.get(id) || []).filter(([y]) => y <= year).pop()?.[1] || []);
+    return atCache.get(k);
+  };
   const states = spatialEntities.filter((e) => !HANDS_OFF.has(e.type) && e.overlays.length);
   const holesOfRegion = (r) => (r.holes || []).filter((h) => h?.ring).map((h) => h.ring);
   const memo = new Map();
@@ -447,7 +505,7 @@ function clearNeighbours(spatialEntities, sketches, land, bent) {
   };
   const all = new Map(states.map((g) => [g, spans(g)]));
   for (const e of states) {
-    if (!e.fitted && !bent.has(e)) continue;
+    if (!e.fitted) continue;
     const out = [];
     for (const { from, to, year } of all.get(e)) {
       const o = e.overlays.find((f) => f.year === year);
@@ -474,7 +532,7 @@ function clearNeighbours(spatialEntities, sketches, land, bent) {
             const theirs = at(g.id, Math.max(year, s.from));
             if (before.some((p) => share(p[0], theirs) >= 0.25)) continue; // their sketch covered us
             const inside = share(ring, mine.map((q) => [q.ring, ...holesOfRegion(q)]));
-            if (!inside && !ring.some(([x, y]) => mine.some((q) => { const b = box(q.ring); return x > b[0] && x < b[2] && y > b[1] && y < b[3] && inRing(q.ring, x, y); })) && !mine.some((q) => q.ring.some(([x, y]) => { const b = box(ring); return x > b[0] && x < b[2] && y > b[1] && y < b[3] && inRing(ring, x, y); }))) continue;
+            if (!inside && ring.length > 120 && !ring.some(([x, y]) => mine.some((q) => { const b = box(q.ring); return x > b[0] && x < b[2] && y > b[1] && y < b[3] && inRing(q.ring, x, y); })) && !mine.some((q) => q.ring.some(([x, y]) => { const b = box(ring); return x > b[0] && x < b[2] && y > b[1] && y < b[3] && inRing(ring, x, y); }))) continue;
             if (land.whole.has(ring) && mine.every((q) => land.whole.has(q.ring)) && inside < 0.03) continue;
             // A town-sized neighbour that is there most of the time is cut out throughout; others only while they are there.
             const [y0, y1] = [year, Math.max(year, (e.overlays.find((f) => f.year > year)?.year ?? year + 1) - 1)];
@@ -497,10 +555,10 @@ function clearNeighbours(spatialEntities, sketches, land, bent) {
           if (!near.length) return [r];
           let parts = memo.get(r.ring)?.find((m) => m.near.length === near.length && near.every((c, n) => c === m.near[n]))?.parts;
           if (!parts) {
-            parts = land.pieces(clipping.difference([r.ring, ...holesOfRegion(r)], near.map((c) => [c])).map((p) => p.map(land.round)), 2);
+            parts = land.pieces(clipping.difference([onSphere(r.ring), ...holesOfRegion(r)], near.map((c) => [onSphere(c)])).map((p) => p.map(land.round)), 2);
             memo.set(r.ring, [...(memo.get(r.ring) || []), { near, parts }]);
           }
-          return parts.filter((p, n) => n === 0 || p.km2 > 400).map((p, n) => {
+          return parts.filter((p, n) => n === 0 || p.km2 > 150).map((p, n) => {
             const { holes: _h, ...meta } = r;
             return { ...meta, id: n ? `${r.id.replace(/~\d+$/, '')}~${r.id.match(/~(\d+)$/)?.[1] || ''}0${n}` : r.id, ring: p.ring, ...(p.holes.length ? { holes: p.holes.map((ring, k) => ({ id: `gap-${k + 1}`, name: 'Gap', ring })) } : {}) };
           });
@@ -513,7 +571,10 @@ function clearNeighbours(spatialEntities, sketches, land, bent) {
       });
       // The next dated outline was built with a hold just before it; keep that hold's shape the same as ours.
     }
-    e.overlays = out;
+    // Steps that turned out to change nothing are dropped again; the dated outlines stay.
+    const same = (a, b) => a.regions.length === b.regions.length && a.regions.every((r, k) => r.id === b.regions[k].id && r.ring === b.regions[k].ring);
+    const dated = new Set(e.overlays.map((o) => o.year));
+    e.overlays = out.filter((o, i) => !i || i === out.length - 1 || dated.has(o.year) || !(same(o, out[i - 1]) && same(o, out[i + 1])));
     all.set(e, spans(e));
   }
 }

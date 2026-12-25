@@ -21,7 +21,7 @@ export function fitStatesCached(spatialEntities, { ringOf, holesOf }) {
     spatialEntities.forEach((e, i) => {
       if (!entities[i]) return;
       e.overlays = entities[i].overlays.map((o) => ({ ...o, regions: o.regions.map(open) }));
-      if (entities[i].fitted) e.fitted = true;
+      if (entities[i].fitted) Object.assign(e, { fitted: true, edgeGrace: entities[i].edgeGrace });
     });
     return;
   } catch {
@@ -37,7 +37,7 @@ export function fitStatesCached(spatialEntities, { ringOf, holesOf }) {
     return index.get(k);
   };
   const pack = (r) => (typeof r === 'string' ? r : { ...r, ...(r.ring ? { ring: keep(r.ring) } : {}), ...(r.holes ? { holes: r.holes.map((h) => (h?.ring ? { ...h, ring: keep(h.ring) } : h)) } : {}) });
-  const entities = spatialEntities.map((e, i) => (e.overlays === before[i] ? null : { fitted: e.fitted, overlays: e.overlays.map((o) => ({ ...o, regions: o.regions.map(pack) })) }));
+  const entities = spatialEntities.map((e, i) => (e.overlays === before[i] ? null : { fitted: e.fitted, edgeGrace: e.edgeGrace, overlays: e.overlays.map((o) => ({ ...o, regions: o.regions.map(pack) })) }));
   try {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });

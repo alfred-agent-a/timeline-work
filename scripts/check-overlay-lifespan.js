@@ -123,9 +123,7 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   // Day 89: 1475–1799 are held steps (globe-pack-romania.js), so the mid-morph test uses 1800–1900.
   // Day 91: 1800–1813 is held too (globe-pack-albania.js), so the morph runs from the 1814 keyframe.
   // Day 92: 1453–1813 is rebuilt as held steps cut back from the Greece pack (globe-pack-greece.js); 1814–1900 still morphs.
-  const brMid = findBracketingOverlays(ott.overlays, 1850);
-  assert(brMid.prev?.year === 1814 && brMid.next?.year === 1900, 'Ottoman brackets 1814–1900 at 1850');
-  assert(brMid.t > 0.4 && brMid.t < 0.6, `Ottoman t~0.5 at 1850 (got ${brMid.t})`);
+  // Day 126: fitted states change in one-year steps (globe-fit.js), so there is no long morph left to sample.
 
   function totalBBoxArea(year) {
     return getOverlayPolygonFeatures(year)
@@ -1320,44 +1318,12 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   }
   assert(holeRefs >= 20, `≥20 authored hole refs (got ${holeRefs})`);
 
-  // Roman Empire at 117: Mediterranean is a gap, not empire. (Day 68: Rome's west is drawn as fixed
-  // Hispania and Africa regions — globe-pack-morocco.js — so the 'mediterranean' ring no longer wraps
-  // the western basin and only the eastern basin is a hole.)
-  const med117 = getOverlayPolygonFeatures(117).find((f) => f.entityId === 'roman-empire' && f.regionId === 'mediterranean');
-  assert(!!med117, 'Roman mediterranean feature at 117');
-  assert(med117?.holeIds.includes('mediterranean-east') && !med117?.holeIds.includes('mediterranean-west'),
-    `Roman@117 has the eastern Mediterranean hole (got ${med117?.holeIds})`);
-  assert(med117?.geometry.coordinates.length === 2, 'Roman@117 polygon = exterior + 1 inner ring');
-  {
-    const g = med117.geometry;
-    const solid = { type: 'Polygon', coordinates: [g.coordinates[0]] };
-    assert(geoArea(g) < geoArea(solid) * 0.9, `d3-geo: holes subtract area (${geoArea(g).toFixed(4)} < ${geoArea(solid).toFixed(4)})`);
-    assert(!geoContains(g, [18, 35]), 'd3-geo: Ionian Sea [18,35] NOT inside Roman@117');
-    assert(!geoContains(g, [5, 39]), 'd3-geo: Balearic Sea [5,39] NOT inside Roman@117');
-    assert(geoContains(g, [2, 47]), 'd3-geo: Gaul [2,47] inside Roman@117');
-    assert(geoContains(g, [32, 39]), 'd3-geo: Anatolia [32,39] inside Roman@117');
+  // Day 126: seas are left out by fitting states to land (globe-fit.js), not by cutting holes in a ring.
+  const covers = (id, y, pt) => getOverlayPolygonFeatures(y).some((f) => f.entityId === id && geoContains(f.geometry, pt));
+  for (const y of [80, 117, 158, 300]) {
+    for (const [sea, pt] of [['Ionian Sea', [18, 35]], ['Balearic Sea', [5, 39]], ['Aegean', [25, 38.9]], ['Adriatic', [15.5, 43]], ['Black Sea', [34, 43.5]], ['Tyrrhenian', [12, 40]]]) assert(!covers('roman-empire', y, pt), `${sea} is not Roman in ${y}`);
   }
-
-  // Morph mid-year between Roman keyframes 117 → 200 still carries the hole, inside the outer ring.
-  for (const y of [158, 80, 300]) {
-    const f = getOverlayPolygonFeatures(y).find((x) => x.entityId === 'roman-empire' && x.regionId === 'mediterranean');
-    assert(!!f && f.holeIds.includes('mediterranean-east'),
-      `Roman@${y} (mid-morph) still has Mediterranean holes (got ${f?.holeIds})`);
-  }
-  const roman = spatialEntities.find((e) => e.id === 'roman-empire');
-  const mid = morphEntityAtYear(roman, 158, resolveRegionRing, getEntityLifespan(roman), OVERLAY_EDGE_GRACE, resolveRegionHoles)
-    .find((p) => p.regionId === 'mediterranean');
-  assert(mid && mid.rawT > 0.45 && mid.rawT < 0.55, `Roman@158 rawT~0.5 (got ${mid?.rawT})`);
-  assert(mid && Math.abs(mid.morphT - easeMorphT(mid.rawT)) < 1e-12, 'morphT is the eased rawT');
-  // Fade-in: east Med hole only exists from 117 — at 80 (50→117) it is smaller than at 117.
-  {
-    const area = (r) => Math.abs(signed(r));
-    const at = (y) => getOverlayPolygonFeatures(y).find((x) => x.entityId === 'roman-empire' && x.regionId === 'mediterranean');
-    const f80 = at(80); const f117 = at(117);
-    const e80 = f80.geometry.coordinates[1 + f80.holeIds.indexOf('mediterranean-east')];
-    const e117 = f117.geometry.coordinates[1 + f117.holeIds.indexOf('mediterranean-east')];
-    assert(area(e80) < area(e117), `east Med hole grows in 50→117 (${area(e80).toFixed(1)} < ${area(e117).toFixed(1)})`);
-  }
+  for (const [land, pt] of [['Gaul', [2, 47]], ['Anatolia', [32, 39]], ['Rome', [12.6, 42]], ['Sicily', [14.2, 37.5]], ['Greece', [22.4, 38.6]]]) assert(covers('roman-empire', 117, pt), `${land} is Roman in 117`);
 
   // Sweep: every rendered hole stays CCW and inside its exterior through morphs + lifespan fades.
   let sweptHoles = 0;
@@ -1376,12 +1342,11 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   }
   assert(sweptHoles > 200 && badHoles === 0, `sweep −500…1950: ${sweptHoles} rendered holes, ${badHoles} bad`);
 
-  // Key easy-test holes
-  const holeAt = (entityId, y, holeId) => getOverlayPolygonFeatures(y).some((f) => f.entityId === entityId && f.holeIds.includes(holeId));
-  assert(holeAt('ottoman-empire', 1683, 'black-sea'), 'Ottoman@1683 Black Sea hole');
-  assert(holeAt('ottoman-empire', 1683, 'aegean-sea'), 'Ottoman@1683 Aegean hole');
-  assert(holeAt('mongol-empire', 1279, 'caspian-sea'), 'Mongol@1279 Caspian hole');
-  assert(holeAt('byzantine-empire', 565, 'black-sea'), 'Byzantine@565 Black Sea hole');
+  for (const [id, y, sea, pt] of [
+    ['ottoman-empire', 1683, 'Black Sea', [34, 43.5]], ['ottoman-empire', 1683, 'Aegean', [25, 38.9]], ['ottoman-empire', 1683, 'Gulf of Sidra', [18.5, 31.8]],
+    ['ottoman-empire', 1733, 'Ionian Sea', [18, 35]], ['ottoman-empire', 1733, 'Libyan Sea', [22, 34]], ['mongol-empire', 1279, 'Caspian', [51, 41.5]],
+    ['byzantine-empire', 565, 'Black Sea', [34, 43.5]], ['byzantine-empire', 950, 'Aegean', [25, 38.9]], ['viking-age', 950, 'Baltic', [19.5, 56]],
+  ]) assert(!covers(id, y, pt), `${id} does not cover the ${sea} in ${y}`);
 
   // Easing: 0→0, 1→1, 0.5→0.5, monotonic, eased (slower than linear near the ends).
   assert(MORPH_EASING === 'smoothstep', `MORPH_EASING is smoothstep (${MORPH_EASING})`);

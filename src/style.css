@@ -3225,7 +3225,7 @@ body.globe-fullscreen .globe-scrubber {
   left: 50%;
   bottom: max(12px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  width: min(760px, calc(100% - 24px));
+  width: min(880px, calc(100% - 24px));
   z-index: 3;
   padding: 8px 14px 6px;
   background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
@@ -5631,5 +5631,23 @@ body.globe-info-hidden .globe-info-toggle .gi-hide {
   /* clear of the round buttons and the Key pill above the year bar */
   .globe-era-note {
     bottom: calc(100% + 68px);
+  }
+}
+
+/* Day 126: the zoom buttons spilled out of the year panel when the range label grew ("769 CE–2025 · 1256 yrs").
+   The row wraps instead, and the buttons keep to its right end. */
+.globe-year-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.globe-scrub-zoom {
+  margin-left: auto;
+}
+
+/* The tick labels under the slider already give the range, so it goes before the row has to wrap. */
+@media (max-width: 900px) {
+  .globe-scrub-range {
+    display: none;
   }
 }
