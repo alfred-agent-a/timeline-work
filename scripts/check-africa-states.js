@@ -50,6 +50,7 @@ const SEATS = {
   karagwe: [31.2, -1.9], buha: [30.1, -4.57], nyamwezi: [32.8, -5.02], shambaa: [38.29, -4.79], maravi: [34.33, -14.38], butua: [28.38, -20.16],
   rozvi: [29.33, -19.93], ndebele: [28.58, -20.15], lozi: [23.0, -15.2], tswana: [25.33, -24.98], xhosa: [28.5, -32.3], ndwandwe: [31.65, -27.9],
   pedi: [30.1, -24.7], merina: [47.53, -18.91], menabe: [44.67, -20.38], boina: [46.6, -16.1], betsimisaraka: [49.45, -17.68],
+  'kilwa-late': [39.4, -8.93], 'zanzibar-coast': [38.92, -6.43], witu: [40.44, -2.39],
 };
 for (const id of Object.keys(SEATS)) if (!byId.has(id)) fail(`no state ${id}`);
 
