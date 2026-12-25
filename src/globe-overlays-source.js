@@ -9,6 +9,8 @@
  *
  * Add a pack: import it here, append its polities, then apply its shape fixes at the end.
  */
+import { applyStateRedraw } from './globe-state-redraw.js';
+import { applyPeopleRedraw } from './globe-people-redraw.js';
 import { peopleEntities, PEOPLE_PACK_IDS } from './globe-people.js';
 import { presenceEntities, PRESENCE_PACK_IDS } from './globe-presence.js';
 import { greekWorldPolities, extraKeyframes as greekWorldExtraKeyframes } from './globe-greek-world.js';
@@ -6873,6 +6875,11 @@ applyRussiaShapeFixes(spatialEntities, resolveRegionRing);
 applySwedenShapeFixes(spatialEntities, resolveRegionRing);
 applyUkShapeFixes(spatialEntities, resolveRegionRing);
 applyFranceShapeFixes(spatialEntities, resolveRegionRing);
+
+// Day 123 — peoples and communities redrawn along real geography; see globe-people-redraw.js.
+applyPeopleRedraw(spatialEntities);
+// Day 123 — Mongol dates 1218–1221, and sketched states given smooth outlines; see globe-state-redraw.js.
+applyStateRedraw(spatialEntities, resolveRegionRing);
 
 // The baked version loads shapes by period; from source they are always all here.
 export const globeShapesReady = () => true;

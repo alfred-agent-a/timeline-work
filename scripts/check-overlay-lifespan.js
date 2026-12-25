@@ -1020,10 +1020,12 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
   assert(idsPeople(900).has('ancestral-puebloans'), 'Ancestral Puebloans ON at 900');
 
   // Polynesian fragments — no ocean-spanning blob
-  const poly800 = getOverlayPolygonFeatures(800).filter((f) => f.entityId === 'polynesian-peoples');
-  const polyIds = new Set(poly800.map((f) => f.regionId));
-  assert(polyIds.size >= 3, `Polynesian 800 has ≥3 region ids (got ${polyIds.size})`);
-  for (const f of poly800) {
+  // Day 123: East Polynesia was settled late (Wilmshurst et al. 2011): Society Islands c. 1025–1120, New Zealand c. 1250–1300.
+  assert(!getOverlayPolygonFeatures(1000).some((f) => /poly-(society|hawaii|aotearoa|rapa-nui)/.test(f.regionId)), 'East Polynesia empty in 1000');
+  const poly1300 = getOverlayPolygonFeatures(1300).filter((f) => f.entityId === 'polynesian-peoples');
+  const polyIds = new Set(poly1300.map((f) => f.regionId));
+  assert(polyIds.size >= 3, `Polynesian 1300 has ≥3 region ids (got ${polyIds.size})`);
+  for (const f of poly1300) {
     const ring = f.geometry.coordinates[0];
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const [x, y] of ring) {
@@ -1031,7 +1033,7 @@ assert(idsAt(-500).size >= 3, `−500 still has ≥3 overlays (got ${idsAt(-500)
       minY = Math.min(minY, y); maxY = Math.max(maxY, y);
     }
     const span = Math.max(maxX - minX, maxY - minY);
-    assert(span < 40, `polynesian-peoples@800 ${f.regionId} span ${span.toFixed(1)} < 40°`);
+    assert(span < 40, `polynesian-peoples@1300 ${f.regionId} span ${span.toFixed(1)} < 40°`);
   }
 
   setOverlayLayerFilter('both');

@@ -1387,7 +1387,8 @@ function syncCapRefinement(cap, d) {
     const base = capLod === 'fine' && rec.coarse ? rec.coarse : rec.src || rec.coarse;
     const edge = feather ? Math.min(REFINE_EDGE[capLod], FEATHER_EDGE[capLod]) : REFINE_EDGE[capLod];
     const g = refineCapGeometry(base, edge);
-    if (feather && d?.geometry) addEdgeDistance(g, d.geometry);
+    // A glow fades at its outer edge only (a lake inside it isn't where a people stops).
+    if (feather && d?.geometry) addEdgeDistance(g, feather === 'glow' ? { type: 'Polygon', coordinates: d.geometry.coordinates.slice(0, 1) } : d.geometry);
     rec[capLod] = g;
     refineSpentMs += performance.now() - t0;
     if (rec.src && rec.coarse && !feather) {
