@@ -36,7 +36,7 @@ export const AFRICA_STATES = [
   ['aussa', 'Aussa (Afar)', [[1577, 'ET-AF^S12.6', 'Imamate of Aussa'], [1734, 'ET-AF^S12.6', 'Sultanate of Aussa'], 1896], ['Sultanate_of_Aussa']],
   ['ajuran', 'Ajuran Sultanate', [[1400, 'SO-SH SO-SD SO-BN SO-BY SO-HI SO-BK SO-GE'], 1690], ['Ajuran_Sultanate']],
   ['geledi', 'Sultanate of the Geledi', [[1691, 'SO-SH SO-BN SO-BY SO-SD'], 1902], ['Sultanate_of_the_Geledi']],
-  ['isaaq', 'Isaaq Sultanate', [[1750, 'SO-WO SO-TO'], 1884], ['Isaaq_Sultanate']],
+  ['isaaq', 'Isaaq Sultanate', [[1750, '-99-X11~^W47'], 1884], ['Isaaq_Sultanate']],
   ['majeerteen', 'Majeerteen Sultanate', [[1750, 'SO-BR SO-NU'], 1889], ['Majeerteen_Sultanate'], 'Its founding is dated anywhere from the 1600s to the mid-18th century; drawn from the later date.'],
 
   // Senegambia and Guinea
