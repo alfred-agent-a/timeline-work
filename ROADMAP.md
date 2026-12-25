@@ -1982,6 +1982,13 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 122 — Peoples as soft glows — merged
+
+- **One rule for reading the globe:** a crisp edge is a state, a soft glow is a people living roughly there. The diagonal stripes and dashed outlines are gone; they made rough guesses look like surveyed borders.
+- **Glows stay on land.** The shader checks a land / sea picture (`src/data/land-mask.png`, made by `scripts/build-land-mask.py`), so a loosely drawn outline no longer tints the sea. Tapping that sea no longer picks the people either.
+- **Presence is now part of Peoples.** Unnamed communities share one yellow glow and have readable names ("Yangtze rice farmers"). The world-wide shape after 1700 is only drawn when picked, because it covered everything. Old `show=presence` links open Peoples.
+- **Lidar-mapped shapes** follow the "Lidar finds" switch. Cradles light up their shapes whatever layers are off.
+
 #### Day 121 — A calmer globe — merged
 
 - **Fewer layers at first.** The globe opens with states (or nations), names, cities and events. Presence, trade routes, migrations and lidar finds start off. Peoples show by themselves before 500 BCE, when few states exist, and are off after that; once a reader switches them, that choice holds for every year.

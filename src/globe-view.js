@@ -2,7 +2,7 @@
  * Interactive Globe.gl earth (Phase 4) + historical polygons + Day 20 living-border morph.
  * Day 26: stable per-entity polygonAltitude offsets to stop overlap z-fighting.
  * Day 30: polygon click → detail panel; selected-entity highlight.
- * Day 35: peoples hatched + dashed edge vs solid polities; presence soft wash (no edge).
+ * Day 122: crisp edge = a state; soft glow on land, no edge = a people living roughly there.
  * Day 34: real flicker fix — no depth-writing side walls / caps, stable layer-aware render order.
  * Day 38: modern nations layer (1914–2025) — real Natural Earth borders regrouped by year; from 1914
  *   nations sit above dimmed peoples / presence (taps pick the country); crisp edges; schematic
@@ -11,7 +11,7 @@
  *   shrink toward the surface as the camera comes in (band order kept), caps get finer curvature
  *   close up so they never dip under the globe, and borders get crisper / fills lighter when close.
  *   `?at=lat,lng,alt` opens the camera at a given point of view.
- * Day 40: map-key layer toggles (Polities / Nations, Peoples, Presence; `?hide=`) — with Nations off,
+ * Day 40: map-key layer toggles (Polities / Nations, Peoples; `?hide=`) — with Nations off,
  *   peoples / presence come back undimmed so they can be tapped after 1914.
  * Day 41: the nations layer starts in 1815 (Congress of Vienna), so every schematic empire hands
  *   off at 1815 instead of 1914; vassal / autonomous states draw like colonies (paler, softer edge).
@@ -35,7 +35,7 @@
  * Mounted only while Globe mode is active; disposed on leave.
  */
 
-import { GLOBE_LAYER_KEYS } from './globe-constants.js';
+import { GLOBE_LAYER_KEYS, QUIET_GLOWS, glowColor } from './globe-constants.js';
 import {
   getGlobePolygonFeatures,
   loadNationsTopology,
@@ -62,7 +62,7 @@ import {
   setGlobeFocusPin,
   areGlobeEventsEnabled,
   setGlobePinHandlers,
-  setGlobeLidarEnabled,
+  setGlobeLidarEnabled as setLidarPins,
   areGlobeLidarEnabled,
 } from './globe-labels.js';
 import { globeShapesReady, loadGlobeShapes, loadGlobeDetails } from './globe-overlays.js';
@@ -73,7 +73,12 @@ import { initGlobeSky, destroyGlobeSky, setGlobeConstellationsEnabled, areGlobeC
 /** Day 43: dated cities (`&cities=0`) and event pins (`&events=0`) — see globe-labels.js. */
 export { setGlobeCitiesEnabled, areGlobeCitiesEnabled, setGlobeEventsEnabled, areGlobeEventsEnabled, setGlobeFocusPin, setGlobePinHandlers };
 /** Day 63: lidar "hidden cities" pins (`&lidar=0`) — see globe-labels.js. */
-export { setGlobeLidarEnabled, areGlobeLidarEnabled };
+export { areGlobeLidarEnabled };
+export function setGlobeLidarEnabled(on) {
+  const before = areGlobeLidarEnabled();
+  setLidarPins(on);
+  if (before !== areGlobeLidarEnabled() && globe && mounted && Number.isFinite(currentPolygonYear)) setGlobeOverlayYear(currentPolygonYear);
+}
 export { setGlobeConstellationsEnabled, areGlobeConstellationsEnabled };
 
 /** Day 42: country / place labels on or off (legend "Labels" toggle, `&labels=0`). */
@@ -727,21 +732,26 @@ function densifyFeature(f) {
  * full-screen mode"). 'polities' covers the hand-drawn empires and, from 1815, the nations.
  */
 export { GLOBE_LAYER_KEYS };
-let hiddenLayers = new Set(['peoples', 'presence']); // Day 121 defaults; main.js sets it
+let hiddenLayers = new Set(['peoples']); // Day 121 defaults; main.js sets it
 
 function layerKeyForFeature(d) {
   const layer = featureLayer(d);
-  if (layer === 'people') return 'peoples';
-  if (layer === 'presence') return 'presence';
-  return 'polities';
+  return layer === 'people' || layer === 'presence' ? 'peoples' : 'polities';
+}
+
+/** Is this shape drawn now? Selected or lit (cradles) shapes always are. */
+function isShownFeature(d) {
+  if (isSelectedFeature(d) || isHighlightedFeature(d)) return true;
+  if (isLidarShape(d)) return areGlobeLidarEnabled(); // they belong to the lidar finds
+  if (QUIET_GLOWS.has(featureEntityId(d))) return false;
+  return !hiddenLayers.has(layerKeyForFeature(d));
 }
 
 let lastPolygons = [];
 function polygonsForYear(year) {
   if (!globeShapesReady(year)) return lastPolygons; // still loading: keep what is on the globe
   const all = getGlobePolygonFeatures(year, { hidePolities: hiddenLayers.has('polities'), fineShapes });
-  const shown = hiddenLayers.size ? all.filter((f) => !hiddenLayers.has(layerKeyForFeature(f))) : all;
-  lastPolygons = shown.map(densifyFeature);
+  lastPolygons = all.filter(isShownFeature).map(densifyFeature);
   return lastPolygons;
 }
 
@@ -797,24 +807,52 @@ function polygonRenderOrder(d) {
 
 /**
  * Day 35: peoples vs polities read differently when shown together.
- * Polities: solid translucent fill + thin solid edge. Peoples: diagonal hatch fill (geographic,
- * anti-aliased, fades to a flat tint when stripes would go sub-pixel) + dashed edge.
- * Presence: soft wash, no edge (Day 64: lidar-mapped shapes get a teal edge).
+ * Polities: solid translucent fill + thin solid edge. Peoples (and the unnamed communities of the
+ * presence shapes): a soft glow with no edge, drawn on land only (Day 122; until then diagonal
+ * stripes with a dashed edge, which made rough guesses look like surveyed borders, sea included).
  */
-const HATCH_PERIOD_DEG = 1.1;
-// Day 39: one shared uniform, so the stripes keep roughly the same on-screen spacing as you zoom
-// (a fixed 1.1° period turned into wide bands close up).
-const hatchPeriodUniform = { value: HATCH_PERIOD_DEG };
+/** Natural Earth land / sea picture (scripts/build-land-mask.py), loaded with the first glow. */
+const landUniform = { value: null };
+let landPixels = null; // small copy for taps
+function loadLandMask() {
+  if (landUniform.value || !THREE_NS) return;
+  const t = new THREE_NS.TextureLoader().load(new URL('./data/land-mask.png', import.meta.url).href, (tex) => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 1024;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(tex.image, 0, 0, c.width, c.height);
+      landPixels = g.getImageData(0, 0, c.width, c.height);
+    } catch (_) {
+      landPixels = null; // taps on the sea then still pick the people, as before
+    }
+  });
+  t.generateMipmaps = true;
+  t.minFilter = THREE_NS.LinearMipmapLinearFilter;
+  t.anisotropy = 8;
+  t.wrapS = THREE_NS.RepeatWrapping;
+  landUniform.value = t;
+}
+function isSeaAt(lat, lng) {
+  if (!landPixels || !Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+  const { width: w, height: h, data } = landPixels;
+  const x = Math.min(w - 1, Math.floor((((lng + 540) % 360) / 360) * w));
+  const y = Math.max(0, Math.min(h - 1, Math.floor(((90 - lat) / 180) * h)));
+  return data[(y * w + x) * 4] < 60;
+}
 
 /**
  * Day 44: certainty styling. Feather widths are in globe units (radius 100) at the default view
- * and shrink with the camera like the hatch, so the fade stays a similar width on screen.
+ * and shrink with the camera, so the fade stays a similar width on screen.
  */
 const FEATHER_W = 3.2; // ≈ 1.8° of fade at the default view (approximate); conjectural × 1.8
 const FEATHER_STYLE = {
+  // Peoples: fades to nothing over up to ~3° on the ground, however close the camera is.
+  glow: { width: 5.5 },
   approximate: { mul: 1, min: 0.3 },
   conjectural: { mul: 1.8, min: 0.12 },
-  // Presence is already a faint wash with no edge: fade it less, or small footprints vanish.
+  // Lidar-mapped shapes are small: fade them less, or they vanish.
   'presence-approximate': { mul: 1, min: 0.55 },
   'presence-conjectural': { mul: 1.4, min: 0.4 },
 };
@@ -854,6 +892,12 @@ function isLidarShape(d) {
   return typeof id === 'string' && id.startsWith('lidar-');
 }
 
+/** Drawn as a soft glow: a people, or a community without a name. */
+function isGlow(d) {
+  const layer = featureLayer(d);
+  return layer === 'people' || (layer === 'presence' && !isLidarShape(d));
+}
+
 function featureConfidence(d) {
   if (!certaintyEnabled) return 'documented';
   return d?.confidence || d?.properties?.confidence || 'documented';
@@ -863,44 +907,43 @@ function featureConfidence(d) {
 function featherModeFor(d) {
   const layer = featureLayer(d);
   if (layer === 'nation') return null;
+  if (isGlow(d)) return 'glow';
   const c = featureConfidence(d);
   if (c !== 'approximate' && c !== 'conjectural') return null;
   return layer === 'presence' ? `presence-${c}` : c;
 }
 
-/** Edge style: solid / dashed (peoples) / dotted (conjectural) / longdash (approximate nations). */
+/** Edge style: solid / dotted (conjectural) / longdash (approximate nations). */
 function strokeStyleFor(d) {
   const layer = featureLayer(d);
   const c = featureConfidence(d);
   if (c === 'conjectural') return 'dotted';
-  if (layer === 'people') return 'dashed';
   if (layer === 'nation' && c === 'approximate') return 'longdash';
   return 'solid';
 }
 
 const DASH = {
-  dashed: { dashSize: 2.4, gapSize: 1.6 },
   dotted: { dashSize: 0.55, gapSize: 1.05 },
   longdash: { dashSize: 1.7, gapSize: 0.9 },
 };
 
-function syncHatchPeriod(camAlt) {
+function syncZoomStyles(camAlt) {
   const k = Math.max(0.08, Math.min(1, camAlt / 1.1));
-  hatchPeriodUniform.value = HATCH_PERIOD_DEG * k;
   featherWidthUniform.value = FEATHER_W * Math.max(0.12, k);
   // Dashes and dots keep roughly the same on-screen size as you zoom (they were fixed globe units).
   dashScale = 1 / Math.max(0.12, k);
 }
 
 /**
- * Cap shader: optional peoples hatch (Day 35) and optional certainty fade (Day 44). The fade reads
+ * Cap shader: optional glow, land only (Day 122), and optional certainty fade (Day 44). The fade reads
  * a per-vertex `etEdgeD` (distance to the shape's edge + 1, in globe units); 0 means "not built
  * yet", which draws without a fade rather than flashing transparent.
  */
-function addCapShader(mat, { hatch = false, feather = null } = {}) {
+function addCapShader(mat, { glow = false, feather = null } = {}) {
+  if (glow) loadLandMask();
   const fs = feather ? FEATHER_STYLE[feather] : null;
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.etHatchPeriod = hatchPeriodUniform;
+    shader.uniforms.etLand = landUniform;
     shader.uniforms.etFeatherW = featherWidthUniform;
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -912,20 +955,27 @@ function addCapShader(mat, { hatch = false, feather = null } = {}) {
         '#include <begin_vertex>\nvEtPos = position;' + (fs ? '\nvEtEdgeD = etEdgeD;\nvEtEdgeMax = etEdgeMax;' : ''),
       );
     let frag = '#include <alphamap_fragment>\n';
-    if (hatch) {
+    if (glow) {
       frag += `{
           vec3 etP = normalize(vEtPos);
-          float etLat = asin(clamp(etP.y, -1.0, 1.0));
-          float etLng = atan(etP.x, etP.z);
-          float etC = (degrees(etLat) + degrees(etLng) * cos(etLat)) / etHatchPeriod;
-          float etW = min(fwidth(etC), 1.0);
-          float etF = abs(fract(etC) - 0.5);
-          float etLine = 1.0 - smoothstep(0.22 - etW, 0.22 + etW, etF);
-          float etFade = clamp(1.6 - etW * 3.0, 0.0, 1.0);
-          diffuseColor.a *= mix(0.6, mix(0.22, 1.3, etLine), etFade);
+          vec2 etUv = vec2(atan(etP.x, etP.z) / 6.2831853 + 0.5, asin(clamp(etP.y, -1.0, 1.0)) / 3.14159265 + 0.5);
+          // atan jumps at 180 degrees: take the texture gradients from the wrapped side.
+          vec2 etDx = dFdx(etUv);
+          vec2 etDy = dFdy(etUv);
+          etDx.x -= floor(etDx.x + 0.5);
+          etDy.x -= floor(etDy.x + 0.5);
+          diffuseColor.a = min(0.75, diffuseColor.a * 1.6) * smoothstep(0.35, 0.65, textureGrad(etLand, etUv, etDx, etDy).r);
+          if (vEtEdgeD > 0.5) {
+            // A slow wobble, so the straight sides of the hand-drawn outline don't show through.
+            vec3 etQ = etP * 26.0;
+            float etN = 0.5 + 0.25 * (sin(etQ.x + 1.7 * sin(etQ.y * 1.3)) + sin(etQ.z * 1.2 + 1.9 * sin(etQ.x * 0.9 + 2.0)));
+            float etWid = max(0.05, min(${FEATHER_STYLE.glow.width.toFixed(1)}, vEtEdgeMax * 0.8));
+            diffuseColor.a *= smoothstep(0.0, etWid, vEtEdgeD - 1.0 - etWid * 0.14 * etN);
+          } else {
+            diffuseColor.a = 0.0; // distances not worked out yet: better nothing than a hard box
+          }
         }\n`;
-    }
-    if (fs) {
+    } else if (fs) {
       frag += `if (vEtEdgeD > 0.5) {
           float etD = vEtEdgeD - 1.0;
           // Narrow shapes (the Nile valley) fade over at most ~60% of their half-width, so they never vanish.
@@ -937,16 +987,16 @@ function addCapShader(mat, { hatch = false, feather = null } = {}) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vEtPos;\nuniform float etHatchPeriod;\nuniform float etFeatherW;' +
+        '#include <common>\nvarying vec3 vEtPos;\nuniform sampler2D etLand;\nuniform float etFeatherW;' +
           (fs ? '\nvarying float vEtEdgeD;\nvarying float vEtEdgeMax;' : ''),
       )
       .replace('#include <alphamap_fragment>', frag);
   };
-  mat.customProgramCacheKey = () => `et-cap-v2-${hatch ? 'h' : 'n'}-${feather || 'none'}`;
+  mat.customProgramCacheKey = () => `et-cap-v3-${glow ? 'g' : 'n'}-${feather || 'none'}`;
   return mat;
 }
 
-/** Unit vector for [lng, lat] in Globe.gl's axes (same as the hatch shader's inverse). */
+/** Unit vector for [lng, lat] in Globe.gl's axes (the glow shader does the inverse). */
 function unitVec(lng, lat) {
   const la = (lat * Math.PI) / 180;
   const lo = (lng * Math.PI) / 180;
@@ -1046,10 +1096,10 @@ let THREE_NS = null;
 
 function capMaterialFor(d, rgba) {
   if (!THREE_NS) return undefined; // fall back to Globe.gl default until three is loaded
-  const hatch = featureLayer(d) === 'people';
+  const glow = isGlow(d);
   // Cradles view: lit shapes are a solid gold fill (no feathered fade), so they read on desert too.
-  const feather = isHighlightedFeature(d) ? null : featherModeFor(d);
-  const key = `${rgba}|${hatch ? 'hatch' : 'solid'}|${feather || 'crisp'}`;
+  const feather = isHighlightedFeature(d) && !glow ? null : featherModeFor(d);
+  const key = `${rgba}|${glow ? 'glow' : 'solid'}|${feather || 'crisp'}`;
   let mat = capMaterialCache.get(key);
   if (!mat) {
     const m = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba);
@@ -1065,7 +1115,7 @@ function capMaterialFor(d, rgba) {
     });
     mat.userData.etBaseOpacity = a;
     mat.opacity = a * capZoomOpacityMul();
-    if (hatch || feather) addCapShader(mat, { hatch, feather });
+    if (glow || feather) addCapShader(mat, { glow, feather });
     capMaterialCache.set(key, mat);
   }
   return mat;
@@ -1089,7 +1139,7 @@ function addLineDistances(geometry) {
 }
 
 /**
- * Dashed outline for peoples, dotted for conjectural shapes, long dashes for approximate nations
+ * Dotted outline for conjectural shapes, long dashes for approximate nations
  * (Day 44), swapped onto Globe.gl's stroke LineSegments.
  */
 function syncStrokeStyle(obj, d, stroke) {
@@ -1145,7 +1195,7 @@ function applyPolygonRenderOrder(scene, camera) {
     const camAlt = camera.position.length() / 100 - 1;
     zoomF = zoomFactorForAltitude(camAlt);
     maybeSwitchCapLod(camAlt);
-    syncHatchPeriod(camAlt);
+    syncZoomStyles(camAlt);
     maybeEnableTiles(camAlt);
     syncTileVisibility(scene, camAlt);
     maybeUpdateFineBorders(camAlt);
@@ -1398,6 +1448,11 @@ export function setGlobeHighlight(spec) {
   }
 }
 
+function featureColor(d) {
+  const hex = d.color || d.properties?.color;
+  return isGlow(d) ? glowColor(d.entityType || d.properties?.entityType, hex) : hex;
+}
+
 function capColorFor(d) {
   const base = d.opacity ?? d.properties?.opacity;
   let opacity = isSelectedFeature(d)
@@ -1407,10 +1462,12 @@ function capColorFor(d) {
     const b = Number(base) || 0.43;
     // Lit shapes keep their own colour, solid and stronger, inside a gold edge (gold fill vanished
     // on desert); everything else is dimmed.
-    if (isHighlightedFeature(d)) return hexToRgba(d.color || d.properties?.color, featureLayer(d) === 'presence' ? 0.5 : 0.66);
+    if (isHighlightedFeature(d)) return hexToRgba(featureColor(d), featureLayer(d) === 'presence' ? 0.5 : 0.66);
     opacity = Math.round(b * 0.3 * 100) / 100;
   }
-  return hexToRgba(d.color || d.properties?.color, opacity);
+  // Unnamed communities are stored fainter than named peoples: bring them level.
+  if (isGlow(d) && featureLayer(d) === 'presence') opacity = Math.min(0.42, (Number(opacity) || 0.25) * 1.45);
+  return hexToRgba(featureColor(d), opacity);
 }
 
 // ------------------------------------------------------------
@@ -1609,9 +1666,9 @@ function applyPolygonLayer() {
     .polygonCapMaterial((d) => capMaterialFor(d, capColorFor(d)))
     // Day 34: null (not transparent rgba) — a truthy side colour builds invisible depth-writing walls.
     .polygonSideColor(() => null)
-    // Day 35: polities thin solid edge; peoples brighter dashed edge (see syncStrokeStyle);
-    // presence no edge (soft wash). Day 34 removed the depth shimmer that forced 0.12 strokes.
+    // Day 35: polities thin solid edge (see syncStrokeStyle). Day 122: peoples have none. Day 34 removed the depth shimmer that forced 0.12 strokes.
     .polygonStrokeColor((d) => {
+      if (isGlow(d)) return null; // no line claims a border nobody drew
       if (isSelectedFeature(d)) return 'rgba(255, 255, 255, 0.95)';
       if (isHighlightedFeature(d)) return 'rgba(243, 205, 122, 0.95)';
       if (highlightSpec && featureLayer(d) !== 'presence') return 'rgba(255, 255, 255, 0.1)';
@@ -1626,11 +1683,6 @@ function applyPolygonLayer() {
         // Day 44: approximate lines (long dashes) a little softer than documented ones.
         if (featureConfidence(d) === 'approximate') return soft ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.5)';
         return soft ? 'rgba(255, 255, 255, 0.42)' : 'rgba(255, 255, 255, 0.62)';
-      }
-      if (layer === 'people') {
-        const conj = featureConfidence(d) === 'conjectural';
-        if (d.nationsEraDim) return conj ? 'rgba(255, 255, 255, 0.3)' : 'rgba(255, 255, 255, 0.34)';
-        return conj ? 'rgba(255, 255, 255, 0.62)' : 'rgba(255, 255, 255, 0.7)';
       }
       // Day 44: conjectural polities get a dotted edge (brighter so the dots read); approximate
       // ones keep the thin solid edge with a softer fill near it.
@@ -1800,8 +1852,9 @@ export async function mountGlobe(container, opts = {}) {
     // ignore — default sort still works, just less stable
   }
 
-  globe.onPolygonClick((feat) => {
+  globe.onPolygonClick((feat, _event, at) => {
     const id = featureEntityId(feat);
+    if (isGlow(feat) && isSeaAt(at?.lat, at?.lng)) return; // the outline may cross the sea, the glow doesn't
     if (!id || !polygonClickHandler) return;
     polygonClickHandler(id, feat);
   });

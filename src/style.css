@@ -2738,14 +2738,9 @@ body.globe-scrub-zoomed .globe-year-ticks {
 }
 
 .globe-legend-swatch.is-people {
-  background: repeating-linear-gradient(45deg, rgba(45, 212, 191, 0.9) 0 2px, transparent 2px 4.5px);
-  border: 1.5px dashed rgba(255, 255, 255, 0.85);
-}
-
-.globe-legend-swatch.is-presence {
-  background: rgba(242, 197, 124, 0.45);
-  border: 1px solid transparent;
-  filter: blur(0.4px);
+  width: 18px;
+  height: 14px;
+  background: radial-gradient(closest-side, rgba(45, 212, 191, 1) 25%, rgba(45, 212, 191, 0));
 }
 
 @media (max-width: 640px) {
@@ -2814,20 +2809,8 @@ body.globe-scrub-zoomed .globe-year-ticks {
   border-color: color-mix(in srgb, #06b6d4 35%, transparent);
 }
 
-.globe-overlay-item.is-presence .globe-overlay-type-badge {
-  color: color-mix(in srgb, #94a3b8 75%, var(--text));
-  border-color: color-mix(in srgb, #94a3b8 40%, transparent);
-}
-
 .globe-overlay-swatch.is-people {
-  border-radius: 3px;
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--text) 55%, transparent);
-}
-
-.globe-overlay-swatch.is-presence {
-  border-radius: 4px;
-  opacity: 0.85;
+  border-color: transparent;
 }
 
 .globe-overlay-panel-heading {
