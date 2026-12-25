@@ -6,6 +6,8 @@
  * generated src/data/nations.topo.json and checks it is in sync with the date table and that
  * real-world dates land where they should.
  */
+import { HEAD_START, HEAD_START_FROM, SUCCESSOR } from '../src/globe-nations-head-start.js';
+import { spatialEntities } from '../src/globe-overlays.js';
 import { readFileSync } from 'node:fs';
 import { geoArea, geoContains } from 'd3-geo';
 import { nationColorGroup } from '../src/globe-nations-table.js';
@@ -196,7 +198,27 @@ for (const y of STEP_YEARS) {
 // 4. Handoff: no schematic empires from the handoff (1815 since Day 41), still there the year before.
 // Day 60: indigenous nations (removals / reservations) are allowed beside the nations layer.
 const polityAt = (y) => getGlobePolygonFeatures(y).filter((f) => !['people', 'presence', 'nation', 'indigenous'].includes(f.entityType));
-if (!polityAt(NATIONS_HANDOFF_YEAR - 1).some((f) => f.entityId === 'british-empire')) fail(`${NATIONS_HANDOFF_YEAR - 1}: schematic British Empire should still be drawn`);
+if (polityAt(NATIONS_HANDOFF_YEAR - 1).length < 60) fail(`${NATIONS_HANDOFF_YEAR - 1}: hand-drawn states should still be drawn`);
+// Day 124: the head-start states (globe-nations-head-start.js) all draw, hide only shapes that exist, and leave no blank year.
+{
+  const ids = new Set(NATION_ENTITIES.map((e) => e.id));
+  for (const [id, names, { to = NATIONS_HANDOFF_YEAR, hides = [] } = {}] of HEAD_START) {
+    if (!ids.has(id)) fail(`head start: no nation ${id}`);
+    names.forEach(([from], i) => {
+      const until = names[i + 1]?.[0] ?? to;
+      if (!(from >= HEAD_START_FROM && from < until && until <= NATIONS_HANDOFF_YEAR)) fail(`head start ${id}: bad years ${from}–${until}`);
+      if (!getGlobePolygonFeatures(from).some((f) => f.entityId === `nation-${id}`)) fail(`head start ${id}: not drawn in ${from}`);
+    });
+    for (const key of hides) if (!spatialEntities.some((e) => e.id === key.split('/')[0])) fail(`head start ${id}: hides unknown ${key}`);
+  }
+  for (const id of Object.keys(SUCCESSOR)) if (!spatialEntities.some((e) => e.id === id) || !ids.has(SUCCESSOR[id])) fail(`head start: unknown successor ${id}`);
+  let before = getGlobePolygonFeatures(1805).length;
+  for (let y = 1806; y <= NATIONS_HANDOFF_YEAR; y += 1) {
+    const n = getGlobePolygonFeatures(y).length;
+    if (n < before * 0.6) fail(`${y}: the map empties (${before} shapes → ${n})`);
+    before = n;
+  }
+}
 for (const y of [NATIONS_HANDOFF_YEAR, 1848, 1871, 1900, 1913, 1920, 1960, 2025]) {
   const leftover = polityAt(y);
   if (leftover.length) fail(`${y}: schematic polities double-paint over nations: ${[...new Set(leftover.map((f) => f.entityId))].join(', ')}`);

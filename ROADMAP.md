@@ -1982,6 +1982,15 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 124 — From empires to nations without the jump — merged
+
+- **Bug fixed: 1814 was nearly blank.** The country packs stop at 1813 and nations start in 1815. 1814 now keeps 1813's shapes, and a check fails if any year from 1806 to 1815 empties the map.
+- **About 70 states appear when they really did** (`src/globe-nations-head-start.js`) rather than all in 1815: the Swiss and German states, Habsburg lands, Denmark and Norway, Italian states, Spanish South America, Brazil, Algiers, Oman, Rwanda and more. They use their nation outlines, so dates are right and edges approximate.
+- **Share of land claimed by states on this globe:** 23% in 1600, 45% in 1750, 73% in 1814, 76% in 1815, 99% in 1900. Before this work 1815 was a cliff.
+- **Same state, same colour** on both sides of 1815; the old picture fades into the new one; a short note explains the change once a visit.
+- **Removed:** a block showing French rule over Senegal and Mali before 1815.
+- **Still rough:** the small Rhineland, Franconian and Lombard states, and most of Africa's interior, are not drawn before 1815.
+
 #### Day 123 — Peoples and early states redrawn — merged
 
 - **39 peoples and communities redrawn** along coasts, rivers and steppe in `src/globe-people-redraw.js`; they had been boxes of six or seven corners. New: Galatians in Anatolia, Goths, Norse Iceland, Kipchaks on the Volga. Still estimates, and drawn as soft glows for that reason.
