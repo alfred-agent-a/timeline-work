@@ -220,9 +220,10 @@ if (polityAt(NATIONS_HANDOFF_YEAR - 1).length < 60) fail(`${NATIONS_HANDOFF_YEAR
   }
 }
 for (const y of [NATIONS_HANDOFF_YEAR, 1848, 1871, 1900, 1913, 1920, 1960, 2025]) {
-  const leftover = polityAt(y);
+  const lasting = new Set(spatialEntities.filter((e) => e.lastsTo > y).map((e) => e.id)); // Day 125: African states that outlived 1815
+  const leftover = polityAt(y).filter((f) => !lasting.has(f.entityId));
   if (leftover.length) fail(`${y}: schematic polities double-paint over nations: ${[...new Set(leftover.map((f) => f.entityId))].join(', ')}`);
-  if (getActiveSchematicOverlaysAtYear(y).some(({ entity }) => !['people', 'presence', 'indigenous'].includes(entity.type))) {
+  if (getActiveSchematicOverlaysAtYear(y).some(({ entity }) => !['people', 'presence', 'indigenous'].includes(entity.type) && !lasting.has(entity.id))) {
     fail(`${y}: sidebar still lists schematic polities`);
   }
   if (!getGlobePolygonFeatures(y).some((f) => f.entityType === 'presence')) fail(`${y}: presence wash missing`);

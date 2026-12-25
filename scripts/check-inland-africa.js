@@ -64,7 +64,7 @@ for (const e of inlandAfricaPolities) {
   if ((e.overlays || []).length < 3) fail(`${e.id} has fewer than 3 keyframes`);
   if (!(e.timelineItemIds || []).length) fail(`${e.id} missing timelineItemIds`);
   for (const t of e.timelineItemIds || []) if (!civIds.has(t)) fail(`${e.id} links missing timeline entry ${t}`);
-  if (e.overlays.some((o) => o.year > 1815)) fail(`${e.id} has a keyframe after 1815 (nations layer takes over)`);
+  if (e.overlays.some((o) => o.year > 1815 && !(o.year < e.lastsTo))) fail(`${e.id} has a keyframe after 1815 (nations layer takes over)`);
 }
 
 const byId = new Map(spatialEntities.map((e) => [e.id, e]));

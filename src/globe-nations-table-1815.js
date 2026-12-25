@@ -398,7 +398,7 @@ export const NATION_ENTITIES_1815 = [
   // the treaty year; effective control of the interior often came much later)
   // =========================================================================
   state('sudan', 'Sudan', [
-    colony('ottoman-empire', 1821, 1874, 'SDN', 'Turco-Egyptian Sudan', { note: 'Conquered by Muhammad Ali’s Egypt from 1820–21.' }),
+    colony('ottoman-empire', 1821, 1874, `SDN ${neg('SD-DE SD-DN SD-DS SD-DW')}`, 'Turco-Egyptian Sudan', { note: 'Conquered by Muhammad Ali’s Egypt from 1820–21. Darfur stayed independent until 1874.' }),
     colony('ottoman-empire', 1874, 1885, 'SDN SDS', 'Turco-Egyptian Sudan', { note: 'Darfur and Equatoria added in the 1870s.' }),
     p(1885, 1899, 'SDN', { name: 'Mahdist State', note: 'Khartoum fell to the Mahdi in January 1885; defeated at Omdurman in 1898.' }),
     colony('uk', 1899, END, 'SDN SDS', 'Anglo-Egyptian Sudan'),
@@ -535,7 +535,6 @@ export const NATION_ENTITIES_1815 = [
   ], { timelineItemIds: PORT }),
   state('gaza-empire', 'Gaza Empire', [p(1828, 1895, GAZA, { name: 'Gaza Empire (Nguni)' })]),
   state('madagascar', 'Madagascar', [
-    p(1817, 1896, 'MDG', { name: 'Kingdom of Madagascar (Merina)', note: 'Recognised by Britain in 1817; the Merina never controlled the whole island.' }),
     colony('france', 1896, END, 'MDG', 'Madagascar (French)'),
   ], { timelineItemIds: FREN }),
   state('comoros', 'Comoros', [colony('france', 1886, END, 'COM', 'Comoros (French)')], { timelineItemIds: FREN }),
