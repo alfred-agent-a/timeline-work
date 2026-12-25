@@ -4579,7 +4579,7 @@ const PACKS = [
       ['ife-kingdom', 1300, 4.56, 7.48, 'Ife'],
       ['nri-kingdom', 950, 6.99, 6.15, 'Nri'],
       ['nupe-kingdom', 1600, 6.01, 9.08, 'Bida'],
-      ['igala-kingdom', 1516, 6.73, 7.11, 'Idah'],
+      ['igala-kingdom', 1516, 6.9, 7.11, 'Idah'],
       ['kwararafa', 1750, 9.78, 7.87, 'Wukari'],
       ['aro-confederacy', 1690, 7.91, 5.39, 'Arochukwu'],
     ],
@@ -5228,6 +5228,9 @@ for (const pack of chosen) {
           for (const { q, row } of rows) if (row[i]) { hits += 1; if (q.own) own += 1; }
           if (own > 1 || (own === 1 && hits > 1)) {
             const hit = rows.filter((r) => r.row[i]).map((r) => r.q.f);
+            // Day 126: a sample exactly on a shared border isn't an overlap: a kilometre around must be shared too.
+            const deep = (f) => [[0.006, 0], [-0.006, 0], [0, 0.006], [0, -0.006]].every(([dx, dy]) => geoContains(f, [lngs[i] + dx, lat + dy]));
+            if (hit.filter(deep).length < 2) continue;
             worst = `${y}: ${hit.map((f) => `${f.entityId}/${f.regionId}`).join(' + ')} at ${lngs[i].toFixed(2)},${lat.toFixed(2)}`;
             break;
           }

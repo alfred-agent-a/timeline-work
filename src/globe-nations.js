@@ -506,7 +506,7 @@ export function getGlobePolygonFeatures(year, { hidePolities = false, fineShapes
   if (!topo || y < HEAD_START_FROM) return schematic;
   if (y < NATIONS_HANDOFF_YEAR) {
     const hidden = hiddenByHeadStart(y);
-    const drawn = hidden.size ? schematic.filter((f) => !hidden.has(`${f.entityId}/*`) && !hidden.has(`${f.entityId}/${f.regionId}`)) : schematic;
+    const drawn = hidden.size ? schematic.filter((f) => !hidden.has(`${f.entityId}/*`) && !hidden.has(`${f.entityId}/${String(f.regionId).replace(/~\d+$/, '')}`)) : schematic;
     if (hidePolities) return drawn;
     // Hand-drawn states firm up over the 1700s, so they meet the nations layer at a similar strength.
     const firm = 1 + 0.3 * Math.max(0, Math.min(1, (y - 1700) / 100));

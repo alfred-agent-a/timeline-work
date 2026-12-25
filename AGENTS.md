@@ -32,7 +32,7 @@ Then open the pull request at `https://github.com/arthur-fox/the-everything-time
 
 ## Before you merge
 
-- `npm run build` runs every check (about 3 minutes) and must pass.
+- `npm run build` runs every check (about 3 minutes, or 6 after a change to any shape, because outlines are fitted to land again) and must pass.
 - Passing checks don't prove that the page works, so open the built site too, on a desktop and a phone size. At least:
   - load `/`, wait for the globe, then press **Timeline**. The site opens on the globe, and the timeline was once blank after exactly this;
   - scrub across a few centuries and zoom in close. Leave it still for ten seconds: nothing should flicker or reload;

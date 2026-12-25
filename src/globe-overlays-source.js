@@ -9,6 +9,8 @@
  *
  * Add a pack: import it here, append its polities, then apply its shape fixes at the end.
  */
+import { fitStatesCached } from './globe-fit-cached.js';
+import { resolveRegionHoles } from './globe-holes.js';
 import { africaStateEntities, extendAfricanStates, applyAfricaTrims } from './globe-pack-africa-states.js';
 import { applyStateRedraw } from './globe-state-redraw.js';
 import { applyPeopleRedraw } from './globe-people-redraw.js';
@@ -6886,7 +6888,11 @@ applyPeopleRedraw(spatialEntities);
 // Day 123 — Mongol dates 1218–1221, and sketched states given smooth outlines; see globe-state-redraw.js.
 applyStateRedraw(spatialEntities, resolveRegionRing);
 // Last, so the trims start from the finished outlines (the build script asks for the untrimmed ones).
-if (!globalThis.process?.env?.NO_AFRICA_TRIMS) applyAfricaTrims(spatialEntities);
+if (!globalThis.process?.env?.NO_AFRICA_TRIMS) {
+  applyAfricaTrims(spatialEntities);
+  // Day 126 — every sketched state fitted to real coasts and districts. Must stay last; see globe-fit.js.
+  if (!process.env.NO_FIT) fitStatesCached(spatialEntities, { ringOf: resolveRegionRing, holesOf: resolveRegionHoles });
+}
 
 // The baked version loads shapes by period; from source they are always all here.
 export const globeShapesReady = () => true;

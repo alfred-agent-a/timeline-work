@@ -156,7 +156,7 @@ for (const [id, note] of Object.entries(lidarShapeNotes)) {
   if (!e) { fail(`note: entity ${id} missing`); continue; }
   for (const [y, patch] of Object.entries(note.keyframes || {})) {
     const kf = e.overlays.find((o) => o.year === Number(y));
-    if (!kf || kf.confidence !== patch.confidence) fail(`note: ${id} @ ${y} did not get its certainty note`);
+    if (!kf || JSON.stringify(kf.confidence) !== JSON.stringify(patch.confidence)) fail(`note: ${id} @ ${y} did not get its certainty note`);
     else if (!isValidConfidence(kf.confidence) || !/et al\. 20\d\d/.test(kf.confidence.reason)) fail(`note: ${id} @ ${y} must cite a survey (Author et al. YEAR)`);
     else notes++;
   }

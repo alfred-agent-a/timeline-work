@@ -349,8 +349,11 @@ function regionMeta(region) {
  *   Day 32: optional inner-ring resolver (ocean gaps). Omit → no holes.
  * @returns {{ regionId: string, regionName: string, ring: [number,number][], holes: { id: string, name: string, ring: [number,number][] }[], opacity: number, morphT: number, rawT: number, approximation: string }[]}
  */
+const VISIBLE_AT_ONCE = new Set(['abbasid-caliphate', 'mongol-empire']); // from 750 and 1206
 export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace, resolveHoles = null) {
-  const edge = lifespanEdgeFactor(year, lifespan, edgeGrace);
+  let edge = lifespanEdgeFactor(year, lifespan, edgeGrace);
+  // A state's first year belongs to whoever it replaces; these two replace nobody still drawn that year.
+  if (edge < 0.35 && VISIBLE_AT_ONCE.has(entity.id) && year >= lifespan?.start && year < lifespan?.start + 4) edge = 0.35;
   if (edge <= 0) return [];
 
   const { prev, next, t: rawT } = findBracketingOverlays(entity.overlays || [], year);
@@ -402,7 +405,8 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
       // Day 22: smoothstep so distant colony fragments ease in softer than linear.
       const fadeIn = smoothstep01(t);
       const bCw = ensureClockwise(b.ring);
-      const f = Math.max(0.12, 0.15 + 0.85 * fadeIn);
+      if (entity.fitted && fadeIn === 0) continue;
+      const f = entity.fitted ? 1 : Math.max(0.12, 0.15 + 0.85 * fadeIn);
       ring = scaleRingTowardCentroid(bCw, f);
       if (bCw && b.holes.length) holes = scaleHolesWithOuter(b.holes, ringCentroid(bCw), f);
       regionOpacity = baseOpacity * Math.max(0.15, fadeIn);
@@ -410,7 +414,8 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
       // Fade out: shrink as t → 1 (smoothstep soften)
       const fadeOut = smoothstep01(1 - t);
       const aCw = ensureClockwise(a.ring);
-      const f = Math.max(0.12, 0.15 + 0.85 * fadeOut);
+      if (entity.fitted && fadeOut === 0) continue;
+      const f = entity.fitted ? 1 : Math.max(0.12, 0.15 + 0.85 * fadeOut);
       ring = scaleRingTowardCentroid(aCw, f);
       if (aCw && a.holes.length) holes = scaleHolesWithOuter(a.holes, ringCentroid(aCw), f);
       regionOpacity = baseOpacity * Math.max(0.15, fadeOut);
@@ -420,7 +425,7 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
 
     // Soft dissolve near lifespan edges (shrink + fade) — Day 21: gentler shrink floor
     const edgeScale = 0.4 + 0.6 * edge;
-    if (edge < 0.999) {
+    if (edge < 0.999 && !entity.fitted) {
       // Holes scale about the *outer* centroid with the same factor so they stay inside.
       if (holes.length) holes = scaleHolesWithOuter(holes, ringCentroid(ring), edgeScale);
       ring = scaleRingTowardCentroid(ring, edgeScale);
