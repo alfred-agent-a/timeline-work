@@ -402,7 +402,7 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
       // Day 22: smoothstep so distant colony fragments ease in softer than linear.
       const fadeIn = smoothstep01(t);
       const bCw = ensureClockwise(b.ring);
-      const f = Math.max(0.12, 0.15 + 0.85 * fadeIn);
+      const f = entity.fitted ? 1 : Math.max(0.12, 0.15 + 0.85 * fadeIn);
       ring = scaleRingTowardCentroid(bCw, f);
       if (bCw && b.holes.length) holes = scaleHolesWithOuter(b.holes, ringCentroid(bCw), f);
       regionOpacity = baseOpacity * Math.max(0.15, fadeIn);
@@ -410,7 +410,7 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
       // Fade out: shrink as t → 1 (smoothstep soften)
       const fadeOut = smoothstep01(1 - t);
       const aCw = ensureClockwise(a.ring);
-      const f = Math.max(0.12, 0.15 + 0.85 * fadeOut);
+      const f = entity.fitted ? 1 : Math.max(0.12, 0.15 + 0.85 * fadeOut);
       ring = scaleRingTowardCentroid(aCw, f);
       if (aCw && a.holes.length) holes = scaleHolesWithOuter(a.holes, ringCentroid(aCw), f);
       regionOpacity = baseOpacity * Math.max(0.15, fadeOut);
@@ -420,7 +420,7 @@ export function morphEntityAtYear(entity, year, resolveRing, lifespan, edgeGrace
 
     // Soft dissolve near lifespan edges (shrink + fade) — Day 21: gentler shrink floor
     const edgeScale = 0.4 + 0.6 * edge;
-    if (edge < 0.999) {
+    if (edge < 0.999 && !entity.fitted) {
       // Holes scale about the *outer* centroid with the same factor so they stay inside.
       if (holes.length) holes = scaleHolesWithOuter(holes, ringCentroid(ring), edgeScale);
       ring = scaleRingTowardCentroid(ring, edgeScale);

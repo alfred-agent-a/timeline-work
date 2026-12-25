@@ -410,6 +410,10 @@
             "$ref": "#/definitions/source"
           }
         },
+        "fitted": {
+          "type": "boolean",
+          "description": "Day 126: set by src/globe-fit.js on states whose sketched outline was fitted to real land. Not written by hand."
+        },
         "lastsTo": {
           "type": "integer",
           "minimum": 1815,
