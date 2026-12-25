@@ -285,9 +285,8 @@ function buildFeatureCandidates(features) {
   const byEntity = new Map();
   for (const f of features) {
     const type = f.entityType || f.properties?.entityType;
-    if (type === 'presence') continue;
     const entityId = f.entityId || f.properties?.entityId;
-    if (!entityId) continue;
+    if (!entityId || entityId.startsWith('lidar-')) continue; // lidar finds have pins
     let anchor = null;
     if (type === 'nation' && Array.isArray(f.labelAnchor)) {
       const [lng, lat, areaKm2, clearKm] = f.labelAnchor;
@@ -312,7 +311,7 @@ function buildFeatureCandidates(features) {
     const { f, type, anchor } = g;
     const r = Math.sqrt(g.area / Math.PI);
     const clear = Math.max(anchor.distKm || 0, 1);
-    if (type === 'people') {
+    if (type === 'people' || type === 'presence') {
       // Big peoples only, and not over the nations-era map (they sit dimmed under it).
       if (g.area < 120000 || f.nationsEraDim) continue;
       const text = shortOverlayLabel(f.name || f.properties?.name);
@@ -321,7 +320,7 @@ function buildFeatureCandidates(features) {
         makeCandidate({
           key: g.entityId, kind: 'people', text, entityId: g.entityId, lat: anchor.lat, lng: anchor.lng,
           size: mobile ? 10 : 11, upper: false, spacing: 0.02, weight: 500, italic: true, tier: 'p',
-          fitKm: Math.max(clear * 1.6, r * 0.7), fit: 0.9, prio: r * 0.45, cls: 'is-people',
+          fitKm: Math.max(clear * 1.6, r * 0.7), fit: 0.9, prio: r * (type === 'people' ? 0.45 : 0.3), cls: 'is-people',
         }),
       );
       continue;

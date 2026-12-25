@@ -33,7 +33,7 @@ export const PRESENCE_PACK_2_IDS = [
 export const presencePack2Entities = [
   {
     id: 'yangtze-presence',
-    name: 'Yangtze rice belt presence',
+    name: 'Yangtze rice farmers',
     color: '#065F46',
     type: 'presence',
     description:
@@ -68,7 +68,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'ethiopian-highlands-presence',
-    name: 'Ethiopian highlands presence',
+    name: 'Ethiopian highland farmers',
     color: '#86EFAC',
     type: 'presence',
     description:
@@ -96,7 +96,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'east-southern-africa-presence',
-    name: 'East & Southern Africa farming presence',
+    name: 'East African farmers',
     color: '#FDA4AF',
     type: 'presence',
     description:
@@ -129,7 +129,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'eastern-woodlands-presence',
-    name: 'Eastern Woodlands presence',
+    name: 'Eastern Woodlands peoples',
     color: '#C4B5FD',
     type: 'presence',
     description:
@@ -160,7 +160,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'amazonia-presence',
-    name: 'Amazonia presence',
+    name: 'Amazonian peoples',
     color: '#FDE68A',
     type: 'presence',
     description:
@@ -194,7 +194,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'japan-archipelago-presence',
-    name: 'Japan archipelago presence',
+    name: 'Peoples of Japan',
     color: '#99F6E4',
     type: 'presence',
     description:
@@ -225,7 +225,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'aboriginal-australia-presence',
-    name: 'Aboriginal Australia presence',
+    name: 'Aboriginal Australians (wider)',
     color: '#BEF264',
     type: 'presence',
     description:
@@ -260,7 +260,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'new-guinea-highlands-presence',
-    name: 'New Guinea highlands presence',
+    name: 'New Guinea farmers',
     color: '#F9A8D4',
     type: 'presence',
     description:
@@ -291,7 +291,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'eurasian-steppe-presence',
-    name: 'Eurasian steppe presence',
+    name: 'Steppe herders',
     color: '#7DD3FC',
     type: 'presence',
     description:
@@ -325,7 +325,7 @@ export const presencePack2Entities = [
   },
   {
     id: 'pacific-islands-presence',
-    name: 'Pacific islands presence',
+    name: 'Pacific islanders',
     color: '#FCD9B6',
     type: 'presence',
     description:

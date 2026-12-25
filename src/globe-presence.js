@@ -34,7 +34,7 @@ export const PRESENCE_PACK_IDS = [
 export const presenceEntities = [
   {
     id: 'fertile-crescent-presence',
-    name: 'Fertile Crescent presence',
+    name: 'Fertile Crescent farmers',
     color: '#78350F',
     type: 'presence',
     description:
@@ -139,7 +139,7 @@ export const presenceEntities = [
   },
   {
     id: 'nile-valley-presence',
-    name: 'Nile Valley presence',
+    name: 'Nile Valley farmers',
     color: '#0E7490',
     type: 'presence',
     description:
@@ -230,7 +230,7 @@ export const presenceEntities = [
   },
   {
     id: 'yellow-river-presence',
-    name: 'Yellow River presence',
+    name: 'Yellow River farmers',
     color: '#FCD34D',
     type: 'presence',
     description:
@@ -314,7 +314,7 @@ export const presenceEntities = [
   },
   {
     id: 'indus-gangetic-presence',
-    name: 'Indus–Gangetic presence',
+    name: 'Indus and Ganges farmers',
     color: '#4ADE80',
     type: 'presence',
     description:
@@ -405,7 +405,7 @@ export const presenceEntities = [
   },
   {
     id: 'mesoamerica-presence',
-    name: 'Mesoamerica presence',
+    name: 'Mesoamerican farmers',
     color: '#F87171',
     type: 'presence',
     description:
@@ -496,7 +496,7 @@ export const presenceEntities = [
   },
   {
     id: 'andean-presence',
-    name: 'Andean presence',
+    name: 'Andean farmers and herders',
     color: '#A78BFA',
     type: 'presence',
     description:
@@ -587,7 +587,7 @@ export const presenceEntities = [
   },
   {
     id: 'west-africa-sahel-presence',
-    name: 'West Africa / Sahel presence',
+    name: 'Sahel farmers and herders',
     color: '#FDBA74',
     type: 'presence',
     description:
@@ -678,7 +678,7 @@ export const presenceEntities = [
   },
   {
     id: 'temperate-europe-presence',
-    name: 'Temperate Europe presence',
+    name: 'European farmers',
     color: '#93C5FD',
     type: 'presence',
     description:
@@ -785,7 +785,7 @@ export const presenceEntities = [
   },
   {
     id: 'southeast-asia-presence',
-    name: 'Southeast Asia presence',
+    name: 'Southeast Asian farmers',
     color: '#6EE7B7',
     type: 'presence',
     description:

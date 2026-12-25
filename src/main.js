@@ -17,7 +17,7 @@ import { warsItems, warsCategories } from './wars.js';
 import { cosmicHistoryItems, cosmicHistoryCategories, COSMIC_LOG_MIN, COSMIC_LOG_MAX } from './cosmic-history.js';
 import COUNTRIES_INDEX from './generated/countries-index.json';
 import { currentTheme, initTheme, toggleTheme } from './theme.js';
-import { GLOBE_LAYER_KEYS, NATIONS_START as GLOBE_NATIONS_START } from './globe-constants.js';
+import { GLOBE_LAYER_KEYS, QUIET_GLOWS, glowColor, NATIONS_START as GLOBE_NATIONS_START } from './globe-constants.js';
 
 // Day 51: all globe code + content is one lazy chunk (src/globe-app.js). `G` is its module
 // once loaded; setter calls made before that are queued and replayed in order.
@@ -296,14 +296,14 @@ let compareMode = false;
 let globeFullscreen = false;
 /**
  * Day 121 (Arthur: "the globe has too much info right now"): the globe opens with states, names,
- * cities and events. Presence, trade routes, migrations and lidar finds are a tap away under
+ * cities and events. Trade routes, migrations and lidar finds are a tap away under
  * "More layers". Peoples show by themselves until PEOPLES_AUTO_UNTIL, when there are few states to
  * draw and an empty land would look uninhabited; after that only if someone turns them on.
  */
 const PEOPLES_AUTO_UNTIL = -500;
 let globePeoplesAuto = true; // false once the reader (or a link) has chosen
-/** Day 40: map layers that are off now ('polities' | 'peoples' | 'presence'). */
-let globeHiddenLayers = new Set(['peoples', 'presence']);
+/** Day 40: map layers that are off now ('polities' | 'peoples'). */
+let globeHiddenLayers = new Set(['peoples']);
 // Day 42: country / place labels on the globe (key toggle; `&labels=0` when off).
 let globeLabelsOn = true;
 // Day 44: certainty styling on the globe (solid / soft / dotted edges; `&certainty=0` when off).
@@ -618,9 +618,8 @@ function syncDeepLinkUrl() {
       if (!globeFullscreen) params.set('fullscreen', '0');
       // Only what differs from the defaults (peoples follow the year until someone chooses).
       const chosenOff = [globeHiddenLayers.has('polities') && 'polities', !globePeoplesAuto && globeHiddenLayers.has('peoples') && 'peoples'].filter(Boolean);
-      const chosenOn = [!globePeoplesAuto && !globeHiddenLayers.has('peoples') && 'peoples', !globeHiddenLayers.has('presence') && 'presence'].filter(Boolean);
       if (chosenOff.length) params.set('hide', chosenOff.join(','));
-      if (chosenOn.length) params.set('show', chosenOn.join(','));
+      if (!globePeoplesAuto && !globeHiddenLayers.has('peoples')) params.set('show', 'peoples');
       if (!globeLabelsOn) params.set('labels', '0');
       if (!globeCertaintyOn) params.set('certainty', '0');
       if (!globeCitiesOn) params.set('cities', '0');
@@ -955,11 +954,11 @@ function applyDeepLinkFromUrl() {
       centerTimelineOnYear(year);
     }
 
-    // Day 40: ?hide=peoples,presence (also accepts "nations" for polities).
-    // Day 121: ?show=peoples,presence turns on layers that are off by default.
+    // Day 40: ?hide=peoples (also accepts "nations" for polities). Day 121: ?show=peoples.
+    // Day 122: presence is part of peoples. Old links that show it show peoples; hiding it does nothing.
     if (hideRaw != null || showRaw != null) {
       const off = parseHiddenLayersParam(hideRaw);
-      const on = parseHiddenLayersParam(showRaw);
+      const on = parseHiddenLayersParam(String(showRaw || '').replace(/presence/gi, 'peoples'));
       const next = new Set(globeHiddenLayers);
       for (const k of off) next.add(k);
       for (const k of on) next.delete(k);
@@ -3538,13 +3537,13 @@ const GLOBE_YEAR_MAX = 2025;
 let globeYear = 117;
 
 const GLOBE_YEAR_CAPTIONS = [
-  { year: -3000, text: 'Around 3000 BCE — Presence (soft wash): early Nile / Fertile Crescent / Yellow River inhabited belts (approximate).' },
+  { year: -3000, text: 'Around 3000 BCE — Farming communities along the Nile, the Yellow River and the Fertile Crescent (approximate).' },
   { year: -2500, text: 'Around 2500 BCE — Early Bronze Age: Sumerian cities and Old Kingdom Egypt on the Nile (approximate).' },
   { year: -2000, text: 'Around 2000 BCE — Middle Kingdom Egypt and Mesopotamian city worlds (approximate).' },
   { year: -500, text: 'Around 500 BCE — Classical polities plus Celtic / Scythian / Amazigh people footprints (approximate).' },
   { year: 117, text: 'Around 117 CE — Rome, Han, Parthia, and Kushan spheres across Eurasia (approximate).' },
   { year: 800, text: 'Around 800 CE — Carolingian, Abbasid, Byzantine, Tang worlds; Slavic / Bantu / Turkic / Polynesian peoples (approximate).' },
-  { year: 900, text: 'Around 900 CE — Peoples (hatched): Slavs, Ancestral Puebloans, Amazigh, Polynesian triangle footholds (approximate).' },
+  { year: 900, text: 'Around 900 CE — Slavs, Ancestral Puebloans, Amazigh, Polynesian triangle footholds (approximate).' },
   { year: 1279, text: 'Around 1279 CE — Mongol peak with Song, Delhi, and Mali neighbours on the map (approximate).' },
   { year: 1492, text: '1492 CE — Iberia at contact; Aztec, Inca, Ming, and Ottoman worlds still dominate their regions (approximate).' },
   { year: 1700, text: 'Around 1700 CE — Ottoman, Mughal, Qing, Spanish, Russian, and early British reach (approximate).' },
@@ -3714,10 +3713,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ------------------------------------------------------------
-// Day 40 — map-key layer toggles (Arthur: "toggle on/off Polities/Peoples/Presence in
+// Day 40 — map-key layer toggles (Arthur: "toggle on/off Polities/Peoples in
 // full-screen mode … keep them all on by default"). The key items are buttons in both the
 // normal and full-screen globe; the state lives in `globeHiddenLayers`, survives entering /
-// leaving full screen, and goes in the URL as ?hide=peoples,presence. "Polities" covers the
+// leaving full screen, and goes in the URL as ?hide= / ?show=. "Polities" covers the
 // hand-drawn empires and, from 1815, the nations (the key relabels itself at the handoff).
 // ------------------------------------------------------------
 function parseHiddenLayersParam(raw) {
@@ -3726,13 +3725,12 @@ function parseHiddenLayersParam(raw) {
     const k = part.trim().toLowerCase();
     if (k === 'nations' || k === 'nation' || k === 'polity' || k === 'polities') out.add('polities');
     else if (k === 'people' || k === 'peoples') out.add('peoples');
-    else if (k === 'presence') out.add('presence');
   }
   return out;
 }
 
 function syncGlobeLegendToggleUI() {
-  const labels = { polities: 'polities', peoples: 'peoples', presence: 'presence' };
+  const labels = { polities: 'polities', peoples: 'peoples' };
   document.querySelectorAll('.globe-legend-item[data-layer]').forEach((btn) => {
     const key = btn.dataset.layer;
     const hidden = globeHiddenLayers.has(key);
@@ -3741,6 +3739,11 @@ function syncGlobeLegendToggleUI() {
     btn.setAttribute('aria-pressed', hidden ? 'false' : 'true');
     btn.title = hidden ? `Show ${noun}` : `Hide ${noun}`;
   });
+}
+
+/** Which key item a shape belongs to: communities without a name count as peoples (Day 122). */
+function globeLayerKeyForType(type) {
+  return type === 'people' || type === 'presence' ? 'peoples' : 'polities';
 }
 
 /** Peoples come and go with the year until the reader decides (see PEOPLES_AUTO_UNTIL). */
@@ -3762,7 +3765,7 @@ function setGlobeLayersHidden(keys, { syncUrl = true, chosen = false } = {}) {
   if (selectedGlobeEntityId) {
     const sel = selectedGlobeEntityId;
     const type = !G ? null : G.isNationEntityId(sel) ? 'nation' : G.getSpatialEntityById(sel)?.type;
-    const key = type === 'people' ? 'peoples' : type === 'presence' ? 'presence' : 'polities';
+    const key = globeLayerKeyForType(type);
     if (globeHiddenLayers.has(key)) clearGlobeEntitySelection({ syncUrl: false, closeDetail: true });
   }
   globeSet('setGlobeHiddenLayers', globeHiddenLayers);
@@ -4231,7 +4234,8 @@ function selectGlobeEntity(entityId, { syncUrl = true, openDetail = true, fromDe
   }
 
   // Day 40: selecting something on a hidden layer (sidebar, deep link) switches that layer back on.
-  revealGlobeLayerFor(entity.type === 'people' ? 'peoples' : entity.type === 'presence' ? 'presence' : 'polities');
+  if (entity.id.startsWith('lidar-')) setGlobeExtraShown('lidar', true, { syncUrl: false });
+  else revealGlobeLayerFor(globeLayerKeyForType(entity.type));
 
   // Ensure layer shows this entity type when selecting from a filtered view
   const layer = G.getOverlayLayerFilter();
@@ -4277,7 +4281,7 @@ function selectGlobeEntity(entityId, { syncUrl = true, openDetail = true, fromDe
     const dateLabel = formatGlobeEntityDateLabel(entity);
     const relatedItems = resolveRelatedTimelineItems(entity);
     const typeLabel =
-      entity.type === 'people' ? 'People' : entity.type === 'presence' ? 'Presence' : 'Polity';
+      entity.id.startsWith('lidar-') ? 'Lidar find' : globeLayerKeyForType(entity.type) === 'peoples' ? 'People' : 'Polity';
     const eraName = G.entityNameAt(entity, globeYear);
     showDetail(
       eraName,
@@ -4292,7 +4296,10 @@ function selectGlobeEntity(entityId, { syncUrl = true, openDetail = true, fromDe
         dateLabel,
         kind: 'globe-entity',
         relatedItems,
-        confidence: confidenceForEntity(entity, globeYear, G.getActiveOverlaysAtYear(globeYear, [entity])[0]?.overlay || null),
+        confidence: {
+          ...confidenceForEntity(entity, globeYear, G.getActiveOverlaysAtYear(globeYear, [entity])[0]?.overlay || null),
+          ...(globeLayerKeyForType(entity.type) === 'peoples' && !entity.id.startsWith('lidar-') ? { drawnSentence: 'Drawn as a soft glow with no edge, because there was no border.' } : {}),
+        },
       },
     );
   }
@@ -4383,18 +4390,19 @@ function updateGlobeOverlayPanel() {
   if (globeOverlayEmpty) globeOverlayEmpty.classList.add('hidden');
 
   for (const { entity, overlay } of active) {
+    if (QUIET_GLOWS.has(entity.id) && entity.id !== selectedGlobeEntityId) continue;
     const li = document.createElement('li');
     li.className = 'globe-overlay-list-entry';
-    const isPeople = entity.type === 'people';
-    const isPresence = entity.type === 'presence';
+    const isLidar = entity.id.startsWith('lidar-');
+    const isPeople = !isLidar && globeLayerKeyForType(entity.type) === 'peoples';
     const selected = selectedGlobeEntityId === entity.id;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className =
       'globe-overlay-item' +
-      (isPresence ? ' is-presence' : isPeople ? ' is-people' : ' is-polity') +
+      (isPeople ? ' is-people' : ' is-polity') +
       (selected ? ' is-selected' : '') +
-      (globeHiddenLayers.has(isPresence ? 'presence' : isPeople ? 'peoples' : 'polities') ? ' is-layer-hidden' : '');
+      ((isLidar ? !globeLidarOn : globeHiddenLayers.has(isPeople ? 'peoples' : 'polities')) ? ' is-layer-hidden' : '');
     btn.dataset.entityId = entity.id;
     btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
     btn.setAttribute('aria-label', 'Show details for ' + entity.name);
@@ -4402,10 +4410,10 @@ function updateGlobeOverlayPanel() {
     const swatch = document.createElement('span');
     swatch.className =
       'globe-overlay-swatch' +
-      (isPresence ? ' is-presence' : isPeople ? ' is-people' : '');
-    // Day 35: swatches mirror the globe styling (peoples hatched, presence soft wash).
+      (isPeople ? ' is-people' : '');
+    // Swatches mirror the globe: a soft glow for peoples, solid for states.
     swatch.style.background = isPeople
-      ? `repeating-linear-gradient(45deg, ${entity.color} 0 2px, transparent 2px 4px)`
+      ? `radial-gradient(closest-side, ${glowColor(entity.type, entity.color)} 35%, transparent)`
       : entity.color;
     swatch.setAttribute('aria-hidden', 'true');
 
@@ -4421,7 +4429,7 @@ function updateGlobeOverlayPanel() {
 
     const badge = document.createElement('span');
     badge.className = 'globe-overlay-type-badge';
-    badge.textContent = isPresence ? 'Presence' : isPeople ? 'People' : 'Polity';
+    badge.textContent = isLidar ? 'Lidar find' : isPeople ? 'People' : 'Polity';
 
     nameRow.appendChild(name);
     nameRow.appendChild(badge);
