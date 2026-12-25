@@ -6735,8 +6735,8 @@ for (const ent of francePolities) {
   else spatialEntities.push(ent);
 }
 
-// Day 127 — Germany globe refinement (globe-pack-germany.js): eight pre-1815 polities on 12
-// German pieces (843–1813).
+// Day 127 — Germany (globe-pack-germany.js): East Francia, the territorial states of 1251–1500, and what the
+// nations layer lacks after that.
 for (const ent of germanyPolities) {
   const k = spatialEntities.findIndex((e) => e.id === ent.id);
   if (k >= 0) spatialEntities[k] = ent;

@@ -122,7 +122,7 @@ export const HEAD_START = [
   ['mexico', [[1777, 'New Spain (Spanish)', col('spain')]], { hides: ['spanish-new-spain/*', 'spanish-borderlands/*'] }],
   ['puerto-rico', [[1508, 'Puerto Rico (Spanish)', col('spain')]]],
   ['guyana', [[1750, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1781, 'Guiana (British-occupied)', col('uk')], [1782, 'Guiana (French-occupied)', col('france')], [1784, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1796, 'Guiana (British-occupied)', col('uk')], [1802, 'Dutch Guiana (Essequibo, Demerara and Berbice)', col('netherlands')], [1803, 'British Guiana', col('uk')]]],
-  ['suriname', [[1667, 'Surinam (Dutch)', col('netherlands')]]],
+  ['suriname', [[1667, 'Surinam (Dutch)', col('netherlands')]], { hides: ['colonial-americas/dutch-guiana'] }],
   ['french-guiana', [[1750, 'French Guiana', col('france')], [1809, 'French Guiana (Portuguese-occupied)', col('portugal')]]],
   ['ruperts-land', [[1763, 'Rupert’s Land (Hudson’s Bay Company)', col('uk', { note: 'Claimed by royal charter in 1670; in practice a few trading posts on Indigenous land.' })]], { hides: ['hudsons-bay-company/*'] }],
   ['trinidad', [[1530, 'Trinidad (Spanish)', col('spain')], [1797, 'Trinidad and Tobago (British)', col('uk')]]],
@@ -146,5 +146,8 @@ export const SUCCESSOR = {
   'khiva-khanate': 'khiva', 'kazakh-khanate-early': 'kazakh-khanate', 'sikh-empire': 'sikh-empire', 'gorkha-kingdom': 'nepal',
   'maratha-empire': 'maratha', 'khanate-of-kalat': 'kalat', 'talpur-sindh': 'sindh', 'alaouite-sultanate': 'morocco',
   'muhammad-ali-egypt': 'egypt', 'sokoto-caliphate': 'sokoto', 'ethiopian-empire': 'ethiopia', 'asante-empire': 'ashanti',
-  'aceh-sultanate': 'aceh', 'johor-sultanate': 'johor', 'zanzibar-coast': 'zanzibar', 'haiti-1804': 'haiti',
+  'aceh-sultanate': 'aceh', 'johor-sultanate': 'johor', 'zanzibar-coast': 'zanzibar',
+  'brunswick-luneburg': 'hanover', 'lordship-of-mecklenburg': 'mecklenburg', 'margraviate-of-meissen': 'saxony', 'landgraviate-of-thuringia': 'thuringian-states',
+  'landgraviate-of-hesse': 'hessian-states', 'swabia-wurttemberg': 'wurttemberg-baden', 'duchy-of-bavaria': 'bavaria', 'brandenburg-prussia': 'prussia',
+  'haiti-1804': 'haiti',
 };

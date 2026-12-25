@@ -30,6 +30,14 @@ git push -u work my-change
 
 Then open the pull request at `https://github.com/arthur-fox/the-everything-timeline/compare/main...alfred-agent-a:timeline-work:my-change?expand=1`. Pull requests from the copy may not get a preview link, so test locally.
 
+## Adding or refining a country on the globe
+
+- **See what is already there first.** From 1501 many states come from the nations layer (`src/globe-nations-head-start.js`), not from the country packs. Look at the globe for the country in 900, 1100, 1300, 1450, 1650 and 1810, note the real gaps, and fill only those.
+- **One shape per place per year.** `check-nations.js` fails if a state is drawn twice. Don't raise its limit to get past it.
+- **Look dates and places up** and name the page used. A right date on the wrong district is still wrong: the "Electorate of Saxony" was once drawn over Dresden in 1356, when it was a small duchy round Wittenberg.
+- **Don't cut an empire to pieces** to make room for its parts. Draw the empire while it was the main power, and its parts when they were.
+- **Look at the result.** Numbers of keyframes and "0 overlaps" say nothing about whether a visitor can read the map.
+
 ## Before you merge
 
 - `npm run build` runs every check (about 3 minutes, or 6 after a change to any shape, because outlines are fitted to land again) and must pass.

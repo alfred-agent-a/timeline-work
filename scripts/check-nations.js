@@ -219,6 +219,41 @@ if (polityAt(NATIONS_HANDOFF_YEAR - 1).length < 60) fail(`${NATIONS_HANDOFF_YEAR
     before = n;
   }
 }
+// Day 127: no country is drawn twice. A hand-drawn state may not cover much of a head-start nation in the same year
+// (country packs only compare hand-drawn shapes with each other). Fix: end the hand-drawn one, or list it in `hides`.
+{
+  const TINY = new Set(['nation-hanseatic-cities']); // Hamburg and Bremen: two towns inside other states
+  const inRing = (r, x, y) => {
+    let c = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [a, b] = r[i];
+      const [d, e] = r[j];
+      if (b > y !== e > y && x < ((d - a) * (y - b)) / (e - b) + a) c = !c;
+    }
+    return c;
+  };
+  const boxOf = (r) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [999, 999, -999, -999]);
+  for (const y of [1510, 1560, 1600, 1650, 1700, 1750, 1790, 1805, 1813]) {
+    const shapes = getGlobePolygonFeatures(y)
+      .filter((f) => !['people', 'presence', 'indigenous'].includes(f.entityType))
+      .map((f) => ({ id: f.entityId, polys: (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => [boxOf(p[0]), p]) }));
+    const over = (f, x, la) => f.polys.some(([b, p]) => x >= b[0] && x <= b[2] && la >= b[1] && la <= b[3] && inRing(p[0], x, la) && !p.slice(1).some((h) => inRing(h, x, la)));
+    const drawn = shapes.filter((f) => !f.id.startsWith('nation-'));
+    for (const n of shapes.filter((f) => f.id.startsWith('nation-') && !TINY.has(f.id))) {
+      const pts = [];
+      for (const [b] of n.polys) {
+        const s = Math.max(0.05, Math.sqrt((b[2] - b[0]) * (b[3] - b[1])) / 12);
+        for (let x = b[0] + s / 2; x < b[2]; x += s) for (let la = b[1] + s / 2; la < b[3]; la += s) if (over(n, x, la)) pts.push([x, la]);
+      }
+      if (pts.length < 5) continue;
+      for (const id of new Set(drawn.map((f) => f.id))) {
+        const mine = drawn.filter((f) => f.id === id);
+        const share = pts.filter((p) => mine.some((f) => over(f, ...p))).length / pts.length;
+        if (share > 0.3) fail(`${y}: ${n.id} is drawn twice; ${id} covers ${Math.round(share * 100)}% of it`);
+      }
+    }
+  }
+}
 for (const y of [NATIONS_HANDOFF_YEAR, 1848, 1871, 1900, 1913, 1920, 1960, 2025]) {
   const lasting = new Set(spatialEntities.filter((e) => e.lastsTo > y).map((e) => e.id)); // Day 125: African states that outlived 1815
   const leftover = polityAt(y).filter((f) => !lasting.has(f.entityId));
