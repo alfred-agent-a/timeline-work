@@ -406,7 +406,8 @@ export function fitStatesToLand(spatialEntities, topo, { ringOf, holesOf }) {
       prev = now;
     });
     const later = e.overlays.filter((o) => !frames.includes(o));
-    e.overlays = [...out, ...later].sort((a, b) => a.year - b.year);
+    // The outline is real geography now, so the globe lets it keep its colour nearly to the edge ('simplified', not 'schematic').
+    e.overlays = [...out.map((o) => (o.approximation === 'schematic' || !o.approximation ? { ...o, approximation: 'simplified' } : o)), ...later].sort((a, b) => a.year - b.year);
   }
   clearNeighbours(spatialEntities, sketches, land);
   // Each change takes one year: hold an outline until the year before the next one.
