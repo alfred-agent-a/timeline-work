@@ -161,8 +161,15 @@ const MALACCA_CORE = [[101.6, 2.6], [102.0, 3.2], [102.8, 2.8], [102.6, 2.0], [1
 const MALACCA_PEN = [[100.4, 3.5], [101.0, 5.0], [103.4, 5.2], [104.2, 1.6], [103.4, 1.3], [102.0, 1.9], [100.4, 3.5]];
 const MALACCA_SUMATRA = [[100.5, 1.8], [101.5, 2.2], [103.0, 0.5], [103.8, -0.8], [102.6, -0.6], [100.5, 1.8]];
 const JOHOR = [[102.8, 2.6], [103.2, 2.9], [104.3, 2.2], [104.2, 1.4], [103.4, 1.3], [102.8, 2.6]];
-const JOHOR_WIDE = [[102.6, 2.8], [103.0, 3.8], [103.5, 3.9], [104.3, 2.2], [104.2, 1.4], [103.4, 1.3], [102.6, 2.8]];
-const RIAU = [[104.0, 0.6], [104.1, 1.1], [104.6, 1.1], [104.7, 0.8], [104.3, 0.4], [104.0, 0.6]];
+// With Pahang, joined to Johor from 1623.
+const JOHOR_WIDE = [
+  [102.5, 2.0], [102.8, 2.6], [102.6, 2.9], [101.9, 3.3], [101.4, 3.9], [101.35, 4.6], [102.2, 4.75], [102.8, 4.3], [103.45, 4.25],
+  [103.6, 3.3], [104.4, 2.5], [104.4, 1.2], [103.4, 1.2], [102.5, 2.0],
+];
+// Batam, Bintan and Lingga.
+const RIAU = [[103.8, 0.9], [104.0, 1.25], [104.7, 1.25], [104.85, 0.7], [104.95, -0.3], [104.6, -0.65], [104.2, -0.6], [104.0, 0.4], [103.8, 0.9]];
+// Siak, Kampar and Bengkalis in Sumatra, until Raja Kecil made his own state there in 1722.
+const SIAK = [[100.8, 1.6], [101.3, 2.1], [102.4, 1.6], [103.2, 0.6], [103.1, 0.1], [102.0, 0.3], [101.0, 0.8], [100.8, 1.6]];
 
 const ACEH_CORE = [[95.2, 5.5], [95.6, 5.7], [97.5, 5.2], [97.2, 4.2], [96.0, 4.4], [95.2, 5.5]];
 const ACEH_PEAK = [[95.2, 5.5], [95.6, 5.7], [97.5, 5.2], [99.0, 3.8], [100.0, 2.5], [99.0, 0.0], [98.0, 1.5], [96.5, 3.0], [95.2, 5.5]];
@@ -491,15 +498,19 @@ const malacca = E({
 const johor = E({
   id: 'johor-sultanate', name: 'Johor Sultanate', color: '#38BDF8', type: 'state',
   description: 'The Malacca royal line regrouped at the tip of the peninsula and the Riau islands, fighting Portuguese Malacca and Aceh. Allied with the Dutch it helped take Malacca in 1641, and Johor–Riau remained a major Malay power through the 18th century under its Bugis viceroys.',
-  keyYears: [1530, 1650, 1720, 1800],
+  keyYears: [1528, 1623, 1641, 1722, 1800],
   overlays: [
-    K(1530, 'Johor founded by Malacca’s heirs', [R('johor', 'Johor', JOHOR)]),
-    K(1650, 'Johor after Dutch Malacca', [R('johor', 'Johor', JOHOR_WIDE), R('riau', 'Riau islands', RIAU)]),
-    K(1720, 'Johor–Riau and the Bugis', [R('johor', 'Johor', JOHOR_WIDE), R('riau', 'Riau islands', RIAU)]),
-    K(1800, 'Johor–Riau', [R('johor', 'Johor', JOHOR_WIDE), R('riau', 'Riau islands', RIAU)]),
+    K(1528, 'Johor founded by Malacca’s heirs', [R('johor', 'Johor', JOHOR), R('riau', 'Riau and Lingga', RIAU)]),
+    K(1622, 'Johor before the union with Pahang', [R('johor', 'Johor', JOHOR), R('riau', 'Riau and Lingga', RIAU)]),
+    K(1623, 'Johor and Pahang united', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU)]),
+    K(1641, 'Johor at its height, after Dutch Malacca', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU), R('siak', 'Siak', SIAK)]),
+    K(1721, 'Johor under Raja Kecil', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU), R('siak', 'Siak', SIAK)]),
+    K(1722, 'Johor–Riau and the Bugis; Siak breaks away', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU)]),
+    K(1800, 'Johor–Riau', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU)]),
+    K(1813, 'Johor–Riau', [R('johor', 'Johor and Pahang', JOHOR_WIDE), R('riau', 'Riau and Lingga', RIAU)]),
   ],
   timelineItemIds: ['johor-sultanate'], confidence: CONF.maritime,
-  sources: [W('Johor Sultanate'), W('Johor–Riau')],
+  sources: [W('Johor Sultanate'), W('Pahang Sultanate'), W('Raja Kecil'), W('Riau-Lingga Sultanate')],
 });
 
 const aceh = E({

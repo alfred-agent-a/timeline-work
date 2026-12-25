@@ -203,7 +203,7 @@ const siyu = build({
 const lamu = build({
   id: 'lamu', name: 'Lamu', color: '#2563EB', type: 'state',
   description: 'The town on Lamu Island, continuously inhabited for over 700 years and now the best-preserved Swahili town (a UNESCO World Heritage site). Ruled by its elders (wazee) and long the rival of Pate, it traded mangrove poles, ivory and grain. About 1812 Lamu routed the forces of Pate and the Mazrui of Mombasa on the dunes at Shela; fearing revenge it asked Sayyid Said of Oman for protection, received an Omani governor about 1814 and began Lamu Fort (1813–21), the first step of the Busaidi takeover of the coast.',
-  nameAt: [[1300, 'Lamu'], [1814, 'Lamu (Omani governor)']],
+  nameAt: [[1300, 'Lamu'], [1814, 'Lamu (Omani governor)'], [1856, 'Lamu (under Zanzibar)']],
   timelineItemIds: ['kenya-lamu-archipelago', 'kenya-swahili-city-states', 'kenya-portuguese-omani'], confidence: CONF.town,
   sources: [UNESCO('Lamu Old Town', 1055), W('Battle of Shela'), POUWELS_SHELA],
 }, [

@@ -5,7 +5,7 @@
  * [id, name, [[from, units, name?] …, end], wiki page(s), note]
  *   A trailing `?` on the id: the first or last date was not found in a source we could check.
  *   units: Natural Earth admin-1 codes (MG-… by district name, since its codes repeat). "^N15" keeps the part north of
- *   about 15°, "^W-10" west of 10° W, "^C28,3,1,1" the area round 28° E 3° N, and so on. `end` is the first year without the state; where a
+ *   about 15°, "^W-10" west of 10° W, "^C28,3,1,1" the area round 28° E 3° N, "^B16" the strip within 16 km of the sea, and so on. `end` is the first year without the state; where a
  *   colonial claim in the nations layer covers it earlier, the globe stops there.
  * Dates: Wikipedia's "List of kingdoms and empires in African history" and its older "List of kingdoms in
  * pre-colonial Africa", checked against each other and the pages named here (24 December 2026).
@@ -23,6 +23,9 @@ const MARAVI = 'MW-LI MW-DO MW-DE MW-SA MW-NK MW-KS MW-MC MW-NI MW-NU';
 const MARAVI_S = 'MW-BA MW-BL MW-CK MW-CR MW-MG MW-MH MW-MU MW-MW MW-NE MW-NS MW-PH MW-TH MW-ZO ZM-03 MZ-T^N-15.6';
 const MARAVI_S2 = MARAVI_S.replace(' MZ-T^N-15.6', ''); // Tete is drawn as Portuguese from 1752
 const BUTUA = 'ZW-MN ZW-MS ZW-BU ZW-MI BW-NE BW-FR';
+
+const COAST_TZ = 'TZ-25^B16 TZ-19^B16 TZ-02^B16 TZ-12^B16 TZ-17^B16';
+const COAST_KE = 'KE-300^B16^S-2.62';
 
 export const AFRICA_STATES = [
   // Nile and Horn
@@ -107,6 +110,11 @@ export const AFRICA_STATES = [
   ['menabe', 'Sakalava of Menabe', [[1650, 'MG-Menabe MG-Atsimo-Andrefana^N-23.3'], 1834], ['Menabe']],
   ['boina', 'Sakalava of Boina', [[1690, 'MG-Boeny MG-Sofia MG-Melaky MG-Betsiboka'], [1824, 'MG-Melaky'], 1840], ['Boina_Kingdom']],
   ['betsimisaraka', 'Betsimisaraka', [[1712, 'MG-Analanjirofo MG-Atsinanana'], 1817], ['Betsimisaraka_people']],
+
+  // Swahili coast (the towns before 1815 are in globe-pack-kenya.js and globe-inland-africa.js)
+  ['kilwa-late?', 'Kilwa', [[1699, 'TZ-12^C39.4,-8.95,0.35,0.4'], 1785], ['Kilwa_Sultanate', 'Timeline_of_Tanzanian_history'], 'A much smaller town than in its golden age, in Oman’s reach from 1698. It kept its own sultans, the last of them deported to Oman in 1843.'],
+  ['zanzibar-coast', 'Omani coast of East Africa', [[1785, COAST_TZ], [1837, `${COAST_TZ} ${COAST_KE}`], [1856, `${COAST_TZ} ${COAST_KE}`, 'Mainland coast of Zanzibar'], [1888, COAST_TZ, 'Mainland coast of Zanzibar'], 1890], ['Sultanate_of_Zanzibar', 'Zanzibar', 'Timeline_of_Tanzanian_history'], 'Governed from Zanzibar: Kilwa and the south from about 1785, Mombasa from 1837. In practice towns and customs posts; the strip is the 10 miles (16 km) that Britain and Germany recognised in 1886. The Benadir towns of Somalia are not drawn.'],
+  ['witu', 'Witu Sultanate', [[1858, 'KE-300^C40.55,-2.3,0.36,0.24'], 1890], ['Wituland'], 'Founded on the mainland by Ahmad Simba, a former ruler of Pate, and a refuge for people escaping slavery. Under German protection from 1885, British from 1890.'],
 ];
 
 /**
@@ -126,14 +134,21 @@ export const PORTUGUESE_POSTS = 'GW-CA GW-BM GW-BS GW-BL';
 
 /**
  * States already on the globe whose shapes used to stop at 1815, though they lasted longer: id → the
- * first year without them. Found in the lists above or their own pages: Viye, Bailundo, Mandara, Bamum,
- * Nso, Dagbon, Nri, Luba, Lunda, Kuba, Bagirmi, Wadai,
- * Benin, Oyo (to the end of Old Oyo; the lists run its successor on to 1898), Igala, Aro, Kwararafa. Not checked yet: Yaka, Duala, Ife,
- * Mamprugu, Gonja, the Fante and Wanga, which follow the colonial takeover of the region.
+ * first year without them. All checked against sources on 24–25 December 2026. Where the end was not one event:
+ *   - Yaka: the Congo Free State claimed it in 1885 but fought it in 1892–93, when the Kiamfu was killed.
+ *   - Duala: the treaty of 12 July 1884. Fante: the confederation of 1868 broke up in 1873.
+ *   - Ife: sacked in 1882 and at war until 1893; its kings carried on under British rule.
+ *   - Mamprugu and Gonja: British treaties from 1892–94, administration from 1898.
+ *   - Wanga: no clear end. Britain ruled through its king Mumia; it stops here with the Uganda protectorate (1894).
+ *   - Oyo: to the end of Old Oyo; the lists run its successor on to 1898.
+ *   - Pate: its ruler left for Witu in 1858 and the state was gone by 1870. Siyu fell to Zanzibar in 1863.
+ *   - Lamu: under Omani, then Zanzibari governors from about 1813, until the British company came in 1888.
+ *   - Mombasa: Zanzibar took it from the Mazrui in 1837.
  */
 export const AFRICA_LASTED = {
-  'luba-kingdom': 1885, 'lunda-empire': 1887, 'kuba-kingdom': 1884, 'yaka-kingdom': 1885, 'bailundo-kingdom': 1904, 'viye-kingdom': 1890,
+  'luba-kingdom': 1885, 'lunda-empire': 1887, 'kuba-kingdom': 1884, 'yaka-kingdom': 1894, 'bailundo-kingdom': 1904, 'viye-kingdom': 1890,
   bagirmi: 1897, wadai: 1912, mandara: 1902, 'bamum-kingdom': 1884, 'nso-kingdom': 1906, duala: 1884,
   'benin-kingdom': 1897, 'oyo-empire': 1835, 'igala-kingdom': 1900, 'aro-confederacy': 1902, 'nri-kingdom': 1911, 'ife-kingdom': 1893,
-  kwararafa: 1840, dagbon: 1896, mamprugu: 1896, gonja: 1896, 'fante-states': 1873, 'wanga-kingdom': 1894,
+  kwararafa: 1840, dagbon: 1896, mamprugu: 1898, gonja: 1898, 'fante-states': 1873, 'wanga-kingdom': 1894,
+  'pate-sultanate': 1870, siyu: 1863, lamu: 1888, 'mazrui-mombasa': 1837,
 };

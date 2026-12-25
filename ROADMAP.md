@@ -1982,6 +1982,14 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 127 — The last dates, the Swahili coast and Johor — merged
+
+- **Every start date in `globe-nations-head-start.js` and end date in `africa-states.mjs` is now checked** against a source. Corrected: Saxony (the electors were the Ernestine line until 1547; the Thuringian duchies were divided in 1572), Mecklenburg's divisions (1621, 1628–31, 1701), Modena under Napoleon (1796–1814), Yaka (fought until 1893), Mamprugu and Gonja (1898). Confirmed: Portugal and Spain 1640, New South Wales 1788, Puerto Rico 1508, Duala 1884, the Fante 1873, Ife 1893. Wanga has no clear end date; 1894 is a choice, explained in the file.
+- **Swahili coast after 1815:** Mombasa under the Mazrui to 1837, Siyu to 1863, Pate to 1870, Lamu to 1888, the Witu Sultanate (1858–90), and the mainland coast ruled from Zanzibar (1785–1890) as a 16 km strip, the width recognised in 1886. `^B16` in `africa-states.mjs` makes such a strip.
+- **Zanzibar** was shown as Omani from 1624; Oman took it in 1698. It is now drawn on its own, so the islands no longer drop out.
+- **Johor** starts in 1528 (it was 1530) with Riau and Lingga, gains Pahang in 1623, holds Siak until 1722 and is divided in 1824 into Johor, Pahang and the Dutch-protected Riau–Lingga Sultanate (to 1911).
+- **Still rough:** the round founding dates of Borgu, Kakongo–Ngoyo, the Chokwe, the Xhosa and late Kilwa (marked `?`), Siak after 1722 and the Benadir towns of Somalia, which are not drawn.
+
 #### Day 126 — Every state on real land, in every period — merged
 
 - **No state crosses the sea or has a ruler-straight border.** About 550 sketched outlines were four to forty corners joined by straight lines, many of them across water (Ottoman Libya, the Balkans, Viking-age and Byzantine shapes around 900–1000). `src/globe-fit.js` now fits every rough outline, in every period from 3000 BCE to 1814, to a mosaic of about 5,000 real districts and coastlines (`src/data/land-cells.topo.json`, made by `npm run build:cells`).
@@ -1992,7 +2000,7 @@ The globe is the exciting flagship, but search, deep links, validation, and sour
 - **The Abbasids (750) and Mongols (1206)** show in their first year.
 - **Africa:** added Samori's empire (1878–98), the Hehe (about 1860–98), the Chokwe (1850–1900, conjectural) and Darfur under Ali Dinar (1898–1916). Mandara, Nso, Bailundo, Borgu and the Nyamwezi now end when their sources say.
 - **More dates checked**, with the Swiss, Papal and Bhutanese ones corrected (Helvetic Republic 1798, Rome under France 1809–14, Bhutan 1634).
-- **Still open:** dates listed as unchecked in `globe-nations-head-start.js` and `africa-states.mjs`; the Swahili towns after 1815.
+- **Then still open** (done on Day 127): the last unchecked dates and the Swahili towns after 1815.
 
 #### Day 125 — Inland Africa, with looked-up dates — merged
 

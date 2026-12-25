@@ -50,12 +50,33 @@ function cutter(c) {
   const far = { N: [[b[0], 60], [a[0], 60]], S: [[b[0], -60], [a[0], -60]], E: [[80, b[1]], [80, a[1]]], W: [[-40, b[1]], [-40, a[1]]] }[k];
   return [[...line, ...far, a]];
 }
+/** B<km>: the strip of a district within that distance of the sea. Coast points are the ones no other district shares. */
+const uses = new Map();
+for (const f of all) {
+  if (!f.geometry) continue;
+  const seen = new Set((f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flatMap((p) => p[0]).map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`));
+  for (const k of seen) uses.set(k, (uses.get(k) || 0) + 1);
+}
+function nearSea(polys, km) {
+  const r = km / 111.2;
+  const discs = [];
+  for (const [ring] of polys) {
+    let last = null;
+    for (const [x, y] of ring) {
+      if (uses.get(`${x.toFixed(4)},${y.toFixed(4)}`) > 1 || (last && Math.hypot(x - last[0], y - last[1]) < r / 4)) continue;
+      last = [x, y];
+      const c = range(0, 15, 1).map((i) => [x + r * Math.cos((i / 8) * Math.PI), y + r * Math.sin((i / 8) * Math.PI)]);
+      discs.push([[...c, c[0]]]);
+    }
+  }
+  return clipping.union(...discs);
+}
 function geometryOf(expr) {
   const [id, ...cuts] = expr.split('^');
   let polys = units.get(id);
   if (!polys) throw new Error(`no district ${id}`);
   polys = polys.map((p) => [p[0]]);
-  for (const c of cuts) polys = clipping.intersection(polys, cutter(c));
+  for (const c of cuts) polys = clipping.intersection(polys, c[0] === 'B' ? nearSea(units.get(id).map((p) => [p[0]]), Number(c.slice(1))) : cutter(c));
   if (!polys.length) throw new Error(`${expr} is empty`);
   return { type: 'MultiPolygon', coordinates: polys };
 }

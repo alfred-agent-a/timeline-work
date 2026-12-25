@@ -364,7 +364,7 @@ export const NATION_ENTITIES_1815 = [
     colony('uk', 1886, END, YE_SOUTH, 'Aden and the Aden Protectorate (British)'),
   ], { timelineItemIds: BRIT }),
   state('oman', 'Oman', [
-    p(1815, 1856, `OMN ${ZANZIBAR}`, { name: 'Omani Empire (Muscat, Oman and Zanzibar)' }),
+    p(1815, 1856, 'OMN', { name: 'Omani Empire (Muscat, Oman and Zanzibar)', note: 'Zanzibar and its coast are drawn on their own, because small islands drop out of a big shape.' }),
     p(1856, END, 'OMN', { name: 'Muscat and Oman', note: 'Zanzibar became a separate sultanate in 1856.' }),
   ]),
   state('uae', 'United Arab Emirates', [colony('uk', 1853, END, 'ARE', 'Trucial States (British)', { note: 'Perpetual Maritime Truce, 1853; protectorate treaty 1892.' })], { timelineItemIds: BRIT }),
@@ -421,6 +421,7 @@ export const NATION_ENTITIES_1815 = [
   ], { timelineItemIds: BRIT }),
   state('tanzania', 'Tanzania', [colony('germany', 1885, END, `TZA ${neg(ZANZIBAR)}`, 'German East Africa', { note: 'Claimed from 1885; the coast bought from Zanzibar in 1890; Maji Maji rising 1905–07.' })]),
   state('zanzibar', 'Zanzibar', [
+    p(1815, 1856, ZANZIBAR, { name: 'Zanzibar (under Oman)', note: 'The sultan moved his court here from Muscat in 1840.' }),
     p(1856, 1890, ZANZIBAR, { name: 'Sultanate of Zanzibar', note: 'Separated from Oman in 1856; also held the mainland coast.' }),
     colony('uk', 1890, END, ZANZIBAR, 'Zanzibar Protectorate (British)'),
   ], { timelineItemIds: BRIT }),
@@ -648,7 +649,13 @@ export const NATION_ENTITIES_1815 = [
     [1888, 'MY-06', { note: 'Pahang, 1888.' }],
     [1909, MY_SIAM, { note: 'The northern sultanates from Siam, 1909. Johor took a British adviser in 1914.' }],
   ]), { timelineItemIds: BRIT }),
-  state('johor', 'Johor', [p(1815, END, 'MY-01', { name: 'Sultanate of Johor' })]),
+  state('johor', 'Johor', [
+    p(1815, 1819, 'MY-01 MY-06 SGP ID-KR', { name: 'Johor–Riau Sultanate (with Pahang)' }),
+    p(1819, 1824, 'MY-01 MY-06 ID-KR', { name: 'Johor–Riau Sultanate (with Pahang)' }),
+    p(1824, END, 'MY-01', { name: 'Sultanate of Johor', note: 'The Anglo-Dutch Treaty of 1824 split it from Riau–Lingga; Pahang went its own way.' }),
+  ]),
+  state('pahang', 'Pahang', [p(1824, 1888, 'MY-06', { name: 'Pahang', note: 'Ruled by the Bendahara, in name under Johor until he declared independence by 1853.' })]),
+  state('riau-lingga', 'Riau–Lingga', [p(1824, 1911, 'ID-KR', { name: 'Riau–Lingga Sultanate', kind: 'vassal', owner: 'netherlands', note: 'A Dutch protectorate, abolished in 1911.' })]),
   state('brunei', 'Brunei', [
     p(1815, 1841, 'BRN MY-13 MY-12', { name: 'Sultanate of Brunei', note: 'Claims over Sarawak and Sabah (the latter shared with Sulu).' }),
     p(1841, 1881, 'BRN MY-12', { name: 'Sultanate of Brunei' }),
@@ -663,11 +670,12 @@ export const NATION_ENTITIES_1815 = [
   ], { timelineItemIds: BRIT }),
   state('indonesia', 'Indonesia', steps(END, [
     [1816, `${JAVA} ID-MA`, { kind: 'colony', owner: 'netherlands', name: 'Dutch East Indies', note: 'Returned by Britain in 1816; Java and the Moluccas.' }],
-    [1830, `= IDN -ID-AC -ID-BA -ID-NB -ID-PA -ID-PB`, { note: 'After the Java War (1825–30); most outer islands were only claimed, not governed, until the 1900s.' }],
+    [1830, `= IDN -ID-AC -ID-BA -ID-NB -ID-PA -ID-PB -ID-KR`, { note: 'After the Java War (1825–30); most outer islands were only claimed, not governed, until the 1900s.' }],
     [1894, 'ID-NB', { note: 'Lombok, 1894.' }],
     [1898, 'ID-PA ID-PB', { note: 'Posts in western New Guinea from 1898.' }],
     [1904, 'ID-AC', { note: 'Aceh subdued, 1903–04.' }],
-    [1908, '= IDN', { note: 'Bali conquered, 1906–08.' }],
+    [1908, '= IDN -ID-KR', { note: 'Bali conquered, 1906–08.' }],
+    [1911, '= IDN', { note: 'The Riau–Lingga sultanate abolished, 1911.' }],
   ])),
   state('aceh', 'Aceh', [p(1815, 1904, 'ID-AC', { name: 'Sultanate of Aceh', note: 'Aceh War from 1873.' })]),
   state('bali', 'Bali', [

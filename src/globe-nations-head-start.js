@@ -14,9 +14,9 @@
  * Holland, Tuscany, Parma, Lucca, Naples, Sardinia, Algiers, Oman, the Saudi state, Kuwait, Bahrain, Siam,
  * Timor, Mauritius, the Cape, Spanish South America, Brazil, the Guianas, Rupert's Land, Trinidad and the
  * Bahamas; and on 25 December 2026 for Switzerland, Württemberg, Baden, Hesse, the Papal States, Yemen, Bhutan,
- * Sikkim, Cambodia, Rwanda and Hawaii. NOT yet checked: the Thuringian duchies, Mecklenburg, Modena in the
- * Napoleonic years, Spain and Portugal 1640, Australia 1788, Puerto Rico 1508. Johor was founded in 1528, but
- * this outline only starts in 1810.
+ * Sikkim, Cambodia, Rwanda, Hawaii, the Thuringian duchies and Saxony (1547, 1572), Mecklenburg, Modena, Spain and
+ * Portugal (1640), Australia (1788), Puerto Rico (1508) and Zanzibar under Oman (1698). Nothing is left unchecked.
+ * Johor is not here: it is hand-drawn from 1528 in globe-southeast-asia.js and joins the nations layer in 1815.
  */
 const col = (owner, extra = {}) => ({ kind: 'colony', owner, ...extra });
 const vas = (owner, extra = {}) => ({ kind: 'vassal', owner, ...extra });
@@ -28,11 +28,21 @@ export const HEAD_START = [
   ['switzerland', [[1501, 'Swiss Confederacy', { note: 'Independent in practice since 1499, formally in 1648.' }], [1798, 'Helvetic Republic (French client)'], [1803, 'Swiss Confederation (Act of Mediation)']]],
   ['bavaria', [[1506, 'Duchy of Bavaria'], [1623, 'Electorate of Bavaria'], [1806, 'Kingdom of Bavaria']]],
   ['wurttemberg-baden', [[1501, 'Württemberg and Baden'], [1806, 'Kingdom of Württemberg and Grand Duchy of Baden']]],
-  ['saxony', [[1501, 'Electorate of Saxony'], [1806, 'Kingdom of Saxony']]],
+  ['saxony', [[1501, 'Duchy of Saxony (Albertine)', { note: 'The electors were the Ernestine cousins, in Wittenberg and Thuringia, until 1547.' }], [1547, 'Electorate of Saxony'], [1806, 'Kingdom of Saxony']]],
   ['hanover', [[1501, 'Brunswick-Lüneburg lands'], [1692, 'Electorate of Hanover'], [1807, 'Hanover (under Napoleon)', col('france')], [1814, 'Kingdom of Hanover']]],
   ['hessian-states', [[1501, 'Landgraviate of Hesse'], [1567, 'Hessian lands (divided from 1567)']]],
-  ['thuringian-states', [[1501, 'Thuringian duchies']]],
-  ['mecklenburg', [[1501, 'Mecklenburg']]],
+  ['thuringian-states', [
+    [1501, 'Electorate of Saxony (Ernestine lands)', { note: 'The Wettin lands were divided in 1485; this branch lost the electorate and Wittenberg in 1547.' }],
+    [1547, 'Ernestine Duchy of Saxony'],
+    [1572, 'Thuringian duchies (Saxe-Weimar and others)', { note: 'Divided at Erfurt in 1572, then divided and joined again many times.' }],
+  ]],
+  ['mecklenburg', [
+    [1501, 'Duchy of Mecklenburg'],
+    [1621, 'Mecklenburg (Schwerin and Güstrow)'],
+    [1628, 'Mecklenburg (under Wallenstein)'],
+    [1631, 'Mecklenburg (Schwerin and Güstrow)'],
+    [1701, 'Mecklenburg (Schwerin and Strelitz)'],
+  ]],
   ['hanseatic-cities', [[1501, 'Hamburg and Bremen']]],
   ['austria', [[1501, 'Habsburg Austria', { shapeYear: 1925 }]], { to: 1699 }],
   ['austria-hungary', [
@@ -47,7 +57,7 @@ export const HEAD_START = [
   ['netherlands', [[1648, 'Dutch Republic', { shapeYear: 1840 }], [1795, 'Batavian Republic', { shapeYear: 1840 }], [1806, 'Kingdom of Holland', { shapeYear: 1840 }], [1810, 'Netherlands (annexed by France)', col('france', { shapeYear: 1840 })]], { hides: ['dutch-republic/low-countries'] }],
   ['belgium', [[1648, 'Spanish Netherlands', col('spain', { shapeYear: 1840 })], [1714, 'Austrian Netherlands', col('austria-hungary', { shapeYear: 1840 })], [1795, 'Belgium (annexed by France)', col('france', { shapeYear: 1840 })]]],
   ['spain', [[1640, 'Spain']], { hides: ['spanish-empire/iberia'] }],
-  ['portugal', [[1640, 'Portugal', { note: 'Independent of Spain again from 1640.' }]], { hides: ['portuguese-empire/iberia'] }],
+  ['portugal', [[1640, 'Portugal', { note: 'John IV was acclaimed king on 1 December 1640, ending sixty years under Spanish kings; Spain accepted it in 1668.' }]], { hides: ['portuguese-empire/iberia'] }],
   // Nordic
   ['denmark', [[1523, 'Denmark']]],
   ['norway', [[1523, 'Norway (under the Danish crown)', col('denmark')]]],
@@ -56,7 +66,14 @@ export const HEAD_START = [
   ['two-sicilies', [[1504, 'Naples and Sicily (Spanish)', col('spain')], [1714, 'Naples and Sicily (Habsburg)', col('austria-hungary')], [1735, 'Kingdoms of Naples and Sicily']]],
   ['papal-states', [[1501, 'Papal States'], [1798, 'Roman Republic (French client)'], [1800, 'Papal States'], [1809, 'Rome (annexed by France)', col('france')], [1814, 'Papal States']]],
   ['tuscany', [[1532, 'Duchy of Florence'], [1569, 'Grand Duchy of Tuscany'], [1801, 'Kingdom of Etruria (Tuscany)'], [1807, 'Tuscany (annexed by France)', col('france')], [1814, 'Grand Duchy of Tuscany']]],
-  ['modena', [[1501, 'Duchy of Modena']]],
+  ['modena', [
+    [1501, 'Duchy of Modena'],
+    [1796, 'Modena (Cispadane Republic, French client)'],
+    [1797, 'Modena (Cisalpine Republic, French client)'],
+    [1802, 'Modena (Italian Republic under Napoleon)'],
+    [1805, 'Modena (Napoleon’s Kingdom of Italy)'],
+    [1814, 'Duchy of Modena'],
+  ]],
   ['parma', [[1545, 'Duchy of Parma'], [1802, 'Parma (under France)', col('france')], [1814, 'Duchy of Parma']]],
   ['lucca', [[1501, 'Republic of Lucca'], [1805, 'Lucca (under Napoleon)', col('france')]]],
   ['italy', [[1720, 'Kingdom of Sardinia (Piedmont-Sardinia)']]],
@@ -67,6 +84,7 @@ export const HEAD_START = [
   ['tunisia', [[1757, 'Beylik of Tunis', vas('ottoman-empire')]]],
   ['saudi-arabia', [[1773, 'Emirate of Diriyah (First Saudi State)', { shapeYear: 1880, note: 'Riyadh fell to it in 1773.' }], [1803, 'Emirate of Diriyah (First Saudi State)', { note: 'It also held the Hejaz for some years after 1803.' }]]],
   ['oman', [[1624, 'Oman (Yaruba Imamate)'], [1749, 'Oman (Al Busaid)']]],
+  ['zanzibar', [[1698, 'Zanzibar (under Oman)']]],
   ['yemen', [[1636, 'Zaydi Imamate of Yemen']]],
   ['kuwait', [[1752, 'Sheikhdom of Kuwait']]],
   ['bahrain', [[1783, 'Bahrain (Al Khalifa)']]],
@@ -78,7 +96,6 @@ export const HEAD_START = [
   ['sikkim', [[1642, 'Kingdom of Sikkim']]],
   ['british-raj', [[1805, 'Company rule in India (British)', col('uk')]], { hides: ['british-empire/india-north', 'british-empire/india-deccan', 'british-empire/india-south'] }],
   ['maratha', [[1805, 'Maratha Confederacy']], { hides: ['maratha-empire/*'] }],
-  ['johor', [[1810, 'Sultanate of Johor']]],
   ['east-timor', [[1702, 'Portuguese Timor', col('portugal')]]],
   // Africa
   ['mozambique', [[1752, 'Portuguese Mozambique', col('portugal', { note: 'In practice forts and estates on the coast and along the Zambezi.' })]]],
@@ -111,7 +128,7 @@ export const HEAD_START = [
   ['trinidad', [[1530, 'Trinidad (Spanish)', col('spain')], [1797, 'Trinidad and Tobago (British)', col('uk')]]],
   ['bahamas', [[1648, 'Bahamas (English, later British)', col('uk')]]],
   // Pacific
-  ['australia', [[1788, 'New South Wales (British claim)', col('uk', { note: 'The claim of 1788 covered the eastern part of the continent; actual settlement was Sydney and its surroundings.' })]]],
+  ['australia', [[1788, 'New South Wales (British claim)', col('uk', { note: 'The claim of 1788 covered the eastern part of the continent; proclaimed at Sydney on 7 February 1788. Actual settlement was Sydney and its surroundings.' })]]],
   ['hawaii', [[1795, 'Kingdom of Hawaii']]],
 ];
 
@@ -129,5 +146,5 @@ export const SUCCESSOR = {
   'khiva-khanate': 'khiva', 'kazakh-khanate-early': 'kazakh-khanate', 'sikh-empire': 'sikh-empire', 'gorkha-kingdom': 'nepal',
   'maratha-empire': 'maratha', 'khanate-of-kalat': 'kalat', 'talpur-sindh': 'sindh', 'alaouite-sultanate': 'morocco',
   'muhammad-ali-egypt': 'egypt', 'sokoto-caliphate': 'sokoto', 'ethiopian-empire': 'ethiopia', 'asante-empire': 'ashanti',
-  'aceh-sultanate': 'aceh', 'haiti-1804': 'haiti',
+  'aceh-sultanate': 'aceh', 'johor-sultanate': 'johor', 'zanzibar-coast': 'zanzibar', 'haiti-1804': 'haiti',
 };
