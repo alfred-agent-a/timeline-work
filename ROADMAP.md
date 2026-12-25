@@ -1978,9 +1978,21 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116), biggest gaps first: next Germany. Germany, Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (8 still Globe `partial` in docs/COVERAGE.md after Germany, Day 127, done-in-PR), biggest gaps first: next Italy. Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
+
+#### Day 127 — Phase 5 item 7: Germany (Globe) — merged
+
+The daily routine wrote a first version; it was rebuilt before merging, because it drew most German states twice from 1501 (the nations layer already had them) and cut the Holy Roman Empire out of Germany.
+
+- **Gaps filled:** East Francia (843–979); the main territorial states of 1251–1500 (Brandenburg, Meissen, Thuringia, Hesse, Bavaria, Swabia then Württemberg, Brunswick-Lüneburg, Holstein, Mecklenburg, Magdeburg with Wittenberg, the Lower Rhine and Westphalia, Trier and the Palatinate); and after 1501 only what was missing: Brandenburg, the Rhineland, Westphalia, Magdeburg and Anhalt.
+- **The Holy Roman Empire** stays one shape for 980–1250 and now includes the Rhineland and Holstein.
+- **Corrected against sources:** Dresden was in the margraviate of Meissen until 1423, not the Electorate; only the west bank of the Rhine became French; Mecklenburg was its own lordship, a duchy from 1348.
+- **Simpler:** about 120 stored trims became one step that cuts older sketches back from Germany (`applyGermanyShapeFixes`).
+- **New check in `check-nations.js`:** fails if a hand-drawn state covers over 30% of a nation in the same year, anywhere. It also found Dutch Guiana drawn twice; fixed.
+- **Cities:** +25 historical German cities.
+- **Next:** Phase 5 item 7 — Italy.
 
 #### Day 126 — Every state on real land, in every period — merged
 

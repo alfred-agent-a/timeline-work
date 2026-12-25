@@ -84,6 +84,7 @@ import { russiaPolities, russiaShapeFixes } from '../src/globe-pack-russia.js';
 import { swedenPolities, swedenShapeFixes } from '../src/globe-pack-sweden.js';
 import { ukPolities, ukShapeFixes } from '../src/globe-pack-uk.js';
 import { francePolities, franceShapeFixes } from '../src/globe-pack-france.js';
+import { germanyPolities, germanyShapeFixes } from '../src/globe-pack-germany.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -5064,6 +5065,73 @@ const PACKS = [
       box: [-5.2, 41.3, 9.6, 51.1],
       planar: true,
       with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'spanish-empire', 'dutch-republic', 'french-colonial'],
+    },
+  },
+  {
+    // Day 127 — Germany: East Francia, the territorial states of 1251–1500, and the parts the nations
+    // layer lacks after 1501. The Holy Roman Empire covers 980–1250.
+    country: 'germany',
+    polities: germanyPolities,
+    fixes: germanyShapeFixes,
+    redrawn: {},
+    trimmed: ['holy-roman-empire', 'dutch-republic', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-france', 'kingdom-of-poland', 'duchy-of-pomerania', 'silesian-duchies', 'margraviate-of-brandenburg', 'swedish-pomerania', 'teutonic-order', 'kingdom-of-prussia'],
+    dropped: [],
+    fineLand: true,
+    capitals: [
+      ['east-francia', 843, 12.10, 49.01, 'Regensburg'],
+      ['east-francia', 919, 6.96, 50.94, 'Cologne'],
+      ['brunswick-luneburg', 1251, 10.52, 52.27, 'Brunswick'],
+      ['holstein', 1251, 10.14, 54.32, 'Kiel'],
+      ['lordship-of-mecklenburg', 1251, 11.42, 53.63, 'Schwerin'],
+      ['brandenburg-prussia', 1251, 12.55, 52.41, 'Brandenburg'],
+      ['brandenburg-prussia', 1701, 13.40, 52.52, 'Berlin'],
+      ['saxe-wittenberg', 1356, 12.65, 51.87, 'Wittenberg'],
+      ['margraviate-of-meissen', 1251, 13.47, 51.16, 'Meissen'],
+      ['landgraviate-of-thuringia', 1251, 10.31, 50.97, 'Wartburg'],
+      ['landgraviate-of-hesse', 1251, 8.77, 50.81, 'Marburg'],
+      ['lower-rhine-westphalia', 1251, 6.96, 50.94, 'Cologne'],
+      ['trier-and-palatinate', 1251, 6.64, 49.75, 'Trier'],
+      ['swabia-wurttemberg', 1251, 9.18, 48.78, 'Stuttgart'],
+      ['duchy-of-bavaria', 1251, 12.15, 48.54, 'Landshut'],
+    ],
+    on: {
+      850: ['east-francia'],
+      970: ['east-francia'],
+      1100: ['holy-roman-empire'],
+      1251: germanyPolities.map((e) => e.id).filter((id) => id !== 'east-francia'),
+      1500: germanyPolities.map((e) => e.id).filter((id) => id !== 'east-francia'),
+      1813: ['brandenburg-prussia', 'saxe-wittenberg', 'lower-rhine-westphalia', 'trier-and-palatinate'],
+    },
+    gone: {
+      841: germanyPolities.map((e) => e.id),
+      982: ['east-francia'],
+      1200: germanyPolities.map((e) => e.id),
+      1503: ['brunswick-luneburg', 'lordship-of-mecklenburg', 'margraviate-of-meissen', 'landgraviate-of-thuringia', 'landgraviate-of-hesse', 'swabia-wurttemberg', 'duchy-of-bavaria'],
+      1815: germanyPolities.map((e) => e.id),
+    },
+    absent: [],
+    present: [],
+    notOver: [
+      ['dutch-republic', 1650, 6.96, 50.94, 'Cologne'],
+      ['holy-roman-empire', 1050, 12.57, 55.68, 'Copenhagen'],
+      ['duchy-of-lorraine', 1251, 6.64, 49.75, 'Trier'],
+      ['kingdom-of-prussia', 1780, 13.74, 51.05, 'Dresden'],
+      ['imperial-alsace', 1300, 8.40, 49.00, 'Karlsruhe'],
+      ['kingdom-of-france', 1700, 8.27, 50.00, 'Mainz'],
+      ['kingdom-of-poland', 1300, 13.40, 52.52, 'Berlin'],
+      ['duchy-of-pomerania', 1300, 13.40, 52.52, 'Berlin'],
+      ['silesian-duchies', 1300, 13.74, 51.05, 'Dresden'],
+      ['margraviate-of-brandenburg', 1300, 13.40, 52.52, 'Berlin'],
+      ['swedish-pomerania', 1660, 13.40, 52.52, 'Berlin'],
+      ['teutonic-order', 1420, 13.40, 52.52, 'Berlin'],
+      ['east-francia', 900, 13.40, 52.52, 'Berlin (still Slavic)'],
+    ],
+    noOverlap: {
+      from: 843,
+      to: 1813,
+      box: [5.8, 47.2, 15.1, 55.1],
+      planar: true,
+      with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'dutch-republic', 'kingdom-of-france', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-poland', 'kingdom-of-prussia'],
     },
   },
 ];

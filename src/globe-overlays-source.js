@@ -73,6 +73,7 @@ import { russiaPolities, applyRussiaShapeFixes } from './globe-pack-russia.js';
 import { swedenPolities, applySwedenShapeFixes } from './globe-pack-sweden.js';
 import { ukPolities, applyUkShapeFixes } from './globe-pack-uk.js';
 import { francePolities, applyFranceShapeFixes } from './globe-pack-france.js';
+import { germanyPolities, applyGermanyShapeFixes } from './globe-pack-germany.js';
 
 import { resolveRegionRing } from './globe-region-rings.js';
 /** @type {SpatialEntity[]} */
@@ -6734,6 +6735,14 @@ for (const ent of francePolities) {
   else spatialEntities.push(ent);
 }
 
+// Day 127 — Germany (globe-pack-germany.js): East Francia, the territorial states of 1251–1500, and what the
+// nations layer lacks after that.
+for (const ent of germanyPolities) {
+  const k = spatialEntities.findIndex((e) => e.id === ent.id);
+  if (k >= 0) spatialEntities[k] = ent;
+  else spatialEntities.push(ent);
+}
+
 
 // Day 27 — append people-pack entities (type: 'people') into the shared catalogue.
 for (const person of peopleEntities) {
@@ -6878,6 +6887,7 @@ applyRussiaShapeFixes(spatialEntities, resolveRegionRing);
 applySwedenShapeFixes(spatialEntities, resolveRegionRing);
 applyUkShapeFixes(spatialEntities, resolveRegionRing);
 applyFranceShapeFixes(spatialEntities, resolveRegionRing);
+applyGermanyShapeFixes(spatialEntities, resolveRegionRing);
 
 // Day 125 — inland African states, and real end dates for the older ones; see globe-pack-africa-states.js.
 spatialEntities.push(...africaStateEntities());
