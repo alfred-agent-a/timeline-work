@@ -28,6 +28,7 @@ export const AFRICA_STATES = [
   // Nile and Horn
   ['sennar', 'Funj Sultanate of Sennar', [[1504, FUNJ], [1650, `${FUNJ} ${FUNJ_N} SD-KA`], [1755, `${FUNJ} ${FUNJ_N} SD-KA ${KORD}`], [1785, `${FUNJ} ${FUNJ_N} SD-KA`], 1821], ['Funj_Sultanate'], 'At its greatest it ran from the Third Cataract to the Ethiopian foothills and west into Kordofan, which it lost to Darfur about 1785. Muhammad Ali’s army took it in 1821.'],
   ['darfur', 'Sultanate of Darfur', [[1603, D], [1785, `${D} ${KORD}`], [1821, D], 1874], ['Sultanate_of_Darfur'], 'The Keira sultans took Kordofan about 1785 and lost it to Egypt in 1821; al-Zubayr conquered Darfur in 1874.'],
+  ['darfur-restored', 'Sultanate of Darfur (Ali Dinar)', [[1898, D], 1916], ['Ali_Dinar', 'Sultanate_of_Darfur'], 'Ali Dinar restored the sultanate in 1898. It paid tribute to Anglo-Egyptian Sudan until British-led forces invaded and annexed it in 1916.'],
   ['shilluk', 'Shilluk Kingdom', [[1490, 'SS-NU^N9.3^W32.6'], 1861], ['Shilluk_Kingdom']],
   ['kaffa', 'Kingdom of Kaffa', [[1390, 'ET-SN^C36,7.1,1.1,0.75'], 1897], ['Kingdom_of_Kaffa']],
   ['gibe-states', 'Gibe states (Jimma, Limmu-Ennarea and neighbours)', [[1800, 'ET-OR^C36.6,8,1.1,0.8'], 1884], ['Gibe_region', 'Kingdom_of_Jimma']],
@@ -59,10 +60,11 @@ export const AFRICA_STATES = [
   ['yatenga', 'Mossi kingdom of Yatenga', [[1350, 'BF-YAT BF-ZON BF-LOR BF-PAS'], 1895], ['Yatenga', 'Mossi_Kingdoms']],
   ['gurma', 'Gurma (Fada N’Gourma)', [[1204, 'BF-GOU BF-GNA BF-KMD BF-KMP BF-TAP'], 1895], ['Fada_N%27gourma']],
   ['kong-empire', 'Kong Empire', [[1710, `${KONG} ${BOBO}`], [1740, KONG], 1894], ['Kong_Empire'], 'A loose merchant empire of the Watara; its northern half went its own way as Gwiriko.'],
+  ['samori', 'Wassoulou Empire (Samori Ture)', [[1878, 'GN-K GN-KE GN-MD GN-SI GN-KO GN-BE ML-3^S12.2^W-6.6'], [1894, 'CI-03 CI-10 CI-08^N8.7'], 1898], ['Samori_Ture', 'Samorian_state'], 'Samori declared himself faama in 1878, with his capital at Bissandugu. After the French took it he moved the state east into northern Ivory Coast; they captured him on 29 September 1898.'],
   ['gwiriko', 'Gwiriko', [[1740, BOBO], 1897], ['Gwiriko']],
   ['gyaman', 'Gyaman', [[1650, 'CI-08^S8.7'], 1888], ['Gyaman']],
-  ['borgu?', 'Borgu kingdoms (Nikki and Bussa)', [[1500, 'BJ-BO BJ-AL'], 1894], ['Borgu']],
-  ['allada?', 'Kingdom of Allada', [[1440, 'BJ-AQ BJ-LI BJ-MO BJ-KO'], 1724], ['Ardra']],
+  ['borgu?', 'Borgu kingdoms (Nikki and Bussa)', [[1500, 'BJ-BO BJ-AL'], 1898], ['Borgu']],
+  ['allada', 'Kingdom of Allada', [[1440, 'BJ-AQ BJ-LI BJ-MO BJ-KO'], 1724], ['Ardra']],
   ['dahomey-early', 'Kingdom of Dahomey', [[1600, 'BJ-ZO'], 1727], ['Dahomey']],
   ['dendi', 'Dendi Kingdom', [[1592, 'NE-8 NE-6^S14 NE-3^W3.8'], 1901], ['Dendi_Kingdom']],
   ['agadez', 'Sultanate of Agadez (Aïr)', [[1449, 'NE-1^S20^W10.5'], 1900], ['Sultanate_of_Agadez']],
@@ -75,6 +77,7 @@ export const AFRICA_STATES = [
   ['loango', 'Kingdom of Loango', [[1550, 'CG-5 CG-16 CG-9 GA-5'], 1883], ['Kingdom_of_Loango']],
   ['kakongo-ngoyo?', 'Kakongo and Ngoyo', [[1500, 'AO-CAB'], 1885], ['Kakongo', 'Kingdom_of_Ngoyo']],
   ['tio', 'Tio (Anziku) Kingdom', [[1400, 'CG-14 CG-12 CG-BZV GA-2^E13.8'], 1880], ['Anziku_Kingdom']],
+  ['chokwe?', 'Chokwe chiefdoms', [[1850, 'AO-MOX^N-12.6^W21'], [1887, 'AO-MOX^N-12.6^W21 AO-LSU'], 1900], ['Chokwe_people'], 'Traders and hunters of eastern Angola who spread fast in the later 1800s and broke up the Lunda state. Many chiefs, not one kingdom.'],
   ['yeke', 'Yeke Kingdom', [[1856, 'CD-KA^C27.7,-10.7,1.5,1.2'], 1891], ['Yeke_Kingdom']],
 
   // Great Lakes
@@ -84,7 +87,8 @@ export const AFRICA_STATES = [
   ['busoga', 'Busoga chiefdoms', [[1600, 'UG-201 UG-203 UG-204 UG-205 UG-214 UG-220 UG-222 UG-226 UG-229 UG-230'], 1894], ['Busoga']],
   ['karagwe', 'Karagwe', [[1450, 'TZ-05^W31.4'], 1890], ['Karagwe']],
   ['buha', 'Buha kingdoms', [[1750, 'TZ-08'], 1890], ['Buha']],
-  ['nyamwezi?', 'Nyamwezi kingdoms', [[1800, 'TZ-24 TZ-22'], 1890], ['Nyamwezi_people']],
+  ['nyamwezi', 'Nyamwezi kingdoms', [[1800, 'TZ-24 TZ-22'], 1893], ['Nyamwezi_people']],
+  ['hehe', 'Hehe kingdom', [[1860, 'TZ-04^C35.3,-8.1,1.3,0.9'], [1880, 'TZ-04^C35.3,-8,1.6,1.2'], 1898], ['Hehe_people', 'Chief_Mkwawa'], 'Munyigumba united it about 1860. His son Mkwawa beat a German column in 1891 and held out until his death in July 1898.'],
   ['shambaa', 'Shambaa Kingdom', [[1735, 'TZ-25^W38.8'], 1885], ['Shambaa_Kingdom']],
 
   // South-central and southern Africa
@@ -122,13 +126,14 @@ export const PORTUGUESE_POSTS = 'GW-CA GW-BM GW-BS GW-BL';
 
 /**
  * States already on the globe whose shapes used to stop at 1815, though they lasted longer: id → the
- * first year without them. Found in the lists above: Luba, Lunda, Kuba, Bagirmi, Wadai,
- * Benin, Oyo (to the end of Old Oyo; the lists run its successor on to 1898), Igala, Aro, Kwararafa. The others are not checked yet and follow
- * the colonial takeover of the region.
+ * first year without them. Found in the lists above or their own pages: Viye, Bailundo, Mandara, Bamum,
+ * Nso, Dagbon, Nri, Luba, Lunda, Kuba, Bagirmi, Wadai,
+ * Benin, Oyo (to the end of Old Oyo; the lists run its successor on to 1898), Igala, Aro, Kwararafa. Not checked yet: Yaka, Duala, Ife,
+ * Mamprugu, Gonja, the Fante and Wanga, which follow the colonial takeover of the region.
  */
 export const AFRICA_LASTED = {
-  'luba-kingdom': 1885, 'lunda-empire': 1887, 'kuba-kingdom': 1884, 'yaka-kingdom': 1885, 'bailundo-kingdom': 1890, 'viye-kingdom': 1890,
-  bagirmi: 1897, wadai: 1912, mandara: 1893, 'bamum-kingdom': 1884, 'nso-kingdom': 1884, duala: 1884,
+  'luba-kingdom': 1885, 'lunda-empire': 1887, 'kuba-kingdom': 1884, 'yaka-kingdom': 1885, 'bailundo-kingdom': 1904, 'viye-kingdom': 1890,
+  bagirmi: 1897, wadai: 1912, mandara: 1902, 'bamum-kingdom': 1884, 'nso-kingdom': 1906, duala: 1884,
   'benin-kingdom': 1897, 'oyo-empire': 1835, 'igala-kingdom': 1900, 'aro-confederacy': 1902, 'nri-kingdom': 1911, 'ife-kingdom': 1893,
   kwararafa: 1840, dagbon: 1896, mamprugu: 1896, gonja: 1896, 'fante-states': 1873, 'wanga-kingdom': 1894,
 };

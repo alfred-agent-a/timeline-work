@@ -1982,6 +1982,18 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 126 — Every state on real land, in every period — merged
+
+- **No state crosses the sea or has a ruler-straight border.** About 550 sketched outlines were four to forty corners joined by straight lines, many of them across water (Ottoman Libya, the Balkans, Viking-age and Byzantine shapes around 900–1000). `src/globe-fit.js` now fits every rough outline, in every period from 3000 BCE to 1814, to a mosaic of about 5,000 real districts and coastlines (`src/data/land-cells.topo.json`, made by `npm run build:cells`).
+- **Sketches are still fine to add:** they are fitted when the site is built. Borders between dated outlines now move in up to six steps, cell by cell.
+- **New check, `scripts/check-land-fit.js`:** samples the whole timeline and fails if a state covers open sea or has a straight side over 500 km (Egypt's real borders excepted).
+- **Fitting takes about two and a half minutes** the first time; the result is kept in `node_modules/.cache/globe-fit` and reused until shapes or code change. The deploy is slower by that much.
+- **Year panel:** the −, + and All buttons no longer spill out when the range label grows.
+- **The Abbasids (750) and Mongols (1206)** show in their first year.
+- **Africa:** added Samori's empire (1878–98), the Hehe (about 1860–98), the Chokwe (1850–1900, conjectural) and Darfur under Ali Dinar (1898–1916). Mandara, Nso, Bailundo, Borgu and the Nyamwezi now end when their sources say.
+- **More dates checked**, with the Swiss, Papal and Bhutanese ones corrected (Helvetic Republic 1798, Rome under France 1809–14, Bhutan 1634).
+- **Still open:** dates listed as unchecked in `globe-nations-head-start.js` and `africa-states.mjs`; the Swahili towns after 1815.
+
 #### Day 125 — Inland Africa, with looked-up dates — merged
 
 - **65 African states added, 1200–1911** (`scripts/africa-states.mjs`): Sennar, Darfur, Futa Jallon, the Mossi kingdoms, Kong, Bunyoro, the Azande and Mangbetu, Maravi, Rozvi, Lozi, Merina and more. Outlines are built from modern districts; every state's seat must fall inside its outline.
@@ -1990,7 +2002,6 @@ The globe is the exciting flagship, but search, deep links, validation, and sour
 - **Wrong claims removed:** a Portuguese block from Senegal to Ivory Coast (now the posts round Cacheu and Bissau); Darfur inside Egyptian Sudan before 1874; the whole of Madagascar as Merina from 1817. Mali, Songhai, Ethiopia and Buganda no longer cover neighbours they didn't rule.
 - **States built from real geography keep more of their colour** near the edge, so small ones can be seen.
 - **Share of land inside a state on this globe:** 24% in 1600, 50% in 1750, 75% in 1814, 80% in 1815, 99% in 1900.
-- **Still open:** Darfur 1898–1916 (Ali Dinar), the Swahili towns after 1815, Samori's wars, the Hehe, Chokwe and other 19th-century states, and the unchecked dates.
 
 #### Day 124 — From empires to nations without the jump — merged
 

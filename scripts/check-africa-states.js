@@ -39,7 +39,7 @@ function crosses(ring) {
 
 /** Seat or main town of each state: [lng, lat] (approximate modern position). */
 const SEATS = {
-  sennar: [33.57, 13.55], darfur: [25.35, 13.63], shilluk: [32.11, 9.89], kaffa: [36.23, 7.27], 'gibe-states': [36.83, 7.68],
+  sennar: [33.57, 13.55], 'darfur-restored': [25.35, 13.63], samori: [-9.0, 10.0], hehe: [35.57, -7.75], chokwe: [19.9, -11.8], darfur: [25.35, 13.63], shilluk: [32.11, 9.89], kaffa: [36.23, 7.27], 'gibe-states': [36.83, 7.68],
   welayta: [37.75, 6.86], harar: [42.13, 9.31], aussa: [41.44, 11.57], ajuran: [44.77, 1.73], geledi: [45.12, 2.14], majeerteen: [50.7, 11.9],
   isaaq: [44.07, 9.56], baol: [-16.4, 14.8], jolof: [-15.12, 15.39], waalo: [-15.8, 16.3], 'sine-saloum': [-16.02, 14.17], 'futa-toro': [-13.3, 15.6],
   kaabu: [-14.7, 12.5], 'futa-jallon': [-11.83, 10.63], kaarta: [-9.59, 15.2], khasso: [-11.36, 14.35], massina: [-4.92, 14.46],

@@ -13,8 +13,10 @@
  * Day 125: dates checked against Wikipedia's pages and lists (24 December 2026) for Bavaria, Hanover, Saxony,
  * Holland, Tuscany, Parma, Lucca, Naples, Sardinia, Algiers, Oman, the Saudi state, Kuwait, Bahrain, Siam,
  * Timor, Mauritius, the Cape, Spanish South America, Brazil, the Guianas, Rupert's Land, Trinidad and the
- * Bahamas. NOT yet checked: Switzerland, the small German states, Spain and Portugal 1640, Yemen, Bhutan,
- * Sikkim, Cambodia, Johor, Rwanda's extent, Australia, Hawaii, Puerto Rico.
+ * Bahamas; and on 25 December 2026 for Switzerland, Württemberg, Baden, Hesse, the Papal States, Yemen, Bhutan,
+ * Sikkim, Cambodia, Rwanda and Hawaii. NOT yet checked: the Thuringian duchies, Mecklenburg, Modena in the
+ * Napoleonic years, Spain and Portugal 1640, Australia 1788, Puerto Rico 1508. Johor was founded in 1528, but
+ * this outline only starts in 1810.
  */
 const col = (owner, extra = {}) => ({ kind: 'colony', owner, ...extra });
 const vas = (owner, extra = {}) => ({ kind: 'vassal', owner, ...extra });
@@ -23,12 +25,12 @@ export const HEAD_START_FROM = 1501;
 
 export const HEAD_START = [
   // German lands, Switzerland and the Habsburgs
-  ['switzerland', [[1501, 'Swiss Confederacy']]],
+  ['switzerland', [[1501, 'Swiss Confederacy', { note: 'Independent in practice since 1499, formally in 1648.' }], [1798, 'Helvetic Republic (French client)'], [1803, 'Swiss Confederation (Act of Mediation)']]],
   ['bavaria', [[1506, 'Duchy of Bavaria'], [1623, 'Electorate of Bavaria'], [1806, 'Kingdom of Bavaria']]],
-  ['wurttemberg-baden', [[1501, 'Württemberg and Baden']]],
+  ['wurttemberg-baden', [[1501, 'Württemberg and Baden'], [1806, 'Kingdom of Württemberg and Grand Duchy of Baden']]],
   ['saxony', [[1501, 'Electorate of Saxony'], [1806, 'Kingdom of Saxony']]],
   ['hanover', [[1501, 'Brunswick-Lüneburg lands'], [1692, 'Electorate of Hanover'], [1807, 'Hanover (under Napoleon)', col('france')], [1814, 'Kingdom of Hanover']]],
-  ['hessian-states', [[1501, 'Hessian lands']]],
+  ['hessian-states', [[1501, 'Landgraviate of Hesse'], [1567, 'Hessian lands (divided from 1567)']]],
   ['thuringian-states', [[1501, 'Thuringian duchies']]],
   ['mecklenburg', [[1501, 'Mecklenburg']]],
   ['hanseatic-cities', [[1501, 'Hamburg and Bremen']]],
@@ -52,7 +54,7 @@ export const HEAD_START = [
   ['iceland', [[1523, 'Iceland (Danish)', col('denmark')]]],
   // Italy
   ['two-sicilies', [[1504, 'Naples and Sicily (Spanish)', col('spain')], [1714, 'Naples and Sicily (Habsburg)', col('austria-hungary')], [1735, 'Kingdoms of Naples and Sicily']]],
-  ['papal-states', [[1501, 'Papal States']]],
+  ['papal-states', [[1501, 'Papal States'], [1798, 'Roman Republic (French client)'], [1800, 'Papal States'], [1809, 'Rome (annexed by France)', col('france')], [1814, 'Papal States']]],
   ['tuscany', [[1532, 'Duchy of Florence'], [1569, 'Grand Duchy of Tuscany'], [1801, 'Kingdom of Etruria (Tuscany)'], [1807, 'Tuscany (annexed by France)', col('france')], [1814, 'Grand Duchy of Tuscany']]],
   ['modena', [[1501, 'Duchy of Modena']]],
   ['parma', [[1545, 'Duchy of Parma'], [1802, 'Parma (under France)', col('france')], [1814, 'Duchy of Parma']]],
@@ -72,7 +74,7 @@ export const HEAD_START = [
   ['china', [[1760, 'Qing China', { note: 'After the conquest of Xinjiang (1755–59); Tibet had been a protectorate since 1720.' }]], { hides: ['qing-china/*'] }],
   ['thailand', [[1782, 'Siam']], { hides: ['rattanakosin/*', 'lan-na/*'] }],
   ['cambodia', [[1501, 'Kingdom of Cambodia']]],
-  ['bhutan', [[1650, 'Bhutan']]],
+  ['bhutan', [[1634, 'Bhutan', { note: 'United by Ngawang Namgyal, who secured it at Simtokha in 1634.' }]]],
   ['sikkim', [[1642, 'Kingdom of Sikkim']]],
   ['british-raj', [[1805, 'Company rule in India (British)', col('uk')]], { hides: ['british-empire/india-north', 'british-empire/india-deccan', 'british-empire/india-south'] }],
   ['maratha', [[1805, 'Maratha Confederacy']], { hides: ['maratha-empire/*'] }],
@@ -83,7 +85,7 @@ export const HEAD_START = [
   ['dahomey', [[1727, 'Kingdom of Dahomey']]],
   ['segou', [[1712, 'Bambara Empire of Ségou']]],
   ['burundi', [[1680, 'Kingdom of Burundi']]],
-  ['rwanda', [[1650, 'Kingdom of Rwanda']]],
+  ['rwanda', [[1650, 'Kingdom of Rwanda', { note: 'Founded about 1650 as a small kingdom; the outline shows its later size, reached in the 1800s.' }]]],
   ['uganda', [[1810, 'Kingdom of Buganda']]],
   ['eswatini', [[1745, 'Kingdom of Swaziland']]],
   ['south-africa', [[1780, 'Dutch Cape Colony', col('netherlands')], [1795, 'Cape Colony (British)', col('uk')], [1803, 'Cape Colony (Batavian Republic)', col('netherlands')], [1806, 'Cape Colony (British)', col('uk')]], { hides: ['british-empire/south-africa'] }],
