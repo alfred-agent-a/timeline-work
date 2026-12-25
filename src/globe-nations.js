@@ -24,7 +24,8 @@ import {
 } from './globe-nations-table.js';
 import { NATION_COLORS } from './data/nations-colors.js';
 import { confidenceForNationPeriod } from './globe-confidence.js';
-import { getOverlayPolygonFeatures, getActiveOverlaysAtYear } from './globe-overlays.js';
+import { getOverlayPolygonFeatures, getActiveOverlaysAtYear, spatialEntities } from './globe-overlays.js';
+import { HEAD_START, HEAD_START_FROM, SUCCESSOR, TOO_BIG } from './globe-nations-head-start.js';
 
 export { NATIONS_START, NATIONS_END, NATIONS_FULL_COVERAGE_START, NATION_ENTITIES };
 
@@ -54,11 +55,40 @@ function periodEnd(per) {
   return per.to == null ? NATIONS_END + 1 : per.to;
 }
 
+// Day 124: states drawn before the nations table begins (src/globe-nations-head-start.js).
+const headStart = new Map(
+  HEAD_START.map(([id, names, { to = NATIONS_START, hides = [] } = {}]) => [
+    id,
+    {
+      hides,
+      periods: names.map(([from, name, extra = {}], i) => ({
+        from,
+        to: names[i + 1]?.[0] ?? to,
+        name,
+        ...extra,
+        since: names[0][0],
+        headStart: true,
+        confidence: { level: 'approximate', reason: `The state is right for this date. The outline is ${extra.note ? 'a later one' : 'the one it had in the 1800s'}, so details may differ.${extra.note ? ` ${extra.note}` : ''}` },
+      })),
+    },
+  ]),
+);
+function headStartPeriod(id, y) {
+  return headStart.get(id)?.periods.find((p) => y >= p.from && y < p.to) || null;
+}
+/** "entity/region" and "entity/*" keys of hand-drawn shapes replaced at `y`. */
+function hiddenByHeadStart(y) {
+  const out = new Set(TOO_BIG);
+  for (const [id, row] of headStart) if (row.hides.length && headStartPeriod(id, y)) for (const k of row.hides) out.add(k);
+  return out;
+}
+
 /** The table period active for a nation at `year`, or null. */
 export function getNationPeriodAtYear(entityOrId, year) {
   const ent = typeof entityOrId === 'string' ? NATION_ENTITIES_BY_ID.get(tableIdFrom(entityOrId) ?? entityOrId) : entityOrId;
   if (!ent) return null;
   const y = Math.round(Number(year));
+  if (y < NATIONS_START) return headStartPeriod(ent.id, y);
   return ent.periods.find((p) => y >= p.from && y < periodEnd(p)) || null;
 }
 
@@ -85,6 +115,12 @@ export function nationColorFor(ent, per) {
   return NATION_COLORS[nationColorGroup(ent, per)] || '#9AA3AD';
 }
 
+// The same state keeps one colour across 1815.
+for (const e of spatialEntities) {
+  const next = NATION_ENTITIES_BY_ID.get(SUCCESSOR[e.id]);
+  if (next) e.color = NATION_COLORS[nationColorGroup(next, {})] || e.color;
+}
+
 export function nationKindLabel(per) {
   const kind = per?.kind || 'state';
   if (kind === 'colony') {
@@ -97,7 +133,7 @@ export function nationKindLabel(per) {
     return `Autonomous state under ${adj} suzerainty`.replace(/\s+/g, ' ');
   }
   if (kind === 'disputed') return 'Disputed / occupied';
-  return 'Nation';
+  return per?.headStart ? 'State' : 'Nation';
 }
 
 function formatSpan(from, to) {
@@ -126,6 +162,8 @@ function describeNation(ent) {
     const note = notes.length ? ` — ${notes.map((n) => n.replace(/\.+$/, '')).join('; ')}` : '';
     return `${formatSpan(from, to)}: ${label}${kind}${note}.`;
   });
+  const early = headStart.get(ent.id)?.periods || [];
+  lines.unshift(...early.map((p, i) => `${early[i + 1] || p.to < NATIONS_START ? `${p.from}–${p.to}` : `From ${p.from}`}: ${p.name}.`));
   return (
     `${lines.join(' ')} ` +
     'Borders are Natural Earth (public domain) lines regrouped by year; before 1945 many shifts are approximated at province level, and 19th-century borders follow today’s provinces.'
@@ -165,7 +203,7 @@ export function getNationEntityById(entityId, year) {
 /** Nations active at `year`, as `{ entity, period }` sorted by display name. */
 export function getActiveNationsAtYear(year) {
   const y = Math.round(Number(year));
-  if (!(y >= NATIONS_START && y <= NATIONS_END)) return [];
+  if (!(y >= HEAD_START_FROM && y <= NATIONS_END)) return [];
   const out = [];
   for (const ent of NATION_ENTITIES) {
     const per = getNationPeriodAtYear(ent, y);
@@ -181,9 +219,12 @@ export function isSupersededByNations(entity, year) {
   return Math.round(Number(year)) >= NATIONS_HANDOFF_YEAR;
 }
 
+/** Day 124: the country packs stop at 1813 and nations start in 1815; 1814 (once blank) keeps 1813's shapes. */
+const handDrawnYear = (y) => (y === NATIONS_HANDOFF_YEAR - 1 ? y - 1 : y);
+
 /** getActiveOverlaysAtYear minus the polities the nations layer replaces. */
 export function getActiveSchematicOverlaysAtYear(year) {
-  return getActiveOverlaysAtYear(year).filter(({ entity }) => !isSupersededByNations(entity, year));
+  return getActiveOverlaysAtYear(handDrawnYear(Math.round(Number(year)))).filter(({ entity }) => !isSupersededByNations(entity, year));
 }
 
 // ---------------------------------------------------------------------------
@@ -370,9 +411,23 @@ export function nationShapesNear(year, lat, lng, radiusDeg) {
   const boxes = getShapeBoxes();
   if (!boxes) return out;
   const y = Math.round(Number(year));
-  for (const [, from, to, shape] of topo.versions) {
-    if (y < from || y >= to || out.has(shape)) continue;
+  if (y < HEAD_START_FROM) return out;
+  for (const [, shape] of shapesAt(y)) {
+    if (out.has(shape)) continue;
     if ((boxes[shape] || []).some((b) => boxNearCap(b, lat, lng, radiusDeg))) out.add(shape);
+  }
+  return out;
+}
+
+/** [table id, shape index] pairs drawn at `y` (before 1815: the head-start list). */
+function shapesAt(y) {
+  if (y >= NATIONS_START) return topo.versions.filter(([, from, to]) => y >= from && y < to).map(([id, , , shape]) => [id, shape]);
+  const out = [];
+  for (const [id, row] of headStart) {
+    const per = headStartPeriod(id, y);
+    if (!per) continue;
+    const at = per.shapeYear || NATIONS_START;
+    for (const [vid, from, to, shape] of topo.versions) if (vid === id && at >= from && at < to) out.push([id, shape]);
   }
   return out;
 }
@@ -380,10 +435,9 @@ export function nationShapesNear(year, lat, lng, radiusDeg) {
 /** Globe.gl polygon features for the nations active at `year` (empty until loaded). */
 export function getNationPolygonFeatures(year, fineShapes = null) {
   const y = Math.round(Number(year));
-  if (!topo || !(y >= NATIONS_START && y <= NATIONS_END)) return [];
+  if (!topo || !(y >= HEAD_START_FROM && y <= NATIONS_END)) return [];
   const out = [];
-  for (const [tableId, from, to, shape] of topo.versions) {
-    if (y < from || y >= to) continue;
+  for (const [tableId, shape] of shapesAt(y)) {
     const ent = NATION_ENTITIES_BY_ID.get(tableId);
     if (!ent) continue;
     const per = getNationPeriodAtYear(ent, y);
@@ -391,14 +445,14 @@ export function getNationPolygonFeatures(year, fineShapes = null) {
     const fine = Boolean(fineShapes && fineTopo && fineShapes.has(shape) && fineGeometryForShape(shape));
     // Day 44: confidence can change at 1914 within one period (African claim era), so it is in the key.
     const conf = confidenceForNationPeriod(per, y, tableId);
-    const key = `${tableId}::${shape}::${per.from}${fine ? '::fine' : ''}::${conf.level}`;
+    const key = `${tableId}::${shape}::${per.from}${fine ? '::fine' : ''}::${conf.level}${per.headStart ? `::hs${headStartOpacity(tableId, per, y)}` : ''}`;
     let f = featureCache.get(key);
     if (!f) {
       const geometry = fine ? fineGeometryForShape(shape) : geometryForShape(shape);
       if (!geometry || !geometry.coordinates.length) continue;
       const kind = per.kind || 'state';
       const color = nationColorFor(ent, per);
-      const opacity = KIND_OPACITY[kind] ?? KIND_OPACITY.state;
+      const opacity = (KIND_OPACITY[kind] ?? KIND_OPACITY.state) * (per.headStart ? headStartOpacity(tableId, per, y) : 1);
       const name = per.name || ent.name;
       const entityId = NATION_ID_PREFIX + tableId;
       f = {
@@ -429,6 +483,12 @@ export function getNationPolygonFeatures(year, fineShapes = null) {
   return out;
 }
 
+/** A newly drawn state deepens over its first 30 years, unless it takes over from a hand-drawn shape. */
+function headStartOpacity(id, per, y) {
+  if (headStart.get(id).hides.length) return 0.9;
+  return Math.round((0.35 + 0.55 * Math.min(1, (y - per.since) / 30)) * 20) / 20;
+}
+
 /**
  * Everything the globe draws at `year`: schematic presence / peoples / pre-1815 polities,
  * plus nations from 1815, plus Day 60 indigenous nations (which persist past the handoff).
@@ -438,9 +498,18 @@ export function getNationPolygonFeatures(year, fineShapes = null) {
  */
 export function getGlobePolygonFeatures(year, { hidePolities = false, fineShapes = null } = {}) {
   const y = Math.round(Number(year));
-  const schematic = getOverlayPolygonFeatures(y);
+  const schematic = getOverlayPolygonFeatures(handDrawnYear(y));
   // Until the TopoJSON arrives, keep the schematic empires so the globe is never empty.
-  if (y < NATIONS_HANDOFF_YEAR || !topo) return schematic;
+  if (!topo || y < HEAD_START_FROM) return schematic;
+  if (y < NATIONS_HANDOFF_YEAR) {
+    const hidden = hiddenByHeadStart(y);
+    const drawn = hidden.size ? schematic.filter((f) => !hidden.has(`${f.entityId}/*`) && !hidden.has(`${f.entityId}/${f.regionId}`)) : schematic;
+    if (hidePolities) return drawn;
+    // Hand-drawn states firm up over the 1700s, so they meet the nations layer at a similar strength.
+    const firm = 1 + 0.3 * Math.max(0, Math.min(1, (y - 1700) / 100));
+    for (const f of drawn) if (f.entityType !== 'people' && f.entityType !== 'presence') f.opacity = Math.min(0.56, f.opacity * firm);
+    return [...getNationPolygonFeatures(y, fineShapes), ...drawn];
+  }
   const kept = [];
   const indigenous = [];
   for (const f of schematic) {

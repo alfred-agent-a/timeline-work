@@ -47,6 +47,7 @@ import {
   NATIONS_START,
   NATIONS_END,
 } from './globe-nations.js';
+import { HEAD_START_FROM } from './globe-nations-head-start.js';
 import {
   initGlobeLabels,
   destroyGlobeLabels,
@@ -181,7 +182,7 @@ export function prewarmTourData(year) {
 
 function ensureNationsForYear(year, { soon = false } = {}) {
   if (isNationsLoaded()) return;
-  const need = Number(year) >= NATIONS_HANDOFF_YEAR - 5;
+  const need = Number(year) >= HEAD_START_FROM - 5;
   if (!need && !soon) return;
   const go = () =>
     loadNationsTopology()
@@ -423,7 +424,7 @@ function visibleRadiusDeg(camAlt) {
 
 function maybeUpdateFineBorders(camAlt) {
   const y = currentPolygonYear;
-  const nationsEra = Number.isFinite(y) && y >= NATIONS_START && y <= NATIONS_END;
+  const nationsEra = Number.isFinite(y) && y >= HEAD_START_FROM && y <= NATIONS_END;
   if (!nationsEra || !isNationsLoaded() || hiddenLayers.has('polities')) {
     if (fineShapes) scheduleFineRefresh(null);
     return;
@@ -1746,6 +1747,22 @@ function waitForShapes(y) {
   );
 }
 
+/** Day 124: 1814 ↔ 1815 swaps every shape at once, so the old picture fades out over the new one. */
+let lastDrawnYear = null;
+function fadeAcross1815(y) {
+  const from = lastDrawnYear;
+  lastDrawnYear = y;
+  if (from == null || from >= NATIONS_START === y >= NATIONS_START || Math.abs(from - y) > 60) return;
+  const old = hostEl && snapshotGlobeCanvas();
+  if (!old) return;
+  hostEl.querySelector('.globe-era-fade')?.remove();
+  old.className = 'globe-era-fade';
+  const scene = globe.renderer().domElement;
+  scene.after(old);
+  requestAnimationFrame(() => requestAnimationFrame(() => old.classList.add('is-out')));
+  setTimeout(() => old.remove(), 900);
+}
+
 /**
  * Update on-globe polygons for `year` without remounting Globe.gl.
  * @param {number} year
@@ -1765,6 +1782,7 @@ export function setGlobeOverlayYear(year) {
     waitForShapes(y);
     return;
   }
+  fadeAcross1815(y);
   const features = polygonsForYear(y);
   try {
     globe.polygonsData(features);

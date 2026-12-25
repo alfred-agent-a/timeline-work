@@ -4334,7 +4334,7 @@ function selectGlobeNation(entityId, { syncUrl = true, openDetail = true, fromDe
 function showGlobeNationDetail(entity) {
   const per = entity.period;
   // The nations layer starts in 1815, so periods "from 1815" usually began earlier.
-  const start = per.from <= GLOBE_NATIONS_START ? `by ${GLOBE_NATIONS_START}` : formatGlobeYear(per.from);
+  const start = per.headStart ? per.from : per.from <= GLOBE_NATIONS_START ? `by ${GLOBE_NATIONS_START}` : formatGlobeYear(per.from);
   const dateLabel = `${start} — ${per.to == null ? 'today' : formatGlobeYear(per.to)}`;
   showDetail(entity.name, `${dateLabel} · ${entity.kindLabel}`, entity.description || '', entity.sources, {
     view: 'globe',
@@ -4500,7 +4500,7 @@ function appendGlobeNationsGroup(nations) {
     const meta = document.createElement('div');
     meta.className = 'globe-overlay-item-meta';
     const per = entity.period;
-    const from = per.from <= GLOBE_NATIONS_START ? `by ${GLOBE_NATIONS_START}` : per.from;
+    const from = per.headStart ? per.from : per.from <= GLOBE_NATIONS_START ? `by ${GLOBE_NATIONS_START}` : per.from;
     meta.textContent = `${entity.kindLabel} · ${from}–${per.to == null ? 'today' : per.to}`;
     body.appendChild(name);
     body.appendChild(meta);
@@ -4578,6 +4578,33 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && globePopNote && !globePopNote.hidden) setGlobePopNoteOpen(false);
 });
 
+/**
+ * Day 124 (Arthur: "the transition in the 1800s … feels odd"): crossing 1815 forwards says, once a
+ * visit, what changes there. The shares are measured on this globe's own shapes, claims included.
+ */
+let arrivingFromLink = true; // until the page has settled on the year it was opened at
+setTimeout(() => {
+  arrivingFromLink = false;
+}, 2500);
+let eraNoteShown = false;
+let eraNoteTimer = 0;
+function hideEraNote() {
+  clearTimeout(eraNoteTimer);
+  const note = document.getElementById('globe-era-note');
+  if (note) note.hidden = true;
+}
+function maybeShowEraNote(from, to) {
+  if (to < GLOBE_NATIONS_START || to > 1914) hideEraNote();
+  if (eraNoteShown || !isGlobeView() || !(from < GLOBE_NATIONS_START && to >= GLOBE_NATIONS_START && to <= 1900)) return;
+  if (document.body.classList.contains('story-open') || globeTour?.isActive?.()) return;
+  const note = document.getElementById('globe-era-note');
+  if (!note) return;
+  eraNoteShown = true;
+  note.hidden = false;
+  eraNoteTimer = setTimeout(hideEraNote, 14000);
+}
+document.getElementById('globe-era-note-close')?.addEventListener('click', hideEraNote);
+
 function setGlobeYear(yearRaw, { syncUrl = true, overlays = true } = {}) {
   let year = Math.round(Number(yearRaw));
   if (!Number.isFinite(year)) return;
@@ -4597,6 +4624,7 @@ function setGlobeYear(yearRaw, { syncUrl = true, overlays = true } = {}) {
     }
   }
   if (globeTour) globeTour.handleUserManualScrub();
+  if (!arrivingFromLink) maybeShowEraNote(prevYear, year);
   updateGlobeYearUI({ overlays });
   if (syncUrl) syncDeepLinkUrl();
 }
