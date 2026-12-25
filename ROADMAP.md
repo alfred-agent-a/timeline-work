@@ -1982,6 +1982,14 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
 
+#### Day 123 — Peoples and early states redrawn — merged
+
+- **39 peoples and communities redrawn** along coasts, rivers and steppe in `src/globe-people-redraw.js`; they had been boxes of six or seven corners. New: Galatians in Anatolia, Goths, Norse Iceland, Kipchaks on the Volga. Still estimates, and drawn as soft glows for that reason.
+- **Dates fixed.** East Polynesia is empty until the 11th century and New Zealand until about 1300 (Wilmshurst et al. 2011, PNAS). Turkic Anatolia starts after 1071. Arab Syria and Iraq no longer fade in from 200 BCE.
+- **The Mongols** now hold the Qara Khitai lands from 1218, Transoxiana from 1220 and Merv from 1221. Before, nobody owned Merv or Samarkand in 1221.
+- **Large sketched states** (Mali, Songhai, Qin, Gupta, Parthia …) have smooth outlines through the same points (`src/globe-state-redraw.js`).
+- **Still rough:** the Andean, West African and Greek peoples keep their earlier shapes. Frankish, Avar and Maratha rings stay angular because they touch country-pack borders.
+
 #### Day 122 — Peoples as soft glows — merged
 
 - **One rule for reading the globe:** a crisp edge is a state, a soft glow is a people living roughly there. The diagonal stripes and dashed outlines are gone; they made rough guesses look like surveyed borders.
