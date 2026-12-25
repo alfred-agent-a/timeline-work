@@ -84,6 +84,7 @@ import { russiaPolities, russiaShapeFixes } from '../src/globe-pack-russia.js';
 import { swedenPolities, swedenShapeFixes } from '../src/globe-pack-sweden.js';
 import { ukPolities, ukShapeFixes } from '../src/globe-pack-uk.js';
 import { francePolities, franceShapeFixes } from '../src/globe-pack-france.js';
+import { germanyPolities, germanyShapeFixes } from '../src/globe-pack-germany.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -5064,6 +5065,79 @@ const PACKS = [
       box: [-5.2, 41.3, 9.6, 51.1],
       planar: true,
       with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'spanish-empire', 'dutch-republic', 'french-colonial'],
+    },
+  },
+  {
+    // Day 127 — Germany: 8 pre-1815 polities on 12 Natural Earth German Länder pieces
+    // (shared-arc dissolve, largest polygon). Notches the Holy Roman Empire, the Dutch Republic and
+    // border slivers of the France and Poland packs, Pomerania, Silesia, Brandenburg's Neumark,
+    // Swedish Pomerania, the Teutonic Order and Prussia off the German pieces; stops by 1813.
+    country: 'germany',
+    polities: germanyPolities,
+    fixes: germanyShapeFixes,
+    redrawn: {},
+    trimmed: ['holy-roman-empire', 'dutch-republic', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-france', 'kingdom-of-poland', 'duchy-of-pomerania', 'silesian-duchies', 'margraviate-of-brandenburg', 'swedish-pomerania', 'teutonic-order', 'kingdom-of-prussia'],
+    dropped: [],
+    fineLand: true,
+    capitals: [
+      ['east-francia', 843, 8.27, 50.00, 'Mainz (East Francia)'],
+      ['east-francia', 917, 6.08, 50.78, 'Aachen (East Francia)'],
+      ['duchy-of-saxony', 919, 10.52, 52.27, 'Brunswick (Saxon stem duchy)'],
+      ['duchy-of-saxony', 1260, 10.52, 52.27, 'Brunswick (Brunswick-Lüneburg)'],
+      ['duchy-of-saxony', 1692, 9.73, 52.37, 'Hanover (Electorate of Hanover)'],
+      ['rhineland-lotharingia', 959, 6.96, 50.94, 'Cologne (Lotharingia)'],
+      ['rhineland-lotharingia', 1190, 6.96, 50.94, 'Cologne (Rhineland)'],
+      ['franconia-hesse', 919, 8.27, 50.00, 'Mainz (Franconia)'],
+      ['franconia-hesse', 1247, 8.68, 50.11, 'Frankfurt (Franconia & Hesse)'],
+      ['swabia-wurttemberg', 919, 9.99, 48.40, 'Ulm (Swabia)'],
+      ['swabia-wurttemberg', 1495, 9.18, 48.78, 'Stuttgart (Württemberg)'],
+      ['duchy-of-bavaria', 919, 12.10, 49.01, 'Regensburg (Bavaria)'],
+      ['duchy-of-bavaria', 1623, 11.58, 48.14, 'Munich (Bavaria)'],
+      ['brandenburg-prussia', 1415, 12.55, 52.40, 'Brandenburg (Margraviate)'],
+      ['brandenburg-prussia', 1701, 13.40, 52.52, 'Berlin (Prussia)'],
+      ['electorate-of-saxony', 1180, 12.65, 51.87, 'Wittenberg (Ascanian Saxony)'],
+      ['electorate-of-saxony', 1356, 13.74, 51.05, 'Dresden (Electorate of Saxony)'],
+    ],
+    on: {
+      850: ['east-francia'],
+      919: ['duchy-of-saxony', 'rhineland-lotharingia', 'franconia-hesse', 'swabia-wurttemberg', 'duchy-of-bavaria', 'brandenburg-prussia'],
+      1180: ['duchy-of-saxony', 'rhineland-lotharingia', 'franconia-hesse', 'swabia-wurttemberg', 'duchy-of-bavaria', 'brandenburg-prussia', 'electorate-of-saxony'],
+      1648: ['duchy-of-saxony', 'rhineland-lotharingia', 'franconia-hesse', 'swabia-wurttemberg', 'duchy-of-bavaria', 'brandenburg-prussia', 'electorate-of-saxony'],
+      1813: ['duchy-of-saxony', 'rhineland-lotharingia', 'franconia-hesse', 'swabia-wurttemberg', 'duchy-of-bavaria', 'brandenburg-prussia', 'electorate-of-saxony'],
+    },
+    gone: {
+      841: germanyPolities.map((e) => e.id),
+      920: ['east-francia'],
+      1178: ['electorate-of-saxony'],
+      1815: germanyPolities.map((e) => e.id),
+    },
+    absent: [],
+    present: [
+      ['east-francia', 843, 'east-francia'],
+      ['duchy-of-saxony', 1000, 'saxony'],
+      ['electorate-of-saxony', 1356, 'saxony'],
+    ],
+    notOver: [
+      ['holy-roman-empire', 1050, 10.52, 52.27, 'Brunswick (Duchy of Saxony pack)'],
+      ['holy-roman-empire', 1250, 11.58, 48.14, 'Munich (Duchy of Bavaria pack)'],
+      ['dutch-republic', 1650, 6.96, 50.94, 'Cologne (Rhineland pack)'],
+      ['duchy-of-lorraine', 1000, 6.64, 49.75, 'Trier (Rhineland pack)'],
+      ['imperial-alsace', 1200, 8.40, 49.00, 'Palatinate (Rhineland pack)'],
+      ['kingdom-of-france', 1700, 8.40, 49.00, 'Palatinate (Rhineland pack)'],
+      ['kingdom-of-poland', 1000, 13.40, 52.52, 'Berlin (Brandenburg pack)'],
+      ['duchy-of-pomerania', 1200, 13.40, 52.52, 'Berlin (Brandenburg pack)'],
+      ['silesian-duchies', 1300, 13.74, 51.05, 'Dresden (Electorate of Saxony pack)'],
+      ['margraviate-of-brandenburg', 1300, 13.40, 52.52, 'Berlin (Brandenburg pack)'],
+      ['swedish-pomerania', 1660, 13.40, 52.52, 'Berlin (Brandenburg pack)'],
+      ['teutonic-order', 1420, 13.40, 52.52, 'Berlin (Brandenburg pack)'],
+      ['kingdom-of-prussia', 1780, 13.74, 51.05, 'Dresden (Electorate of Saxony pack)'],
+    ],
+    noOverlap: {
+      from: 843,
+      to: 1813,
+      box: [5.8, 47.2, 15.1, 55.1],
+      planar: true,
+      with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'dutch-republic', 'kingdom-of-france', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-poland', 'kingdom-of-prussia'],
     },
   },
 ];

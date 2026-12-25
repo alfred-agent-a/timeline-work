@@ -1978,9 +1978,21 @@ France had a 12-item timeline with no sources and only early schematic rings (`f
 61. Phase 5 item 5 — Southeast Europe: Serbia (Day 87) ✅ (merged #102), Bulgaria (Day 88) ✅ (merged #104), Romania (Day 89) ✅ (merged #105), Croatia (Day 90) ✅ (merged #106), Albania (Day 91) ✅ (merged #107), Greece refinement (Day 92) ✅ (merged #108, Timeline + Globe. Pack 5 complete.
 62. Phase 5 item 6 — South Asia: Pakistan (Day 93) ✅ (merged #110, Bangladesh (Day 94) ✅ (merged #111, Sri Lanka (Day 95) ✅ (merged #112, Nepal (Day 96) ✅ (merged #113, India refinement (Day 97) ✅ (merged #114, Timeline + Globe. Pack 6 complete.
 63. Phase 5 item 7 — globe refinement of the existing countries: China (Day 98) ✅ (merged #115), South Korea (Day 99) ✅ (merged #116), Japan (Day 100) ✅ (merged #117), Viet Nam (Day 101) ✅ (merged #118), Thailand (Day 102) ✅ (merged #119), Indonesia (Day 103) ✅ (merged #121), Iran (Day 104) ✅ (done-in-PR), Timeline + Globe.
-64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (9 still Globe `partial` in docs/COVERAGE.md after France, Day 116), biggest gaps first: next Germany. Germany, Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
+64. **Now: Phase 5 item 7 — globe refinement of the existing 38 countries (8 still Globe `partial` in docs/COVERAGE.md after Germany, Day 127, done-in-PR), biggest gaps first: next Italy. Italy, Spain, Portugal and Brazil already have deep, sourced timelines and event pins (Day 117), so they only need their pre-1815 globe shapes and cities. Country packs stay the ongoing default for the daily routine, followed by region-by-region fill-the-globe passes (item 13).**
 
 The globe is the exciting flagship, but search, deep links, validation, and sources make it much easier to build without turning the project into a beautiful historical junk drawer.
+
+#### Day 127 — Phase 5 item 7: Germany globe refinement (Timeline + Globe) — done-in-PR
+
+Germany's timeline was already deepened in Day 117 (29 sourced items, 73 sources) and its events pinned, but before 1815 the globe only had the Frankish empire (to 842), the Holy Roman Empire (980–1250) and edge overlays. `src/globe-pack-germany.js` adds eight pre-1815 polities on 12 Natural Earth German Länder pieces.
+
+- **Timeline:** unchanged, 29 sourced items (73 sources); every entry keeps its sources.
+- **Polities (8, 74 keyframes):** East Francia (843–918), Duchy of Saxony / Brunswick-Lüneburg / Hanover (919–1813), Lotharingia / Rhineland (919–1813), Franconia & Hesse (919–1813), Swabia / Württemberg (919–1813), Bavaria (919–1813), Brandenburg / Prussia (919–1813), Ascanian / electoral Saxony (1180–1813). Certainty and sources on every keyframe, `edgeGrace: 1`, holds before changes; stop by 1813.
+- **Pieces:** 12 shared-arc pieces from Natural Earth 1:10m German admin-1, inside modern Germany only.
+- **Fixes:** checksummed trims of the Holy Roman Empire, the Dutch Republic, and border slivers of Lorraine, Alsace, France, Poland, Pomerania, Silesia, the Neumark, Swedish Pomerania, the Teutonic Order and Prussia.
+- **Cities & pins:** +25 historical German cities; no new pins (Day 117 already added them).
+- **Validation:** 0 overlaps 843–1813 (yearly shapely and 0.1° grid scans), `PACK=germany` and neighbour packs, land-fit and the other validate checks.
+- **Next:** Phase 5 item 7 — Italy (one of the 8 countries still Globe `partial`).
 
 #### Day 126 — Every state on real land, in every period — merged
 
