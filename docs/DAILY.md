@@ -1,0 +1,39 @@
+# Daily improvements
+
+Agreed with Arthur on 25 December 2026. Claude does a small step every day and finishes **about one country a week**. This replaces the earlier daily routine by another AI. **Nothing goes live until Arthur says yes.**
+
+Read `AGENTS.md` first, especially "Adding or refining a country on the globe".
+
+## Where the work lives
+
+One branch per country, `daily/<country>`, in the copy `alfred-agent-a/timeline-work`. The log at the bottom of this file, on that branch, says where things stand. Each day:
+
+1. Fetch both repos. Take the newest unfinished `daily/*` branch and merge the real repo's `main` into it.
+2. Read the log. Do the next step below, one step a day, or two if they are small. If a step turns out big, do part of it properly.
+3. Add a dated line to the log: what was done, what is next, anything uncertain. Commit and push, even if the day's work is unfinished.
+
+## The steps for a country
+
+1. **Look.** Run `scripts/country-gaps.mjs` for about eight years and take "before" pictures with `scripts/globe-shots.py`. Write down the real gaps, what is drawn twice, and anything wrong. Choose at most a dozen states; the globe should stay easy to read.
+2. **Look things up.** Dates, names and extents for each state, with the page used. Don't rely on general knowledge. Mark what the sources disagree on.
+3. **Draw** the states before 1501.
+4. **Draw** what is missing from 1501 to 1814, and fix what was wrong. Add cities if some are missing.
+5. **Timeline.** Check the country's entries in `data/countries`: missing turning points, thin descriptions, missing sources.
+6. **Test.** `npm run build` must pass. Then look at the globe in every period, on a desktop and a phone size, and take "after" pictures.
+7. **Ask.** Show Arthur the pictures with a short, plain summary, what is still rough, and ask whether to publish. Then stop work on that country.
+
+While waiting for his answer, start the next country on a new branch from `main`. Never have more than two countries waiting; if two are, do nothing that day and say nothing.
+
+## After a yes
+
+Open the pull request from the copy, merge, wait for the deploy, check the live site, and tell him. If the run can't open it (it needs a browser signed in as `alfred-agent-a`), it gives him the link to do it himself.
+
+## Order
+
+Italy, Spain, Portugal, Brazil, then the biggest gaps that `country-gaps.mjs` finds.
+
+## Log
+
+### Italy
+
+- **25 Dec 2026:** first look. Share of Italy with no state drawn: 700 100%, 900 97%, 1100 62%, 1300 90%, 1450 90%, 1510 44%, 1650 39%, 1810 17%. Drawn twice: Venice under the Holy Roman Empire in 1100, Venice and the Papal States in 1510 (Romagna), and the **Ottoman Empire over Sicily and the south in 1650, which is wrong**. After 1501 there is no Savoy/Piedmont, Milan, Genoa, Trent or Sardinia, and Tuscany starts late. Next: finish step 1 (before pictures and the list of states).

@@ -12,6 +12,10 @@ More than one AI works on this project, sometimes on the same day. Read this fir
 - If you can push branches to this repo directly, do that and ignore the copy.
 - If the app is ever installed here, or this repo moves to the OMA-AFOX organisation, the copy is no longer needed. Ask Arthur before deleting it.
 
+## Daily work
+
+Claude does a small step every day, about one country a week, following `docs/DAILY.md`. Nothing from it goes live until Arthur says yes. If you are another AI, don't start country work of your own; ask Arthur first.
+
 ## Before you start
 
 1. Fetch this repo's `main` and branch from it, every time. Another agent may have merged since you last looked.
