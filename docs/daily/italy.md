@@ -25,7 +25,7 @@ The cause for Venice is four rough boxes in `globe-overlays-source.js`. It shoul
 
 ## States to draw (twelve; a proposal, to be adjusted when drawn)
 
-Ticked = looked up on 26 December 2026. Dates without a tick are only a starting point and **must be looked up before drawing**.
+Ticked = looked up on 26 December (1–7) or 27 December 2026 (8–12).
 
 - [x] 1. **Roman Empire to 476**, then **Odoacer** 476–493 and the **Ostrogothic Kingdom** 493–553. The page's own header gives other dates for the kingdom (508–534); its text gives 493–553. Odoacer took Sicily in 477. Whether to give Sicily and Sardinia to the Goths is still open: the page says neither.
 - [x] 2. **Kingdom of the Lombards** 568–774 (Pavia fell in 572, Liguria was taken in 643, Ravenna in 751), including Spoleto.
@@ -34,15 +34,28 @@ Ticked = looked up on 26 December 2026. Dates without a tick are only a starting
 - [x] 5. **Kingdom of Italy** 774–961: Frankish from 774, in Middle Francia from 843, rival kings from 888, Otto I from 961–62. Then the Holy Roman Empire, as now, to 1250. Venice was outside it.
 - [x] 6. **Emirate of Sicily** from 831 (the conquest began in 827, Syracuse fell in 878, Taormina in 902, Rometta about 965). Normans from 1061; Palermo January 1072, Noto February 1091. The page ends the emirate in 1061 but the conquest in 1091. Show the island passing over about 1072.
 - [x] 7. **Normans**, then the **Kingdom of Sicily** from Christmas Day 1130 (Naples joined in 1139).
-- [ ] 8. Its two halves after the Sicilian Vespers: **Naples**, and **Sicily** under Aragon, with **Sardinia**.
-- [ ] 9. **Papal States** before 1501.
-- [ ] 10. **Venice** redrawn, with its mainland as it grew and until 1797.
-- [ ] 11. **Milan**, and **Savoy with Piedmont** (Savoy itself is already drawn in the France pack; don't draw it twice).
-- [ ] 12. **Florence/Tuscany** and **Genoa** (Corsica is already in the France pack).
+- [x] 8. **Naples** and **Sicily** apart after the Vespers of 1282 (peace of Caltabellotta, 31 August 1302). Naples: Anjou to 1442, Aragon 1442–1458, its own kings 1458–1501, France and Aragon 1501–1504, Spain from 1504, Austria (treaty 1714), Spanish conquest 1734 and Charles king from 1735, French-backed kings 1806–1815, Two Sicilies from December 1816. **Sardinia**: Aragon from 1324, but only Cagliari and Alghero from 1368 to 1388 and again 1392–1409, the rest under **Arborea**; Arborea's last lands bought in 1420, Castelsardo in 1448. Austria from 1708, Spain again 1717–1720, Savoy from 1720.
+- [x] 9. **Papal States**: founded on Pepin's gift of 754–756 (the old Exarchate). In effect independent only from about 1300; many cities, Bologna and Rimini among them, were then held by local lords in the pope's name. Ferrara was taken back in 1598, Urbino in 1631, Castro in 1649 (greatest extent). Bologna, Ferrara and Ravenna were lost in 1796–97, the Marche on 2 April 1808, Rome on 17 May 1809; restored 1814–15. Benevento and Pontecorvo were papal enclaves inside Naples (listed for 1649; look up from when).
+- [x] 10. **Venice**: Treviso 1339, lost in 1381. Padua and Verona held by 1410 (war of Padua 1404–1405). Friuli 1420. Bergamo and Brescia confirmed in 1454, with the Adda as border; Ravenna held in 1454. Rovigo 1484. Cremona 1499. Most of the mainland lost and won back in 1509 and after. Ended in 1797, so Vicenza and Udine must stay to 1797.
+- [x] 11. **Milan**: duchy from 1395 (Visconti lords before). Republic 1447–1450, Sforza from 1450, France 1499–1512, Swiss-backed Sforza 1512–1515, France 1515–1521, Sforza to 1535, then Habsburg: Spain, and Austria from 1707 (treaty 1714). French in 1796, Cisalpine Republic 1797. Gian Galeazzo's conquests of 1387–1402 (Verona, Padua, Pisa, Siena, Perugia, Bologna) were too short-lived to draw. **Savoy south of the Alps**: Aosta 1024, Susa 1045, Piedmont without Turin 1191–1235, Ivrea 1248, Nice 1388, duchy 1416, principality of Piedmont 1424, Vercelli 1427. French occupation 1536–1559. Saluzzo 1601.
+- [x] 12. **Florence**: Arezzo 1384, Pisa 1405–06, Livorno 1421, Siena 1555. Medici hereditary rulers from 1530. Kingdom of Etruria 1801, French from 1807, restored 1814. Lucca always separate. **Genoa**: republic from 1099, all Liguria by the late 1100s; often under Milan or France 1396–1528, independent from 1528, Ligurian Republic 14 June 1797, French 1805, to Sardinia 1815.
+
+### Still open from this list
+
+- Not found on the pages read: the years for Vicenza, Belluno, Feltre and Crema (Venice), when Venice gained and lost Ravenna, when Venice got Treviso back, when Turin joined Savoy, and when Milan lost Parma and Piacenza for good (the pope annexed them in 1512; a duchy of their own from 1545). Look each up when drawing it.
+- The sources disagree on when Savoy's capital moved to Turin (1536 or 1562), and on whether Aragon held all Sardinia from 1410 or 1420. Use 1420.
+- One page says that Venice won Verona back from France in 1509. Check this before drawing it; small wartime changes are best left out.
+- The page summaries were made by a tool, not read line by line. Check any date again if a shape depends on it.
+
+### More found wrong on the globe (27 December)
+
+- **Genoa is drawn as part of the Kingdom of Sardinia from 1720**, but only joined it in 1815.
+- **Savoy is drawn twice from 1720 to 1791** (France pack and nations layer).
+- **Nice is France from 1481**, though it was Savoy's from 1388, and it is drawn twice from 1720. From 1792 to 1814 Savoy and Nice are drawn as both French and Sardinian. Savoy was French (annexed 1792); look up the year for Nice.
 
 Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a neighbour's label or a note, so the map stays readable.
 
-## Pages used (Wikipedia, read on 26 December 2026; some were copies a few weeks old)
+## Pages used (Wikipedia, read on 26 and 27 December 2026; some were copies a few weeks old)
 
 - 1: https://en.wikipedia.org/wiki/Ostrogothic_Kingdom
 - 2 and 4: https://en.wikipedia.org/wiki/Kingdom_of_the_Lombards
@@ -50,5 +63,10 @@ Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a ne
 - 3, 4, 6 and 7: https://en.wikipedia.org/wiki/Norman_conquest_of_southern_Italy
 - 5: https://en.wikipedia.org/wiki/Kingdom_of_Italy_(Holy_Roman_Empire)
 - 6: https://en.wikipedia.org/wiki/History_of_Islam_in_southern_Italy
+- 8: https://en.wikipedia.org/wiki/Kingdom_of_Naples and https://en.wikipedia.org/wiki/Kingdom_of_Sardinia_(1324%E2%80%931720)
+- 9: https://en.wikipedia.org/wiki/Papal_States
+- 10: https://en.wikipedia.org/wiki/Domini_di_Terraferma and https://en.wikipedia.org/wiki/History_of_the_Republic_of_Venice
+- 11: https://en.wikipedia.org/wiki/Duchy_of_Milan, https://en.wikipedia.org/wiki/Duchy_of_Savoy and https://en.wikipedia.org/wiki/History_of_Savoy_in_the_Middle_Ages
+- 12: https://en.wikipedia.org/wiki/History_of_Tuscany and https://en.wikipedia.org/wiki/Republic_of_Genoa
 
 To read a page in a daily run, find it with a web search first: opening an address directly asks for a permission that nobody is there to give.
