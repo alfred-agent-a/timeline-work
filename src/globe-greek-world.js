@@ -578,6 +578,7 @@ const romanRepublic = {
     K(-74, 'Bithynia and Cyrene bequeathed', R74),
     K(-64, 'Pompey in the east: Crete and Syria', [...R74, ROM.crete, ROM.syria]),
     K(-50, 'Caesar’s Gaul', [...R74, ROM.crete, ROM.syria, ROM.cyprus, ROM.gaul]),
+    K(-35, 'Civil wars: Caesar, then Antony and Octavian', [...R74, ROM.crete, ROM.syria, ROM.cyprus, ROM.gaul]),
   ],
   timelineItemIds: ['roman-republic'],
   confidence: { level: 'approximate', reason: 'Provinces and their dates are well recorded; Italy is drawn by region (Rome ruled it through allies), and frontier provinces like Spain were held patchily at first.' },

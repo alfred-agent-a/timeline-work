@@ -85,6 +85,7 @@ import { swedenPolities, swedenShapeFixes } from '../src/globe-pack-sweden.js';
 import { ukPolities, ukShapeFixes } from '../src/globe-pack-uk.js';
 import { francePolities, franceShapeFixes } from '../src/globe-pack-france.js';
 import { germanyPolities, germanyShapeFixes } from '../src/globe-pack-germany.js';
+import { italyPolities, italyShapeFixes } from '../src/globe-pack-italy.js';
 import { MERGE_STATS } from '../src/globe-med-pieces.js';
 import { getActiveOverlaysAtYear, getOverlayPolygonFeatures, spatialEntities, resolveRegionRing } from '../src/globe-overlays.js';
 import { civilisations } from '../src/civilisations.js';
@@ -5132,6 +5133,61 @@ const PACKS = [
       box: [5.8, 47.2, 15.1, 55.1],
       planar: true,
       with: ['frankish-empire', 'viking-age', 'holy-roman-empire', 'dutch-republic', 'kingdom-of-france', 'duchy-of-lorraine', 'imperial-alsace', 'kingdom-of-poland', 'kingdom-of-prussia'],
+    },
+  },
+  {
+    // Italy from the last western emperors to the Normans.
+    country: 'italy',
+    polities: italyPolities,
+    fixes: italyShapeFixes,
+    redrawn: {},
+    trimmed: ['frankish-empire', 'venice'],
+    dropped: [['byzantine-empire', 'italy'], ['frankish-empire', 'italy']],
+    fineLand: true,
+    capitals: [
+      ['western-roman-empire', 399, 12.20, 44.42, 'Ravenna'],
+      ['western-roman-empire', 455, 9.11, 39.25, 'Cagliari'],
+      ['ostrogothic-italy', 476, 13.36, 38.10, 'Palermo'],
+      ['ostrogothic-italy', 493, 12.20, 44.42, 'Ravenna'],
+      ['byzantine-italy', 572, 12.20, 44.42, 'Ravenna'],
+      ['byzantine-italy', 675, 12.50, 41.90, 'Rome'],
+      ['byzantine-italy', 796, 15.28, 37.08, 'Syracuse'],
+      ['byzantine-italy', 965, 16.85, 41.10, 'Bari'],
+      ['lombard-kingdom', 572, 9.16, 45.19, 'Pavia'],
+      ['lombard-kingdom', 643, 8.95, 44.42, 'Genoa'],
+      ['lombard-kingdom', 888, 12.73, 42.74, 'Spoleto'],
+      ['duchy-of-benevento', 572, 14.78, 41.13, 'Benevento'],
+      ['duchy-of-benevento', 851, 14.77, 40.69, 'Salerno'],
+      ['emirate-of-sicily', 831, 13.36, 38.10, 'Palermo'],
+      ['emirate-of-sicily', 902, 15.28, 37.08, 'Syracuse'],
+    ],
+    on: {
+      450: ['western-roman-empire'],
+      520: ['ostrogothic-italy'],
+      600: ['byzantine-italy', 'lombard-kingdom', 'duchy-of-benevento'],
+      900: ['byzantine-italy', 'lombard-kingdom', 'duchy-of-benevento', 'emirate-of-sicily'],
+    },
+    gone: {
+      390: italyPolities.map((e) => e.id),
+      500: ['western-roman-empire', 'byzantine-italy', 'lombard-kingdom'],
+      600: ['ostrogothic-italy', 'emirate-of-sicily'],
+      1100: italyPolities.map((e) => e.id),
+    },
+    absent: [],
+    present: [],
+    notOver: [
+      ['venice', 1000, 11.88, 45.41, 'Padua'],
+      ['venice', 1200, 12.20, 44.42, 'Ravenna'],
+      ['frankish-empire', 760, 9.67, 45.70, 'Bergamo'],
+      ['byzantine-italy', 700, 9.16, 45.19, 'Pavia'],
+      ['lombard-kingdom', 700, 12.50, 41.90, 'Rome'],
+    ],
+    noOverlap: {
+      from: 400,
+      to: 1100,
+      box: [6.6, 36.6, 18.6, 47.1],
+      planar: true,
+      with: ['roman-empire', 'byzantine-empire', 'frankish-empire', 'venice', 'holy-roman-empire'],
     },
   },
 ];

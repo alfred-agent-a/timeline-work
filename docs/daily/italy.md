@@ -53,6 +53,19 @@ Ticked = looked up on 26 December (1–7) or 27 December 2026 (8–12).
 - **Savoy is drawn twice from 1720 to 1791** (France pack and nations layer).
 - **Nice is France from 1481**, though it was Savoy's from 1388, and it is drawn twice from 1720. From 1792 to 1814 Savoy and Nice are drawn as both French and Sardinian. Savoy was French (annexed 1792); look up the year for Nice.
 
+### Decisions made when drawing (28 December)
+
+- **Drawn:** 1–6 (Rome's end to the Kingdom of Italy and Muslim Sicily). **Blank until the next step:** Rome and Ravenna from 756 (Papal States), the centre and north 980–1049, Sardinia from 1015, the south from the 1040s–1070s (Normans).
+- Estimated years, because the pages read give none: about **675** for the Lombards in Bari, Taranto, Brindisi and Cosenza (Romuald I, 662–687, took Taranto and Brindisi; the page names no year and doesn't mention Bari or Cosenza); **886** for the Byzantines back in Taranto and Cosenza ("mid-880s"); **902** for Lucania and **965** for Foggia (new themes c. 892 and c. 965); **1041** for their loss of Foggia and Lucania ("most of that province by 1040").
+- Sicily stays Roman to 475, though the Vandals fought for it and ceded it to Odoacer in 476. Look up when they really held it.
+- Sardinia is blank from 456 to 533. The Vandals held some coastal towns from about 456, lost them in 466 and came back between 474 and 482. There is no Vandal kingdom on the globe.
+- The Goths are shown on the whole mainland until 553, although Belisarius held Naples, Rome and Ravenna for a time. Totila's hold on Sardinia in 551–552 is left out.
+- Sources disagree on Liguria's fall: 643 (Lombards page, used) or 640 (Exarchate page). Naples ended in 1137 (its page) or 1139 (Norman conquest page).
+- Byzantine Calabria is drawn to 1071; the Normans took it earlier. Fix it when the Normans are drawn.
+- Bolzano belongs to nobody from 572 to 744. Perugia is drawn as Lombard (Spoleto), though the city was Byzantine. Aosta and Trieste are drawn with the Lombards; look them up.
+
+Pages: https://en.wikipedia.org/wiki/Exarchate_of_Ravenna, https://en.wikipedia.org/wiki/Catepanate_of_Italy, https://en.wikipedia.org/wiki/Longobardia, https://en.wikipedia.org/wiki/Byzantine_Sardinia, https://en.wikipedia.org/wiki/Vandal_Sardinia, https://en.wikipedia.org/wiki/Kingdom_of_Odoacer, https://en.wikipedia.org/wiki/Duchy_of_Benevento, https://en.wikipedia.org/wiki/Romuald_I_of_Benevento, https://en.wikipedia.org/wiki/Duchy_of_Naples, https://en.wikipedia.org/wiki/Principality_of_Salerno, https://en.wikipedia.org/wiki/Gothic_War_(535%E2%80%93554)
+
 Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a neighbour's label or a note, so the map stays readable.
 
 ## Pages used (Wikipedia, read on 26 and 27 December 2026; some were copies a few weeks old)

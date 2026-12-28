@@ -74,6 +74,7 @@ import { swedenPolities, applySwedenShapeFixes } from './globe-pack-sweden.js';
 import { ukPolities, applyUkShapeFixes } from './globe-pack-uk.js';
 import { francePolities, applyFranceShapeFixes } from './globe-pack-france.js';
 import { germanyPolities, applyGermanyShapeFixes } from './globe-pack-germany.js';
+import { italyPolities, applyItalyShapeFixes } from './globe-pack-italy.js';
 
 import { resolveRegionRing } from './globe-region-rings.js';
 /** @type {SpatialEntity[]} */
@@ -6743,6 +6744,9 @@ for (const ent of germanyPolities) {
   else spatialEntities.push(ent);
 }
 
+// Italy (globe-pack-italy.js): the last western emperors, Goths, Byzantines, Lombards, Benevento and Muslim Sicily.
+spatialEntities.push(...italyPolities);
+
 
 // Day 27 — append people-pack entities (type: 'people') into the shared catalogue.
 for (const person of peopleEntities) {
@@ -6888,6 +6892,7 @@ applySwedenShapeFixes(spatialEntities, resolveRegionRing);
 applyUkShapeFixes(spatialEntities, resolveRegionRing);
 applyFranceShapeFixes(spatialEntities, resolveRegionRing);
 applyGermanyShapeFixes(spatialEntities, resolveRegionRing);
+applyItalyShapeFixes(spatialEntities, resolveRegionRing);
 
 // Day 125 — inland African states, and real end dates for the older ones; see globe-pack-africa-states.js.
 spatialEntities.push(...africaStateEntities());
