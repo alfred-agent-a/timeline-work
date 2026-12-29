@@ -66,6 +66,19 @@ Ticked = looked up on 26 December (1–7) or 27 December 2026 (8–12).
 
 Pages: https://en.wikipedia.org/wiki/Exarchate_of_Ravenna, https://en.wikipedia.org/wiki/Catepanate_of_Italy, https://en.wikipedia.org/wiki/Longobardia, https://en.wikipedia.org/wiki/Byzantine_Sardinia, https://en.wikipedia.org/wiki/Vandal_Sardinia, https://en.wikipedia.org/wiki/Kingdom_of_Odoacer, https://en.wikipedia.org/wiki/Duchy_of_Benevento, https://en.wikipedia.org/wiki/Romuald_I_of_Benevento, https://en.wikipedia.org/wiki/Duchy_of_Naples, https://en.wikipedia.org/wiki/Principality_of_Salerno, https://en.wikipedia.org/wiki/Gothic_War_(535%E2%80%93554)
 
+### Decisions made when drawing (29 December)
+
+- **Drawn:** 7–9 and the empire's north. Normans 1042, Kingdom of Sicily 1130, Naples and Sicily apart from 1282, Papal States from 756, Sardinia from 1015, Kingdom of Italy to 1250 in the empire's colour (the rough sketch of the empire no longer covers Italy, except Bolzano). `country-gaps.mjs` shows nothing empty and nothing drawn twice in the years sampled from 760 to 1249, and nothing twice to 1530.
+- **Still blank:** Piedmont, Lombardy, Trentino, Liguria and Tuscany from 1251, the Veneto from 1251 to 1338, Rovigo from 1251 until Venice's rough shape reaches it, Sardinia 1501–1719.
+- Romagna and the Pesaro–Ancona coast were cut out of Venice's rough shape in every year, which also ends the overlap with the Papal States after 1501. Venice's own hold on Ravenna still has to be drawn, with the redrawn Venice.
+- Estimates: **1139** for Abruzzo (the page gives no year; a Norman county there reached the Pescara after 1061); **1015** for the Sardinian judges (founding date unknown, one page lists 1020); Catania shown from 1072, though it fell in 1081; Cosenza from 1060, with Reggio; Foggia and Lucania from 1042; Brindisi, Taranto and Lecce from 1072, with Bari.
+- Ravenna is shown under the emperors 962–1277 and papal from **1278** (encyclopedia.com gives the year without detail; the Catholic Encyclopedia says that Frederick II confirmed it as papal in 1213, so this is a judgement). Spoleto and the March are papal from about **1198**. Frederick II's occupation of the 1240s is left out.
+- Sicily is named for the Crown of Aragon from 1412 (Compromise of Caspe). Other pages may say 1409; not checked.
+- The page on Trinacria names the coronation of 4 September 1282; both halves are split in that year.
+- The Papal States and Naples change colour in 1501–1504, when the nations layer takes over. Make the colours match in step 4.
+
+Pages: https://en.wikipedia.org/wiki/Norman_conquest_of_southern_Italy (read as the Wikiwand copy), https://en.wikipedia.org/wiki/Byzantine%E2%80%93Norman_wars (the same), https://en.wikipedia.org/wiki/Kingdom_of_Trinacria, https://en.wikipedia.org/wiki/Judicate_of_Cagliari, https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/States_of_the_Church, https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/states-church
+
 Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a neighbour's label or a note, so the map stays readable.
 
 ## Pages used (Wikipedia, read on 26 and 27 December 2026; some were copies a few weeks old)
@@ -82,4 +95,4 @@ Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a ne
 - 11: https://en.wikipedia.org/wiki/Duchy_of_Milan, https://en.wikipedia.org/wiki/Duchy_of_Savoy and https://en.wikipedia.org/wiki/History_of_Savoy_in_the_Middle_Ages
 - 12: https://en.wikipedia.org/wiki/History_of_Tuscany and https://en.wikipedia.org/wiki/Republic_of_Genoa
 
-To read a page in a daily run, find it with a web search first: opening an address directly asks for a permission that nobody is there to give.
+To read a page in a daily run, find it with a web search first: opening an address directly asks for a permission that nobody is there to give. Search results on `en.wikipedia.com` or `wikipedia.com` redirect and then ask for that permission too; use the ones on `en.wikipedia.org` or `wikiwand.com`.
