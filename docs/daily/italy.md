@@ -79,6 +79,18 @@ Pages: https://en.wikipedia.org/wiki/Exarchate_of_Ravenna, https://en.wikipedia.
 
 Pages: https://en.wikipedia.org/wiki/Norman_conquest_of_southern_Italy (read as the Wikiwand copy), https://en.wikipedia.org/wiki/Byzantine%E2%80%93Norman_wars (the same), https://en.wikipedia.org/wiki/Kingdom_of_Trinacria, https://en.wikipedia.org/wiki/Judicate_of_Cagliari, https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/States_of_the_Church, https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/states-church
 
+### Decisions made when drawing (30 December)
+
+- **Drawn:** 10–12 to 1500. `CITY_STATES` in the pack is worked out: everything in the north that Venice, Savoy, Milan, Florence, Genoa or the pope did not hold. A state lying inside another (Florence among the city-states) is now cut out as a hole.
+- **Still blank before 1501:** Bolzano from 1251 (Tyrol; Habsburg later, look up).
+- Milan: **looked up** 1277 (lordship), Bergamo 1332, Lodi, Cremona and Vercelli 1335, duchy 1395. **Estimated, not found on the pages read:** Como and Sondrio 1335, Brescia 1337, Parma and Piacenza 1346 (the page on Luchino says that he bought Parma, without a year), Pavia, Novara and Alessandria 1359 (Novara came back by the peace of June 1358, which left Pavia with Montferrat). Look these up if there is a day to spare.
+- Venice: Treviso is back in **1392** (Cambridge Modern History; other books may say 1388–89). Sources disagree on Padua (17 November 1404 in the Cambridge Modern History, 1405 elsewhere); 1405 is used for Vicenza, Verona and Padua together, though Vicenza submitted in 1404. **1428** for Brescia and Bergamo is a judgement: Brescia submitted in 1427, and for Bergamo the pages only say the 1420s. Cremona 1499 to 1508: the last year is an estimate.
+- Not drawn: Venetian Ravenna (before 1447 to 1509) and Crema, because their provinces are much larger than what Venice held; foreign rule over Genoa (told in its description); Pisa free of Florence from 1494 (its page didn't confirm the dates).
+- Savoy: Turin 1280 is when Thomas III took it; the sources call it a "firm bridgehead" before that. Saluzzo and other small states in the province of Cuneo are drawn as Savoy's from 1382, which is too much before 1601. The French occupation of 1536–1559 is left out.
+- The label "City-states of northern Italy" sits near Modena after 1428 and runs over the edge of the Papal States, whose colour is close. Look at this again in step 6.
+
+Pages: https://en.wikipedia.org/wiki/Domini_di_Terraferma, https://en.wikipedia.org/wiki/Lordship_of_Milan, https://en.wikipedia.org/wiki/Azzone_Visconti, https://en.wikipedia.org/wiki/Luchino_Visconti_(died_1349), https://www.wikiwand.com/en/articles/Doge_of_Genoa, https://en.wikipedia.org/wiki/Timeline_of_Pistoia, https://mateo.uni-mannheim.de/camenaref/cmh/cmh108.html, https://www.magicoveneto.it/storia/Serenissima/Crono1400.htm, https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/venetian-mainland-state-in-the-fifteenth-century/2D692F8E478F5CF14CD249FAE9F10EA3, https://www.museotorino.it/resources/pdf/books/116/files/assets/common/downloads/page0091.pdf, https://piazzadeicavalieri.sns.it/en/the-piazza-over-the-centuries/historical-periods/middle-ages/florentine-rule/
+
 Leave Mantua, Trent, Siena, Pisa, Ferrara and Sardinia's four judgeships to a neighbour's label or a note, so the map stays readable.
 
 ## Pages used (Wikipedia, read on 26 and 27 December 2026; some were copies a few weeks old)
