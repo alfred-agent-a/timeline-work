@@ -64,8 +64,8 @@ export const HEAD_START = [
   ['iceland', [[1523, 'Iceland (Danish)', col('denmark')]]],
   // Italy
   ['two-sicilies', [[1504, 'Naples and Sicily (Spanish)', col('spain')], [1714, 'Naples and Sicily (Habsburg)', col('austria-hungary')], [1735, 'Kingdoms of Naples and Sicily']]],
-  ['papal-states', [[1501, 'Papal States'], [1798, 'Roman Republic (French client)'], [1800, 'Papal States'], [1809, 'Rome (annexed by France)', col('france')], [1814, 'Papal States']]],
-  ['tuscany', [[1532, 'Duchy of Florence'], [1569, 'Grand Duchy of Tuscany'], [1801, 'Kingdom of Etruria (Tuscany)'], [1807, 'Tuscany (annexed by France)', col('france')], [1814, 'Grand Duchy of Tuscany']]],
+  ['papal-states', [[1501, 'Papal States']], { to: 1797 }], // 1797–1814, with what Napoleon took: globe-pack-italy.js
+  ['tuscany', [[1555, 'Duchy of Florence (with Siena)'], [1569, 'Grand Duchy of Tuscany'], [1801, 'Kingdom of Etruria (Tuscany)'], [1807, 'Tuscany (annexed by France)', col('france')], [1814, 'Grand Duchy of Tuscany']]],
   ['modena', [
     [1501, 'Duchy of Modena'],
     [1796, 'Modena (Cispadane Republic, French client)'],
@@ -76,7 +76,7 @@ export const HEAD_START = [
   ]],
   ['parma', [[1545, 'Duchy of Parma'], [1802, 'Parma (under France)', col('france')], [1814, 'Duchy of Parma']]],
   ['lucca', [[1501, 'Republic of Lucca'], [1805, 'Lucca (under Napoleon)', col('france')]]],
-  ['italy', [[1720, 'Kingdom of Sardinia (Piedmont-Sardinia)']]],
+  // Savoy and Sardinia, Milan, Genoa, Mantua, Siena and Trent are in globe-pack-italy.js until 1815.
   // Ottoman world and Arabia
   ['ottoman-empire', [[1792, 'Ottoman Empire']], { hides: ['ottoman-empire/*'] }],
   ['egypt', [[1792, 'Egypt (Ottoman)', vas('ottoman-empire')]], { to: 1805 }],
@@ -150,4 +150,6 @@ export const SUCCESSOR = {
   'brunswick-luneburg': 'hanover', 'lordship-of-mecklenburg': 'mecklenburg', 'margraviate-of-meissen': 'saxony', 'landgraviate-of-thuringia': 'thuringian-states',
   'landgraviate-of-hesse': 'hessian-states', 'swabia-wurttemberg': 'wurttemberg-baden', 'duchy-of-bavaria': 'bavaria', 'brandenburg-prussia': 'prussia',
   'haiti-1804': 'haiti',
+  'kingdom-of-naples-early': 'two-sicilies', 'papal-states-early': 'papal-states', 'papal-states-napoleon': 'papal-states', 'papal-parma': 'papal-states',
+  'republic-of-florence': 'tuscany', 'duchy-of-savoy': 'italy', 'south-tyrol': 'austria', 'austrian-venetia': 'austria-hungary', 'french-piedmont': 'france',
 };
