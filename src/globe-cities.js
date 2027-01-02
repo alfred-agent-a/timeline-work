@@ -320,6 +320,14 @@ export const CITIES = [
   C('bologna', 44.49, 11.34, 3, -550, null, 'Felsina', -196, 'Bononia', 500, 'Bologna'),
   C('padua', 45.41, 11.88, 4, -400, null, 'Patavium', 500, 'Padua'),
   C('mantua', 45.16, 10.79, 4, -500, null, 'Mantua'),
+  // Seats of the states in globe-pack-italy.js (dates and pages in docs/daily/italy.md)
+  C('verona', 45.44, 10.99, 3, -174, null, 'Verona'),
+  C('pavia', 45.19, 9.16, 4, -218, null, 'Ticinum', 572, 'Pavia', { ranks: [[572, 3], [1359, 4]] }),
+  C('ferrara', 44.84, 11.62, 4, 753, null, 'Ferrara'),
+  C('siena', 43.32, 11.33, 4, -20, null, 'Saena Julia', 500, 'Siena', { ranks: [[1150, 3], [1555, 4]] }),
+  C('benevento', 41.13, 14.78, 4, -400, null, 'Maleventum', -268, 'Beneventum', 571, 'Benevento', { ranks: [[571, 3], [1077, 4]] }),
+  C('bari', 41.13, 16.87, 4, -250, null, 'Barium', 847, 'Bari', { ranks: [[847, 3]] }),
+  C('cagliari', 39.22, 9.11, 3, -900, null, 'Karaly', -238, 'Carales', 1217, 'Castel di Castro', 1326, 'Cagliari'),
   // ---- Iberia -----------------------------------------------------------------------------
   C('cadiz', 36.53, -6.29, 3, -1100, null, 'Gadir', -206, 'Gades', 700, 'Cádiz', { ne: 'Cadiz' }),
   C('cordoba', 37.88, -4.78, 2, -169, null, 'Corduba', 711, 'Córdoba', { ne: 'Cordoba', ranks: [[929, 1], [1236, 3]] }),

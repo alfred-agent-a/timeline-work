@@ -4,6 +4,7 @@
  * Needs Natural Earth's districts in .cache/natural-earth (see the top of build-nations.mjs).
  */
 import { readFileSync } from 'node:fs';
+import clipping from 'polygon-clipping';
 import { topology } from 'topojson-server';
 import { merge } from 'topojson-client';
 import { presimplify, simplify } from 'topojson-simplify';
@@ -65,10 +66,11 @@ const PIECES = {
   SIE: ['Messina', 'Catania'],
   SAR: ['Carbonia-Iglesias', 'Sassari', 'Nuoro', 'Olbia-Tempio', 'Oristrano', 'Medio Campidano', 'Cagliari', 'Ogliastra'],
 };
-const all = JSON.parse(readFileSync(new URL('../.cache/natural-earth/ne_10m_admin_1_states_provinces.geojson', import.meta.url), 'utf8'))
-  .features.filter((f) => f.geometry && ['ITA', 'SMR', 'VAT'].includes(f.properties.adm0_a3));
+const world = JSON.parse(readFileSync(new URL('../.cache/natural-earth/ne_10m_admin_1_states_provinces.geojson', import.meta.url), 'utf8')).features;
+const all = world.filter((f) => f.geometry && ['ITA', 'SMR', 'VAT'].includes(f.properties.adm0_a3));
 const unused = new Set(all.map((f) => f.properties.name));
-const topo = simplify(presimplify(topology({ d: { type: 'FeatureCollection', features: all } }, 1e6)), 1e-5);
+const join = (features) => simplify(presimplify(topology({ d: { type: 'FeatureCollection', features } }, 1e6)), 1e-5);
+const topo = join(all);
 const area = (r) => Math.abs(r.slice(1).reduce((a, [x, y], i) => a + (x - r[i][0]) * (y + r[i][1]), 0) / 2);
 const round = (r) => r.map((p) => p.map((v) => Math.round(v * 1000) / 1000)).filter((p, i, a) => !i || p.join() !== a[i - 1].join());
 for (const [key, names] of Object.entries(PIECES)) {
@@ -79,3 +81,11 @@ for (const [key, names] of Object.entries(PIECES)) {
   console.log(`  ${key}: ${JSON.stringify(rings)},`);
 }
 if (unused.size) throw new Error(`not used: ${[...unused]}`);
+
+// The county of Nice (see NICE in globe-pack-italy.js): today's Alpes-Maritimes east of the Var and north of the Esteron,
+// the border of 1760. Natural Earth has neither river, so the line between them is drawn by hand.
+const withNice = join([...all, world.find((f) => f.properties.iso_3166_2 === 'FR-06')]);
+const nice = merge(withNice, withNice.objects.d.geometries.slice(-1)).coordinates;
+const west = [[6.3, 43.4], [7.195, 43.4], [7.205, 43.65], [7.19, 43.7], [7.185, 43.76], [7.192, 43.825], [7.15, 43.845], [7.08, 43.866], [7, 43.872], [6.93, 43.876], [6.885, 43.889], [6.8, 43.91], [6.3, 43.91], [6.3, 43.4]];
+const [ring] = clipping.difference(nice, [west]).map((q) => round(q[0])).sort((a, b) => area(b) - area(a));
+console.log(`NICE: ${JSON.stringify(ring)}`);
